@@ -3,7 +3,7 @@ export type Lang = "en" | "kh";
 export const TRANSLATIONS = {
   en: {
     topTicker:
-      "★ KIM LIHENG · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER MOBILE APPS ★ 15 CERTIFICATES ★",
+      "★ KIM LIHENG · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER APPS + 1 WEB SYSTEM ★ 15 CERTIFICATES ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -17,6 +17,7 @@ export const TRANSLATIONS = {
     subNavBadge: "★ Full-Stack Web + Full-Stack Mobile = Software Developer",
     statProjects: "Websites",
     statMobile: "Mobile Apps",
+    statSystems: "Web System",
     statDistinctions: "Distinctions",
     statCerts: "Certificates",
     hero: {
@@ -24,7 +25,7 @@ export const TRANSLATIONS = {
       title: "Full-Stack Web & Mobile Software Developer",
       subtitle:
         "I'm Kim Liheng, a Year 2 MIS student at SETEC Institute. I specialize in two core tracks — Full-Stack Web Development and Full-Stack Mobile App Development — uniting both to build complete digital solutions as a Software Developer.",
-      ctaProjects: "Explore Projects (10)",
+      ctaProjects: "Explore Projects (11)",
       ctaCerts: "15 Certificates",
       ctaContact: "Contact Me",
       cardSticker: "Software Developer",
@@ -49,9 +50,13 @@ export const TRANSLATIONS = {
     projects: {
       title: "Featured Projects",
       subtitle:
-        "Explore 8 live deployed websites and 2 Flutter mobile apps with interactive video demos.",
-      sticker: "★ 8 Web + 2 Mobile",
+        "Explore 8 live deployed websites, 1 Full-Stack School Management System, and 2 Flutter mobile apps with interactive video demos.",
+      sticker: "★ 8 Web + 2 Mobile + 1 System",
       openBtn: "Live Project",
+      systemTitle: "Web System Projects & Video Demo",
+      systemSticker: "★ Full-Stack System",
+      systemSub:
+        "Explore a bilingual University & School Management System featuring analytics dashboards, PDF exports, and batch ID card printing.",
       mobileTitle: "Mobile App Projects & Video Demos",
       mobileSticker: "★ 2 Flutter Apps",
       mobileSub:
@@ -89,7 +94,7 @@ export const TRANSLATIONS = {
   },
   kh: {
     topTicker:
-      "★ គីម លីហេង · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS ★ វិញ្ញាបនបត្រ ១៥ ★",
+      "★ គីម លីហេង · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS + 1 WEB SYSTEM ★ វិញ្ញាបនបត្រ ១៥ ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -103,6 +108,7 @@ export const TRANSLATIONS = {
     subNavBadge: "★ Full-Stack Web + Full-Stack Mobile = Software Developer",
     statProjects: "គេហទំព័រ",
     statMobile: "Mobile Apps",
+    statSystems: "ប្រព័ន្ធគ្រប់គ្រង",
     statDistinctions: "កម្រិតល្អប្រសើរ",
     statCerts: "វិញ្ញាបនបត្រ",
     hero: {
@@ -110,7 +116,7 @@ export const TRANSLATIONS = {
       title: "Software Developer ជំនាញ Full-Stack Web & Mobile App",
       subtitle:
         "ខ្ញុំបាទ គីម លីហេង ជានិស្សិតឆ្នាំទី២ ជំនាញ MIS នៅវិទ្យាស្ថាន SETEC។ ជំនាញស្នូលរបស់ខ្ញុំមានពីរគឺ Full-Stack Web និង Full-Stack Mobile App ដែលបូកបញ្ចូលគ្នាបង្កើតជា Software Developer ពេញលេញ។",
-      ctaProjects: "មើលគម្រោងទាំង ១០",
+      ctaProjects: "មើលគម្រោងទាំង ១១",
       ctaCerts: "វិញ្ញាបនបត្រ ១៥",
       ctaContact: "ទាក់ទងមកខ្ញុំ",
       cardSticker: "Software Developer",
@@ -135,9 +141,13 @@ export const TRANSLATIONS = {
     projects: {
       title: "គម្រោងសំខាន់ៗ",
       subtitle:
-        "បង្ហាញគេហទំព័រផ្ទាល់ទាំង ៨ និងកម្មវិធីទូរស័ព្ទ Flutter ទាំង ២ ព្រមទាំងវីដេអូ Demo។",
-      sticker: "★ 8 Web + 2 Mobile",
+        "បង្ហាញគេហទំព័រផ្ទាល់ទាំង ៨, ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ១ និងកម្មវិធីទូរស័ព្ទ Flutter ទាំង ២ ព្រមទាំងវីដេអូ Demo។",
+      sticker: "★ 8 Web + 2 Mobile + 1 System",
       openBtn: "បើកមើលផ្ទាល់",
+      systemTitle: "ប្រព័ន្ធ Web System និងវីដេអូ Demo",
+      systemSticker: "★ ប្រព័ន្ធគ្រប់គ្រងសាលារៀន",
+      systemSub:
+        "ទស្សនាវីដេអូ Demo ពិតប្រាកដនៃប្រព័ន្ធគ្រប់គ្រងសាលារៀន ZENO University ដែលមានផ្ទាំង Dashboard, Print កាត និង Export PDF។",
       mobileTitle: "គម្រោង Mobile App និងវីដេអូ Demo",
       mobileSticker: "★ កម្មវិធី Flutter ២",
       mobileSub:

@@ -201,7 +201,7 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export interface MobileAppItem {
+export interface DemoProjectItem {
   number: string;
   name: string;
   category: string;
@@ -211,7 +211,10 @@ export interface MobileAppItem {
   features: string[];
   video: string;
   badgeBg: string;
+  aspect?: "portrait" | "landscape";
 }
+
+export type MobileAppItem = DemoProjectItem;
 
 export const MOBILE_APPS: MobileAppItem[] = [
   {
@@ -231,6 +234,7 @@ export const MOBILE_APPS: MobileAppItem[] = [
     ],
     video: assetUrl("videos/cineflow-demo.mp4"),
     badgeBg: "bg-[#F9A8D4]",
+    aspect: "portrait",
   },
   {
     number: "M2",
@@ -249,6 +253,29 @@ export const MOBILE_APPS: MobileAppItem[] = [
     ],
     video: assetUrl("videos/lh-fashion-demo.mp4"),
     badgeBg: "bg-[#86EFAC]",
+    aspect: "portrait",
+  },
+];
+
+export const SYSTEM_PROJECTS: DemoProjectItem[] = [
+  {
+    number: "S1",
+    name: "ZENO University",
+    category: "School Management System",
+    description:
+      "Bilingual (Khmer & English) university & school management web system with Dark/Light mode, interactive KPI analytics dashboard, student & teacher management, batch ID card printing with QR/barcodes, attendance tracking with KH/EN PDF export, class schedules, exams, tuition fees, and announcements.",
+    descriptionKh:
+      "ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ZENO University (ភាសាខ្មែរ & អង់គ្លេស + Dark/Light Mode) មានផ្ទាំង Dashboard ស្ថិតិ, គ្រប់គ្រងសិស្ស និងគ្រូ, Print កាតសិស្ស-គ្រូជាឈុតមាន QR Code, ស្រង់វត្តមាន Export PDF (ខ្មែរ/អង់គ្លេស), កាលវិភាគសិក្សា, ប្រឡង និងបង់ថ្លៃសិក្សា។",
+    tech: ["Full-Stack Web", "KH / EN Bilingual", "Dark / Light Mode", "PDF & ID Print"],
+    features: [
+      "Dashboard Analytics & Tuition KPIs",
+      "Student & Teacher Batch ID Card Print",
+      "Attendance & Schedule PDF Export (KH/EN)",
+      "Courses, Enrollments, Exams & Fees",
+    ],
+    video: assetUrl("videos/school-management-system-demo.mp4"),
+    badgeBg: "bg-[#FACC15]",
+    aspect: "landscape",
   },
 ];
 

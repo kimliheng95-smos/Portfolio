@@ -16,13 +16,13 @@ Designed in a **Neo-Brutalist** UI style with warm cream (`#FFF9E8`), cobalt blu
 ## Features
  
 - **Bilingual UI (`EN | ខ្មែរ`):** Instant toggle between English and Khmer across navigation, hero copy, specialties, projects, certificates, contact form, and footer (`src/data/translations.ts`).
-- **Top Announcement Ticker & Sticky Navbar:** Blue scrolling status strip (`#2563EB`) and sticky Neo-Brutalist navigation bar with quick skill pills and live stat counters (`8` Websites, `2` Mobile Apps, `11` Distinctions, `21` Technologies).
+- **Top Announcement Ticker & Sticky Navbar:** Blue scrolling status strip (`#2563EB`) and sticky Neo-Brutalist navigation bar with quick skill pills and live stat counters (`8` Websites, `2` Mobile Apps, `1` Web System, `11` Distinctions, `21` Technologies).
 - **Interactive Hero Banner:** Cobalt blue hero section paired with a magnetic-hover portrait card (`Magnet.tsx`) showcasing `public/images/profile.png`.
 - **Dual-Row Auto-Scrolling Website Marquee:** Continuous bidirectional marquee (`MarqueeSection.tsx`) displaying real PNG screenshots of all 8 deployed websites (top row moving left-to-right, bottom row moving right-to-left, pausing on hover).
 - **2 Core Engineering Tracks (`AboutSection.tsx`):**
   - `01` **Full-Stack Web:** React, Next.js, Angular, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Java, Spring Boot, PHP, Laravel, Node.js, REST API, MySQL, PostgreSQL, Neo4j.
   - `02` **Full-Stack Mobile App:** Flutter, Dart, Cross-Platform UI, State Management, REST API, Laravel, Spring Boot, Firebase, MySQL, PostgreSQL.
-- **Featured Projects & Mobile App Video Demos (`ProjectsSection.tsx`):** Filterable showcase (`All`, `Mobile Apps`, `Web Apps`, `E-Commerce`, `Games`) featuring 2 Flutter mobile apps (`CINEFLOW`, `LH Fashion`) with playable MP4 demo videos & modal viewer alongside 8 live websites (`1280x800` PNGs).
+- **Featured Projects, Web System & Mobile App Video Demos (`ProjectsSection.tsx`):** Filterable showcase (`All`, `Web Systems`, `Mobile Apps`, `Web Apps`, `E-Commerce`, `Games`) featuring 1 Full-Stack School Management System (`ZENO University`), 2 Flutter mobile apps (`CINEFLOW`, `LH Fashion`) with playable MP4 demo videos & modal viewer, alongside 8 live websites (`1280x800` PNGs).
 - **Certificates & Credentials (`CertificatesSection.tsx`):** 15 verified certificates with summary counters, category filters (`All`, `Backend & APIs`, `Frontend & Web`, `Databases`, `Full-Stack & Mobile`), and an interactive detail modal supporting keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`) and Previous/Next buttons.
 - **Education Speech-Bubble Timeline & Contact (`ContactSection.tsx`):** Milestone cards for SETEC Institute, ETEC Center, and December 2026 certifications, plus a Telegram contact form and curved `#0D152B` footer.
 - **Optional Express Contact API (`backend/server.js`):** Standalone Node.js + Express backend relaying `POST /api/contact` submissions to a Telegram bot via `.env` configuration.
@@ -73,8 +73,9 @@ Portfolio/
     │   │   ├── certificates/           # 15 certificate images (.png / .jpg)
     │   │   └── projects/               # 8 website UI screenshots (01..08 .png)
     │   └── videos/
-    │       ├── cineflow-demo.mp4       # CINEFLOW Flutter app demo video
-    │       └── lh-fashion-demo.mp4     # LH Fashion Flutter app demo video
+    │       ├── cineflow-demo.mp4                 # CINEFLOW Flutter app demo video
+    │       ├── lh-fashion-demo.mp4               # LH Fashion Flutter app demo video
+    │       └── school-management-system-demo.mp4 # ZENO University School Management System demo video
     └── src/
         ├── App.tsx                     # Main app shell & language state (en / kh)
         ├── main.tsx                    # React root mount
@@ -84,13 +85,13 @@ Portfolio/
         │   ├── FadeIn.tsx              # Framer Motion scroll-reveal wrapper
         │   └── Magnet.tsx              # requestAnimationFrame magnetic pointer effect
         ├── data/
-        │   ├── portfolioData.ts        # Core tracks, 21 skills, 8 websites, 2 mobile apps, 15 certificates
+        │   ├── portfolioData.ts        # Core tracks, 21 skills, 8 websites, 2 mobile apps, 1 web system, 15 certificates
         │   └── translations.ts         # Bilingual EN & KH text dictionary
         └── sections/
             ├── HeroSection.tsx         # Top ticker, sticky navbar, sub-nav & hero banner
             ├── MarqueeSection.tsx      # Dual opposite-direction auto website marquee
             ├── AboutSection.tsx        # Profile tabs, 2 core tracks & 21 technology tags
-            ├── ProjectsSection.tsx     # 2 Mobile app video demos + 8 website showcase cards
+            ├── ProjectsSection.tsx     # 1 Web system demo + 2 mobile app video demos + 8 website cards
             ├── CertificatesSection.tsx # Filterable 15-certificate grid & detail modal
             └── ContactSection.tsx      # Education speech bubbles, contact form & navy footer
 ```
@@ -103,6 +104,14 @@ Portfolio/
 | :--- | :--- |
 | **Full-Stack Web** | `HTML5`, `CSS3`, `JavaScript`, `TypeScript`, `Bootstrap`, `Tailwind CSS`, `Angular`, `React`, `Next.js`, `Java`, `Spring Boot`, `PHP`, `Laravel`, `Node.js`, `REST API`, `Neo4j`, `MySQL`, `PostgreSQL` |
 | **Full-Stack Mobile App** | `Flutter`, `Dart`, `REST API`, `Laravel`, `Spring Boot`, `Firebase`, `MySQL`, `PostgreSQL` |
+
+---
+
+## Web System Project (`1` School Management System with Video Demo)
+
+| # | System Name | Category | Features | Key Highlights | Demo Video |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `S1` | **ZENO University** | School Management System | Full-Stack Web, KH / EN Bilingual, Dark / Light Mode, PDF & ID Print | Interactive dashboard KPIs & tuition analytics, student/teacher CRUD with QR batch ID card printing, attendance & schedule PDF exports (KH & EN), courses, enrollments, exams & fees | `public/videos/school-management-system-demo.mp4` |
 
 ---
 
