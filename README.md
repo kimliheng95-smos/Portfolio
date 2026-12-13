@@ -177,17 +177,33 @@ Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certifica
 - **Year 1 Basic Completion (`Group SX11 · Final Semester 2`):**
   - **Total Score:** **`824 / 900`** · **Average:** **`91.56%`** · **GPA:** **`3.83 / 4.00`** (`34.50 / 9` on Cambodian `4.0` scale: `85–100 = A/4.00`, `80–84 = B+/3.50`, `70–79 = B/3.00`) · **Overall Grade:** **`A`**
 
-| Subject Code | Subject | Score (/100) | Grade | Grade Point |
+### Year 1 — Semester 1 Foundation Curriculum (`9` Core Courses Completed)
+
+| Code | Subject (English) | Subject (Khmer) |
+| :--- | :--- | :--- |
+| `A+ I` | A+ Computer Repairing I | ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី១ |
+| `C++` | C++ Programming | ការសរសេរកូដភាសា C++ |
+| `OA` | Office Application | កម្មវិធីការិយាល័យ |
+| `DS I` | Data Structure I | រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី១ |
+| `HIST` | History | ប្រវត្តិសាស្ត្រ |
+| `MGT` | Management | គ្រប់គ្រងទូទៅ |
+| `CM` | Computer Mathematics | គណិតវិទ្យាកុំព្យូទ័រ |
+| `GD I` | Graphic Design I | ការរចនាក្រាហ្វិក វគ្គទី១ |
+| `ENG 1` | English 1 | ភាសាអង់គ្លេស វគ្គទី១ |
+
+### Year 1 — Semester 2 Final Results (`Group SX11 · Final Semester 2`)
+
+| Subject Code | Subject (English & Khmer) | Score (`/100`) | Grade | Grade Point |
 | :--- | :--- | :---: | :---: | :---: |
-| `A/C T` | Accounting | `99` | `A` | `4.00` |
-| `A+ II T` | A+ Hardware II | `100` | `A` | `4.00` |
-| `C# I T` | C# Programming I | `98` | `A` | `4.00` |
-| `CC T` | CC Module | `95` | `A` | `4.00` |
-| `DS II T` | DS II Module | `93` | `A` | `4.00` |
-| `ENG 2 T` | English II | `85` | `A` | `4.00` |
-| `GD II T` | Graphic Design II | `75` | `B` | `3.00` |
-| `PR T` | Public Relations | `80` | `B+` | `3.50` |
-| `WD I T` | Web Design I | `99` | `A` | `4.00` |
+| `A/C T` | Accounting (គណនេយ្យ) | `99` | `A` | `4.00` |
+| `A+ II T` | A+ Computer Repairing II (ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី២) | `100` | `A` | `4.00` |
+| `C# I T` | C# Programming I (ការសរសេរកូដភាសា C# វគ្គទី១) | `98` | `A` | `4.00` |
+| `CC T` | Culture & Civilisation (វប្បធម៌ និងអរិយធម៌) | `95` | `A` | `4.00` |
+| `DS II T` | Data Structure II (រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី២) | `93` | `A` | `4.00` |
+| `ENG 2 T` | English 2 (ភាសាអង់គ្លេស វគ្គទី២) | `85` | `A` | `4.00` |
+| `GD II T` | Graphic Design II (ការរចនាក្រាហ្វិក វគ្គទី២) | `75` | `B` | `3.00` |
+| `PR T` | Public Relations (ទំនាក់ទំនងសាធារណៈ) | `80` | `B+` | `3.50` |
+| `WD I T` | Web Development I (ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី១) | `99` | `A` | `4.00` |
 
 1. **Year 1 -> Year 2 (Current) · SETEC Institute:** Completed Foundation Year (`Year 1 Basic`) with `824/900` (`3.83 GPA`); currently a Year 2 MIS Student focusing on software engineering, databases, and full-stack architecture.
 2. **July 2026 · ETEC Center:** Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: `2608219 ETEC`, signed by Director Mr. Heng Pheakna).

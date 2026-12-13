@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
+  CheckCircle2,
   FileText,
   Github,
   GraduationCap,
@@ -23,6 +24,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const [showTranscript, setShowTranscript] = useState(false);
+  const [activeSemester, setActiveSemester] = useState<"sem2" | "sem1">("sem2");
 
   useEffect(() => {
     if (!showTranscript) return;
@@ -153,61 +155,122 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                 </div>
               </div>
 
-              {/* 9 Subject Breakdown Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {YEAR1_ACADEMIC_RESULT.subjects.map((subj) => (
-                  <div
-                    key={subj.code}
-                    className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex flex-col justify-between gap-2.5"
+              {/* Semester Toggle Tabs */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex flex-wrap rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-1 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setActiveSemester("sem2")}
+                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
+                      activeSemester === "sem2"
+                        ? "bg-[#2563EB] text-white"
+                        : "text-[#111827] hover:bg-white"
+                    }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
-                          {subj.code}
-                        </span>
-                        <h4 className="font-display font-bold text-sm text-[#111827]">
-                          {lang === "kh" ? subj.labelKh : subj.label}
-                        </h4>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <span className="font-display font-black text-xl text-[#111827] leading-none">
-                          {subj.score}
-                        </span>
-                        <span className="block text-[10px] font-bold text-[#475569]">
-                          / 100
-                        </span>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="w-full h-2.5 rounded-full bg-white border border-[#111827] overflow-hidden mb-1.5">
-                        <div
-                          className={`h-full ${
-                            subj.score >= 85
-                              ? "bg-[#2563EB]"
-                              : subj.score >= 80
-                              ? "bg-[#86EFAC]"
-                              : "bg-[#FACC15]"
-                          }`}
-                          style={{ width: `${subj.score}%` }}
-                        />
-                      </div>
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#334155]">
-                        <span>
-                          {t.education.gradeCol}:{" "}
-                          <strong className="text-[#111827]">{subj.grade}</strong>
-                        </span>
-                        <span>
-                          {t.education.gpCol}:{" "}
-                          <strong className="text-[#2563EB]">
-                            {subj.points.toFixed(2)}
-                          </strong>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                    {t.education.sem2Tab}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSemester("sem1")}
+                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
+                      activeSemester === "sem1"
+                        ? "bg-[#2563EB] text-white"
+                        : "text-[#111827] hover:bg-white"
+                    }`}
+                  >
+                    {t.education.sem1Tab}
+                  </button>
+                </div>
               </div>
+
+              {activeSemester === "sem2" ? (
+                /* 9 Semester 2 Subject Score Breakdown Cards */
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  {YEAR1_ACADEMIC_RESULT.subjects.map((subj) => (
+                    <div
+                      key={subj.code}
+                      className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex flex-col justify-between gap-2.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
+                            {subj.code}
+                          </span>
+                          <h4 className="font-display font-bold text-sm text-[#111827]">
+                            {lang === "kh" ? subj.labelKh : subj.label}
+                          </h4>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="font-display font-black text-xl text-[#111827] leading-none">
+                            {subj.score}
+                          </span>
+                          <span className="block text-[10px] font-bold text-[#475569]">
+                            / 100
+                          </span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="w-full h-2.5 rounded-full bg-white border border-[#111827] overflow-hidden mb-1.5">
+                          <div
+                            className={`h-full ${
+                              subj.score >= 85
+                                ? "bg-[#2563EB]"
+                                : subj.score >= 80
+                                ? "bg-[#86EFAC]"
+                                : "bg-[#FACC15]"
+                            }`}
+                            style={{ width: `${subj.score}%` }}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] font-bold text-[#334155]">
+                          <span>
+                            {t.education.gradeCol}:{" "}
+                            <strong className="text-[#111827]">{subj.grade}</strong>
+                          </span>
+                          <span>
+                            {t.education.gpCol}:{" "}
+                            <strong className="text-[#2563EB]">
+                              {subj.points.toFixed(2)}
+                            </strong>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                /* 9 Semester 1 Foundation Curriculum Cards */
+                <div className="space-y-3.5">
+                  <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
+                    {t.education.sem1Banner}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    {YEAR1_ACADEMIC_RESULT.semester1Courses.map((course) => (
+                      <div
+                        key={course.code}
+                        className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex items-center justify-between gap-3"
+                      >
+                        <div>
+                          <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
+                            {course.code}
+                          </span>
+                          <h4 className="font-display font-bold text-sm text-[#111827]">
+                            {lang === "kh" ? course.labelKh : course.label}
+                          </h4>
+                          <p className="text-[11px] font-medium text-[#475569]">
+                            {lang === "kh" ? course.label : course.labelKh}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#86EFAC] border border-[#111827] px-2.5 py-1 text-[10px] font-extrabold text-[#111827] shrink-0">
+                          <CheckCircle2 className="w-3 h-3" />
+                          {t.education.completedBadge}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Formula Explanation & View Original Score Sheet Button */}
               <div className="rounded-2xl bg-[#FFF9E8] border-2 border-dashed border-[#111827]/40 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">

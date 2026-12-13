@@ -627,10 +627,13 @@ export const CERTIFICATE_CATEGORIES: CertificateCategory[] = [
   "Full-Stack & Mobile",
 ];
 
-export interface AcademicSubjectScore {
+export interface AcademicCourseInfo {
   code: string;
   label: string;
   labelKh: string;
+}
+
+export interface AcademicSubjectScore extends AcademicCourseInfo {
   score: number;
 }
 
@@ -648,16 +651,28 @@ export function scoreToGradeInfo(score: number): { grade: string; points: number
   return { grade: "F", points: 0.0 };
 }
 
+export const YEAR1_SEMESTER1_COURSES: AcademicCourseInfo[] = [
+  { code: "A+ I", label: "A+ Computer Repairing I", labelKh: "ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី១" },
+  { code: "C++", label: "C++ Programming", labelKh: "ការសរសេរកូដភាសា C++" },
+  { code: "OA", label: "Office Application", labelKh: "កម្មវិធីការិយាល័យ" },
+  { code: "DS I", label: "Data Structure I", labelKh: "រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី១" },
+  { code: "HIST", label: "History", labelKh: "ប្រវត្តិសាស្ត្រ" },
+  { code: "MGT", label: "Management", labelKh: "គ្រប់គ្រងទូទៅ" },
+  { code: "CM", label: "Computer Mathematics", labelKh: "គណិតវិទ្យាកុំព្យូទ័រ" },
+  { code: "GD I", label: "Graphic Design I", labelKh: "ការរចនាក្រាហ្វិក វគ្គទី១" },
+  { code: "ENG 1", label: "English 1", labelKh: "ភាសាអង់គ្លេស វគ្គទី១" },
+];
+
 const RAW_YEAR1_SCORES: AcademicSubjectScore[] = [
-  { code: "A/C T", label: "Accounting", labelKh: "គណនេយ្យ (Accounting)", score: 99 },
-  { code: "A+ II T", label: "A+ Hardware II", labelKh: "ផ្នែករឹងកុំព្យូទ័រ A+ II", score: 100 },
-  { code: "C# I T", label: "C# Programming I", labelKh: "សរសេរកម្មវិធី C# I", score: 98 },
-  { code: "CC T", label: "CC Module", labelKh: "មុខវិជ្ជា CC", score: 95 },
-  { code: "DS II T", label: "DS II Module", labelKh: "មុខវិជ្ជា DS II", score: 93 },
-  { code: "ENG 2 T", label: "English II", labelKh: "ភាសាអង់គ្លេស II", score: 85 },
-  { code: "GD II T", label: "Graphic Design II", labelKh: "រចនាក្រាហ្វិក II", score: 75 },
+  { code: "A/C T", label: "Accounting", labelKh: "គណនេយ្យ", score: 99 },
+  { code: "A+ II T", label: "A+ Computer Repairing II", labelKh: "ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី២", score: 100 },
+  { code: "C# I T", label: "C# Programming I", labelKh: "ការសរសេរកូដភាសា C# វគ្គទី១", score: 98 },
+  { code: "CC T", label: "Culture & Civilisation", labelKh: "វប្បធម៌ និងអរិយធម៌", score: 95 },
+  { code: "DS II T", label: "Data Structure II", labelKh: "រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី២", score: 93 },
+  { code: "ENG 2 T", label: "English 2", labelKh: "ភាសាអង់គ្លេស វគ្គទី២", score: 85 },
+  { code: "GD II T", label: "Graphic Design II", labelKh: "ការរចនាក្រាហ្វិក វគ្គទី២", score: 75 },
   { code: "PR T", label: "Public Relations", labelKh: "ទំនាក់ទំនងសាធារណៈ", score: 80 },
-  { code: "WD I T", label: "Web Design I", labelKh: "រចនាគេហទំព័រ WD I", score: 99 },
+  { code: "WD I T", label: "Web Development I", labelKh: "ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី១", score: 99 },
 ];
 
 const GRADED_YEAR1_SUBJECTS: GradedSubjectScore[] = RAW_YEAR1_SCORES.map((item) => ({
@@ -682,6 +697,7 @@ export const YEAR1_ACADEMIC_RESULT = {
   currentStatusKh: "បច្ចុប្បន្ន៖ និស្សិតឆ្នាំទី ២ ជំនាញ MIS",
   studentNo: "No. 12",
   dob: "28/09/07",
+  semester1Courses: YEAR1_SEMESTER1_COURSES,
   subjects: GRADED_YEAR1_SUBJECTS,
   subjectCount: GRADED_YEAR1_SUBJECTS.length,
   totalScore: TOTAL_SCORE,

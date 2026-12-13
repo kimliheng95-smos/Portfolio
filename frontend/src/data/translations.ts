@@ -80,6 +80,11 @@ export const TRANSLATIONS = {
       sticker: "★ Currently Year 2 MIS",
       year1Title: "Year 1 Basic (Foundation Year) — Final Semester 2",
       currentBadge: "Currently Year 2 MIS Student",
+      sem2Tab: "Semester 2 Results (824/900 · GPA 3.83)",
+      sem1Tab: "Semester 1 Courses (9 Foundation Subjects)",
+      sem1Banner:
+        "Year 1 · Semester 1 Foundation Curriculum — 9 Core Technical & Management Subjects Completed",
+      completedBadge: "Completed",
       totalLabel: "Total Score",
       gpaLabel: "Calculated GPA",
       avgLabel: "Average",
@@ -209,6 +214,11 @@ export const TRANSLATIONS = {
       sticker: "★ បច្ចុប្បន្ន ឆ្នាំទី ២ MIS",
       year1Title: "លទ្ធផលបញ្ចប់ Basic ឆ្នាំទី ១ — Group SX11 Final Semester 2",
       currentBadge: "បច្ចុប្បន្ន៖ និស្សិតឆ្នាំទី ២ ជំនាញ MIS",
+      sem2Tab: "លទ្ធផលឆមាសទី ២ (824/900 · GPA 3.83)",
+      sem1Tab: "មុខវិជ្ជាឆមាសទី ១ (៩ មុខវិជ្ជា)",
+      sem1Banner:
+        "ឆ្នាំទី ១ · ឆមាសទី ១ — មុខវិជ្ជាស្នូលបច្ចេកវិទ្យា និងគ្រប់គ្រងទាំង ៩ ដែលបានបញ្ចប់",
+      completedBadge: "បានបញ្ចប់",
       totalLabel: "ពិន្ទុសរុប (Total)",
       gpaLabel: "GPA សរុប",
       avgLabel: "មធ្យមភាគ",
