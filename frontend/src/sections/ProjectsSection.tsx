@@ -8,6 +8,7 @@ import {
   Info,
   Monitor,
   Play,
+  Search,
   Smartphone,
   Target,
   X,
@@ -28,6 +29,7 @@ interface ProjectsSectionProps {
 
 type ProjectFilter =
   | "All"
+  | "Google Indexed"
   | "Web Systems"
   | "Mobile Apps"
   | "Web Apps"
@@ -220,6 +222,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
   const filteredWebsites =
     filter === "Mobile Apps" || filter === "Web Systems"
       ? []
+      : filter === "Google Indexed"
+      ? PROJECTS.filter((p) => Boolean(p.googleSearchConsole))
       : filter === "All"
       ? PROJECTS
       : PROJECTS.filter((p) => p.filterGroup === filter);
@@ -262,6 +266,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
             {(
               [
                 "All",
+                "Google Indexed",
                 "Web Systems",
                 "Mobile Apps",
                 "Web Apps",
@@ -273,16 +278,36 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                 key={tab}
                 type="button"
                 onClick={() => setFilter(tab)}
-                className={`neo-btn rounded-full px-4 py-2 text-xs sm:text-sm font-bold ${
+                className={`neo-btn rounded-full px-4 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 ${
                   filter === tab
                     ? "bg-[#FACC15] text-[#111827]"
                     : "bg-white text-[#111827]"
                 }`}
               >
-                {tab}
+                {tab === "Google Indexed" && <Search className="w-3.5 h-3.5" />}
+                <span>{tab}</span>
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Google Search Console Official Indexed Banner */}
+        <div className="mt-4 rounded-2xl border-2 border-[#111827] bg-[#86EFAC] shadow-[3px_3px_0_#111827] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-[#111827]">
+            <span className="w-7 h-7 rounded-full bg-white border-2 border-[#111827] flex items-center justify-center shrink-0">
+              <Search className="w-3.5 h-3.5 text-[#2563EB]" />
+            </span>
+            <span>{t.projects.gscBanner}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              setFilter(filter === "Google Indexed" ? "All" : "Google Indexed")
+            }
+            className="neo-btn rounded-full bg-white text-[#111827] px-3.5 py-1 text-xs font-extrabold"
+          >
+            {filter === "Google Indexed" ? "Show All (11)" : "View 4 Sites"}
+          </button>
         </div>
       </FadeIn>
 
@@ -496,6 +521,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                       {project.category}
                     </span>
                   </div>
+                  {project.googleSearchConsole && (
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#86EFAC] border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-2.5 py-1 text-[11px] font-extrabold text-[#111827]">
+                      <Search className="w-3 h-3 text-[#111827]" />
+                      {t.projects.gscBadge}
+                    </span>
+                  )}
                   <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-3 py-1 text-xs font-extrabold text-[#111827] group-hover:scale-105 transition-transform">
                     <Info className="w-3.5 h-3.5 text-[#2563EB]" />
                     {t.projects.detailsBtn}

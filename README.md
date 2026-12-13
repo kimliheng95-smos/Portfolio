@@ -6,6 +6,7 @@ Personal portfolio website for **Kim Liheng**, a Year 2 Management Information S
 
 Designed in a **Neo-Brutalist** UI style with warm cream (`#FFF9E8`), cobalt blue (`#2563EB`), sunny yellow (`#FACC15`), mint green (`#86EFAC`), bubblegum pink (`#F9A8D4`), crisp `2px` dark borders (`#111827`), hard offset shadows, and a curved dark-navy (`#0D152B`) footer.
 
+- **Career Objective / Target Role:** Actively seeking a **Junior Software Developer Internship** (Full-Stack Web & Flutter Mobile App)
 - **Repository:** <https://github.com/kimliheng95-smos/Portfolio>
 - **GitHub Pages URL:** <https://kimliheng95-smos.github.io/Portfolio/> *(requires `Settings -> Pages -> Source: GitHub Actions` enabled on the repository)*
 - **GitHub Profile:** <https://github.com/kimliheng95-smos>
@@ -24,7 +25,7 @@ Designed in a **Neo-Brutalist** UI style with warm cream (`#FFF9E8`), cobalt blu
   - `02` **Full-Stack Mobile App:** Flutter, Dart, Cross-Platform UI, State Management, REST API, Laravel, Spring Boot, Firebase, MySQL, PostgreSQL.
 - **Featured Projects, Web System & Mobile App Video Demos (`ProjectsSection.tsx`):** Filterable showcase (`All`, `Web Systems`, `Mobile Apps`, `Web Apps`, `E-Commerce`, `Games`) featuring 1 Full-Stack School Management System (`ZENO University`), 2 Flutter mobile apps (`CINEFLOW`, `LH Fashion`) with playable MP4 demo videos & modal viewer, and 8 live websites (`1280x800` PNGs) — every project displays verified GitHub languages/tech stacks, bilingual EN/KH purpose, an interactive detail modal, and direct GitHub repository links.
 - **Certificates & Credentials (`CertificatesSection.tsx`):** 15 verified certificates with summary counters, category filters (`All`, `Backend & APIs`, `Frontend & Web`, `Databases`, `Full-Stack & Mobile`), and an interactive detail modal supporting keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`) and Previous/Next buttons.
-- **SETEC Institute Logo, Year 1 Basic Results & Contact (`AboutSection.tsx` / `ContactSection.tsx`):** Showcases the official SETEC Institute logo (`public/images/setec-logo.png`), current **Year 2 MIS Student** status, and full **Year 1 Basic (Group SX11 Final Semester 2)** academic record (`824 / 900` Total · `91.56%` Average · **`3.83 / 4.00` GPA**) with a modal preview of the official score sheet (`public/images/setec-year1-result.jpg`), education timeline bubbles, Telegram contact form, and curved `#0D152B` footer.
+- **SETEC Institute Logo, Year 1 Basic Results & Contact (`AboutSection.tsx` / `ContactSection.tsx`):** Showcases the official SETEC Institute logo (`public/images/setec-logo.png`), current **Year 2 MIS Student** status, and full **Year 1 Basic (Group SX11 Final Semester 2)** academic record (`824 / 880` Total · `93.64%` Average · **`3.94 / 4.00` GPA**) with a modal preview of the official score sheet (`public/images/setec-year1-result.jpg`), education timeline bubbles, Telegram contact form, and curved `#0D152B` footer.
 - **Optional Express Contact API (`backend/server.js`):** Standalone Node.js + Express backend relaying `POST /api/contact` submissions to a Telegram bot via `.env` configuration.
 
 ---
@@ -128,16 +129,19 @@ Portfolio/
 
 ## Featured Websites (`8` Live Websites)
 
-| # | Project Name | Category | Languages & Tech Stack | Purpose (គោលបំណង) | GitHub & Live Link |
+> **Officially Published & Indexed on Google Search Console (`4` Websites):**
+> - **Khmer Calculator Hub** (`08`) · **Khmer Life Helper** (`07`) · **Romduol Arcade Game** (`04`) · **Khmer Card Arena** (`02`)
+
+| # | Project Name | Category | Languages & Tech Stack | Purpose (គោលបំណង) | Google Search Console & Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `01` | **25 Provinces of Cambodia** | Web Apps | **HTML5**, **CSS3**, **JavaScript**, HTML Image Map (`<map>`/`<area>`), Font Awesome | Created at SETEC Institute to help students and travelers explore all 25 Cambodian provinces interactively by clicking regions on the Cambodia map or navbar to read Khmer provincial guides. | [GitHub](https://github.com/kimliheng95-smos/25-Country-in-Cambodia-SETEC.github.io) · [Live Site](https://kimliheng95-smos.github.io/25-Country-in-Cambodia-SETEC.github.io/) · `public/images/projects/01-provinces.png` |
-| `02` | **Khmer Card Arena** | Games | **Java 17**, **Spring Boot 4** (WebSocket/STOMP, Security + JWT, Data JPA), **TypeScript**, **Angular 22**, **Tailwind CSS v4**, **PostgreSQL**, **HTML5 / CSS3**, **Docker** | Built as a real-time multiplayer gaming platform where friends open private/public rooms (`2–6` players) to play Pok Deng PvP, Tien Len, Khmer Dice / Sic Bo, and Baccarat with AI bots, live chat, and win/loss stats. | [GitHub](https://github.com/kimliheng95-smos/khmer-card-arena) · [Live Site](https://kimliheng95-smos.github.io/khmer-card-arena/) · `public/images/projects/02-khmer-card-arena.png` |
+| `02` | **Khmer Card Arena** | Games | **Java 17**, **Spring Boot 4** (WebSocket/STOMP, Security + JWT, Data JPA), **TypeScript**, **Angular 22**, **Tailwind CSS v4**, **PostgreSQL**, **HTML5 / CSS3**, **Docker** | Built as a real-time multiplayer gaming platform where friends open private/public rooms (`2–6` players) to play Pok Deng PvP, Tien Len, Khmer Dice / Sic Bo, and Baccarat with AI bots, live chat, and win/loss stats. | **Google Search Console** · [GitHub](https://github.com/kimliheng95-smos/khmer-card-arena) · [Live Site](https://kimliheng95-smos.github.io/khmer-card-arena/) · `public/images/projects/02-khmer-card-arena.png` |
 | `03` | **HengShop Guitar Store** | E-Commerce | **HTML5**, **CSS3**, **JavaScript**, Font Awesome, Multi-page `EN / ខ្មែរ` | Built as a specialized bilingual e-commerce storefront helping guitarists and buyers browse acoustic guitars, electric guitars, and accessories cleanly with a shopping cart badge. | [GitHub](https://github.com/kimliheng95-smos/Heng-Store-for-guitar) · [Live Site](https://kimliheng95-smos.github.io/Heng-Store-for-guitar/pages/en/index.html) · `public/images/projects/03-guitar-store.png` |
-| `04` | **Romduol Arcade Game** | Games | **TypeScript**, **Angular 22** (+ SSR), **Tailwind CSS v4**, **HTML5**, **CSS3**, **Java 17**, **Spring Boot 4**, **Docker** | Created to bring 10 classic childhood games (Super Mario, Contra, Tank 1990, Pac-Man, Snake, Tetris, Bomberman, Galaga, Brick Breaker, Flappy Bird) to desktop and mobile browsers — offline-ready, no login required, with `localStorage` high scores. | [GitHub](https://github.com/kimliheng95-smos/Romduol-Arcade-Game) · [Live Site](https://kimliheng95-smos.github.io/Romduol-Arcade-Game/) · `public/images/projects/04-romduol-arcade.png` |
+| `04` | **Romduol Arcade Game** | Games | **TypeScript**, **Angular 22** (+ SSR), **Tailwind CSS v4**, **HTML5**, **CSS3**, **Java 17**, **Spring Boot 4**, **Docker** | Created to bring 10 classic childhood games (Super Mario, Contra, Tank 1990, Pac-Man, Snake, Tetris, Bomberman, Galaga, Brick Breaker, Flappy Bird) to desktop and mobile browsers — offline-ready, no login required, with `localStorage` high scores. | **Google Search Console** · [GitHub](https://github.com/kimliheng95-smos/Romduol-Arcade-Game) · [Live Site](https://kimliheng95-smos.github.io/Romduol-Arcade-Game/) · `public/images/projects/04-romduol-arcade.png` |
 | `05` | **Heng's GameStore** | E-Commerce | **HTML5**, **CSS3**, **JavaScript**, Bilingual `EN / ខ្មែរ` | Built as a dark-themed digital PC game storefront enabling gamers to browse pre-installed Steam titles by genre (Horror, Racing, Trending), filter in real time, and manage a cart. | [GitHub](https://github.com/kimliheng95-smos/Heng-Stream-Game) · [Live Site](https://kimliheng95-smos.github.io/Heng-Stream-Game/) · `public/images/projects/05-heng-gamestore.png` |
 | `06` | **LH Store** | E-Commerce | **HTML5**, **CSS3**, **JavaScript**, AOS Scroll Animations, Bilingual `EN / ខ្មែរ` | Developed as the SETEC Year 1 Final Project to deliver a 12-page bilingual (`EN` & `KH`) multi-category e-commerce store covering Health & Beauty, Men's Fashion, Kitchen, and Food & Drinks. | [GitHub](https://github.com/kimliheng95-smos/LH-Store-Setec-Year1.github.io) · [Live Site](https://kimliheng95-smos.github.io/LH-Store-Setec-Year1.github.io/) · `public/images/projects/06-lh-store.png` |
-| `07` | **Khmer Life Helper** | Web Apps | **JavaScript** (ES Modules), **React 19**, **React Router v7**, **Vite 8**, **Bootstrap 5** + Icons, **HTML5 / CSS3**, `localStorage` | Designed to empower Cambodian students and youth with scholarship guides, major exploration, CV/interview preparation, budgeting checklists, and an interactive **12-week personal roadmap** dashboard. | [GitHub](https://github.com/kimliheng95-smos/khmer-life-helper) · [Live Site](https://kimliheng95-smos.github.io/khmer-life-helper/) · `public/images/projects/07-khmer-life-helper.png` |
-| `08` | **Khmer Calculator Hub** | Web Apps | **HTML5**, **JavaScript** (ES Modules), **CSS3**, **Vite 8**, **Firebase Authentication**, **Cloud Firestore**, `localStorage` | Built as an all-in-one online calculation suite for students and everyday finance — upgraded to Vite + Firebase Auth + Cloud Firestore to persist authenticated user calculation history on the cloud. | [GitHub](https://github.com/kimliheng95-smos/Khmer-Calculator-Hub) · [Live Site](https://kimliheng95-smos.github.io/Khmer-Calculator-Hub/) · `public/images/projects/08-khmer-calculator-hub.png` |
+| `07` | **Khmer Life Helper** | Web Apps | **JavaScript** (ES Modules), **React 19**, **React Router v7**, **Vite 8**, **Bootstrap 5** + Icons, **HTML5 / CSS3**, `localStorage` | Designed to empower Cambodian students and youth to **build CVs (CV Builder)**, follow structured **learning roadmaps**, explore scholarships & career paths, budget daily expenses, and track a personalized **12-week roadmap**. | **Google Search Console** · [GitHub](https://github.com/kimliheng95-smos/khmer-life-helper) · [Live Site](https://kimliheng95-smos.github.io/khmer-life-helper/) · `public/images/projects/07-khmer-life-helper.png` |
+| `08` | **Khmer Calculator Hub** | Web Apps | **HTML5**, **JavaScript** (ES Modules), **CSS3**, **Vite 8**, **Firebase Authentication**, **Cloud Firestore**, `localStorage` | Built as an all-in-one online calculator computing everything — **GPA**, **Tax**, **Salary**, personal finance, and academic computations — upgraded to Vite + Firebase Auth + Cloud Firestore to persist authenticated user calculation history on the cloud. | **Google Search Console** · [GitHub](https://github.com/kimliheng95-smos/Khmer-Calculator-Hub) · [Live Site](https://kimliheng95-smos.github.io/Khmer-Calculator-Hub/) · `public/images/projects/08-khmer-calculator-hub.png` |
 
 ### Other Public Repositories on GitHub (`kimliheng95-smos`)
 
@@ -175,7 +179,7 @@ Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certifica
 - **University:** SETEC Institute · Phnom Penh, Cambodia (`public/images/setec-logo.png`)
 - **Current Standing:** **Year 2 Student** in Management Information Systems (MIS)
 - **Year 1 Basic Completion (`Group SX11 · Final Semester 2`):**
-  - **Total Score:** **`824 / 900`** · **Average:** **`91.56%`** · **GPA:** **`3.83 / 4.00`** (`34.50 / 9` on Cambodian `4.0` scale: `85–100 = A/4.00`, `80–84 = B+/3.50`, `70–79 = B/3.00`) · **Overall Grade:** **`A`**
+  - **Total Score:** **`824 / 880`** (`7` subjects out of `100` + `GD II T` & `PR T` out of `90`) · **Average:** **`93.64%`** · **GPA:** **`3.94 / 4.00`** (`35.50 / 9` on Cambodian `4.0` scale from normalized `%`: `85–100% = A/4.00`, `80–84.99% = B+/3.50`, `70–79.99% = B/3.00`) · **Overall Grade:** **`A`**
 
 ### Year 1 — Semester 1 Foundation Curriculum (`9` Core Courses Completed)
 
@@ -193,17 +197,17 @@ Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certifica
 
 ### Year 1 — Semester 2 Final Results (`Group SX11 · Final Semester 2`)
 
-| Subject Code | Subject (English & Khmer) | Score (`/100`) | Grade | Grade Point |
-| :--- | :--- | :---: | :---: | :---: |
-| `A/C T` | Accounting (គណនេយ្យ) | `99` | `A` | `4.00` |
-| `A+ II T` | A+ Computer Repairing II (ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី២) | `100` | `A` | `4.00` |
-| `C# I T` | C# Programming I (ការសរសេរកូដភាសា C# វគ្គទី១) | `98` | `A` | `4.00` |
-| `CC T` | Culture & Civilisation (វប្បធម៌ និងអរិយធម៌) | `95` | `A` | `4.00` |
-| `DS II T` | Data Structure II (រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី២) | `93` | `A` | `4.00` |
-| `ENG 2 T` | English 2 (ភាសាអង់គ្លេស វគ្គទី២) | `85` | `A` | `4.00` |
-| `GD II T` | Graphic Design II (ការរចនាក្រាហ្វិក វគ្គទី២) | `75` | `B` | `3.00` |
-| `PR T` | Public Relations (ទំនាក់ទំនងសាធារណៈ) | `80` | `B+` | `3.50` |
-| `WD I T` | Web Development I (ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី១) | `99` | `A` | `4.00` |
+| Subject Code | Subject (English & Khmer) | Score | Normalized `%` | Grade | Grade Point |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `A/C T` | Accounting (គណនេយ្យ) | `99 / 100` | `99.00%` | `A` | `4.00` |
+| `A+ II T` | A+ Computer Repairing II (ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី២) | `100 / 100` | `100.00%` | `A` | `4.00` |
+| `C# I T` | C# Programming I (ការសរសេរកូដភាសា C# វគ្គទី១) | `98 / 100` | `98.00%` | `A` | `4.00` |
+| `CC T` | Culture & Civilisation (វប្បធម៌ និងអរិយធម៌) | `95 / 100` | `95.00%` | `A` | `4.00` |
+| `DS II T` | Data Structure II (រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី២) | `93 / 100` | `93.00%` | `A` | `4.00` |
+| `ENG 2 T` | English 2 (ភាសាអង់គ្លេស វគ្គទី២) | `85 / 100` | `85.00%` | `A` | `4.00` |
+| `GD II T` | Graphic Design II (ការរចនាក្រាហ្វិក វគ្គទី២) | `75 / 90` | `83.33%` | `B+` | `3.50` |
+| `PR T` | Public Relations (ទំនាក់ទំនងសាធារណៈ) | `80 / 90` | `88.89%` | `A` | `4.00` |
+| `WD I T` | Web Development I (ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី១) | `99 / 100` | `99.00%` | `A` | `4.00` |
 
 ### Year 2 — Semester 1 Courses (`9` Courses · Currently Studying / កំពុងសិក្សា)
 
@@ -219,7 +223,7 @@ Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certifica
 | `GD III` | Graphic Design III | ការរចនាក្រាហ្វិក វគ្គទី៣ | Currently Studying (`កំពុងសិក្សា`) |
 | `UX/UI` | User Experience / User Interface Design | ការរចនាបទពិសោធន៍ និងផ្ទៃអ្នកប្រើប្រាស់ | Currently Studying (`កំពុងសិក្សា`) |
 
-1. **Year 1 -> Year 2 Sem 1 (Currently Studying) · SETEC Institute:** Completed Foundation Year (`Year 1 Basic`) with `824/900` (`3.83 GPA`); currently studying Year 2 Semester 1 (`Networking I`, `C# II`, `Web Development II`, `Data Modeling`, `Database Server Applications I`, `UX/UI`, etc.).
+1. **Year 1 -> Year 2 Sem 1 (Currently Studying) · SETEC Institute:** Completed Foundation Year (`Year 1 Basic`) with `824/880` (`93.64%`, `3.94 GPA`); currently studying Year 2 Semester 1 (`Networking I`, `C# II`, `Web Development II`, `Data Modeling`, `Database Server Applications I`, `UX/UI`, etc.).
 2. **July 2026 · ETEC Center:** Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: `2608219 ETEC`, signed by Director Mr. Heng Pheakna).
 3. **December 2026 · Neo4j GraphAcademy, Science of Apps & Coddy:** 14 industry & skill certifications (`11` With Distinction, `10` with 100% scores).
 

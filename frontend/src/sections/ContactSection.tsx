@@ -271,7 +271,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                             {subj.score}
                           </span>
                           <span className="block text-[10px] font-bold text-[#475569]">
-                            / 100
+                            / {subj.maxScore} ({subj.percent.toFixed(1)}%)
                           </span>
                         </div>
                       </div>
@@ -280,13 +280,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                         <div className="w-full h-2.5 rounded-full bg-white border border-[#111827] overflow-hidden mb-1.5">
                           <div
                             className={`h-full ${
-                              subj.score >= 85
+                              subj.percent >= 85
                                 ? "bg-[#2563EB]"
-                                : subj.score >= 80
+                                : subj.percent >= 80
                                 ? "bg-[#86EFAC]"
                                 : "bg-[#FACC15]"
                             }`}
-                            style={{ width: `${subj.score}%` }}
+                            style={{ width: `${Math.min(subj.percent, 100)}%` }}
                           />
                         </div>
                         <div className="flex items-center justify-between text-[11px] font-bold text-[#334155]">

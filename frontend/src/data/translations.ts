@@ -3,7 +3,7 @@ export type Lang = "en" | "kh";
 export const TRANSLATIONS = {
   en: {
     topTicker:
-      "★ KIM LIHENG · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER APPS + 1 WEB SYSTEM ★ 15 CERTIFICATES ★",
+      "★ KIM LIHENG · SEEKING JUNIOR SOFTWARE DEVELOPER INTERNSHIP ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER APPS + 1 WEB SYSTEM ★ 15 CERTIFICATES ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -22,9 +22,10 @@ export const TRANSLATIONS = {
     statCerts: "Certificates",
     hero: {
       badge: "⚡ Full-Stack Web + Full-Stack Mobile = Software Developer",
+      goalBadge: "🎯 Goal: Seeking Junior Software Developer Internship",
       title: "Full-Stack Web & Mobile Software Developer",
       subtitle:
-        "I'm Kim Liheng, a Year 2 MIS student at SETEC Institute. I specialize in two core tracks — Full-Stack Web Development and Full-Stack Mobile App Development — uniting both to build complete digital solutions as a Software Developer.",
+        "I'm Kim Liheng, a Year 2 MIS student at SETEC Institute seeking a Junior Software Developer Internship. I specialize in two core tracks — Full-Stack Web Development and Full-Stack Mobile App Development — uniting both to build complete digital solutions.",
       ctaProjects: "Explore Projects (11)",
       ctaCerts: "15 Certificates",
       ctaContact: "Contact Me",
@@ -39,7 +40,7 @@ export const TRANSLATIONS = {
       leftSub: "SETEC Institute · Phnom Penh, Cambodia",
       dashTitle: "Management Information Systems (Year 2)",
       dashDesc:
-        "Combining Full-Stack Web and Full-Stack Mobile App development to work as an end-to-end Software Developer — from UI and REST APIs to databases.",
+        "Year 2 MIS student actively seeking a Junior Software Developer Internship — combining Full-Stack Web and Full-Stack Mobile App skills from UI and REST APIs to databases.",
       rightTitle: "2 Core Specialties = Software Developer",
       rightBadge: "Web + Mobile",
       rightPill: "21 Technologies",
@@ -58,6 +59,9 @@ export const TRANSLATIONS = {
       purposeLabel: "Purpose",
       languagesLabel: "Languages & Stack",
       highlightsLabel: "Key Highlights",
+      gscBadge: "Google Search Console",
+      gscBanner:
+        "Officially Published & Indexed on Google Search Console (4 Websites): Khmer Calculator Hub · Khmer Life Helper · Romduol Arcade Game · Khmer Card Arena",
       systemTitle: "Web System Projects & Video Demo",
       systemSticker: "★ Full-Stack System",
       systemSub:
@@ -81,7 +85,7 @@ export const TRANSLATIONS = {
       year1Title: "Year 1 Basic Results & Year 2 MIS Progress",
       currentBadge: "Currently Year 2 · Sem 1 (Studying)",
       y2Sem1Tab: "Year 2 · Sem 1 (9 Studying)",
-      sem2Tab: "Year 1 · Sem 2 Results (824/900 · GPA 3.83)",
+      sem2Tab: "Year 1 · Sem 2 Results (824/880 · GPA 3.94)",
       sem1Tab: "Year 1 · Sem 1 (9 Completed)",
       y2Sem1Banner:
         "Year 2 · Semester 1 (Currently Studying) — 9 Core Networking, Database, Programming & UX/UI Courses",
@@ -94,17 +98,17 @@ export const TRANSLATIONS = {
       avgLabel: "Average",
       gradeLabel: "Overall Grade",
       subjectCol: "Subject",
-      scoreCol: "Score (/100)",
+      scoreCol: "Score",
       gradeCol: "Grade",
       gpCol: "Grade Point",
       viewSheetBtn: "View Official Score Sheet",
       formulaNote:
-        "Calculated on Cambodian 4.0 GPA scale across 9 equal-weight subjects: 85–100 = A (4.00), 80–84 = B+ (3.50), 70–79 = B (3.00) -> 34.50 / 9 = 3.83 GPA.",
+        "GD II T and PR T carry a maximum of 90 points (75/90 = 83.33% B+, 80/90 = 88.89% A); the other 7 subjects are out of 100 -> Total 824/880 (93.64%). Cambodian 4.0 GPA scale across 9 normalized subjects: 35.50 / 9 = 3.94 GPA.",
       milestones: [
         {
           period: "YEAR 1 -> YEAR 2 (CURRENT)",
           quote:
-            "«Completed Foundation Year (Year 1 Basic) at SETEC Institute in Group SX11 with Total 824/900 (91.56%, 3.83 GPA). Currently advancing as a Year 2 MIS Student.»",
+            "«Completed Foundation Year (Year 1 Basic) at SETEC Institute in Group SX11 with Total 824/880 (93.64%, 3.94 GPA). Currently advancing as a Year 2 MIS Student.»",
           author: "SETEC Institute · Phnom Penh",
         },
         {
@@ -122,9 +126,9 @@ export const TRANSLATIONS = {
       ],
     },
     contact: {
-      badge: "★ Let's Work Together",
+      badge: "★ Open for Junior Software Developer Internship",
       title: "Send a Message",
-      sub: "Reach out for Software Developer roles, Full-Stack Web builds, or Flutter Mobile App collaborations.",
+      sub: "Currently seeking a Junior Software Developer Internship! Reach out to discuss internship opportunities, Full-Stack Web builds, or Flutter Mobile App collaborations.",
       nameLabel: "Your Name",
       emailLabel: "Your Email",
       msgLabel: "Your Message",
@@ -132,7 +136,7 @@ export const TRANSLATIONS = {
       statusSent: "Telegram is opening. Please send your message there.",
     },
     footer: {
-      desc: "Software Developer uniting Full-Stack Web and Full-Stack Mobile App development — SETEC Institute Year 2 MIS student in Phnom Penh, Cambodia.",
+      desc: "Year 2 MIS student at SETEC Institute (Phnom Penh, Cambodia) seeking a Junior Software Developer Internship uniting Full-Stack Web and Full-Stack Mobile App development.",
       linksTitle: "Quick Navigation",
       projectsTitle: "Featured Sites",
       creatorTitle: "Software Developer",
@@ -141,7 +145,7 @@ export const TRANSLATIONS = {
   },
   kh: {
     topTicker:
-      "★ គីម លីហេង · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS + 1 WEB SYSTEM ★ វិញ្ញាបនបត្រ ១៥ ★",
+      "★ គីម លីហេង · ស្វែងរក INTERNSHIP ផ្នែក JUNIOR SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS + 1 WEB SYSTEM ★ វិញ្ញាបនបត្រ ១៥ ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -160,9 +164,10 @@ export const TRANSLATIONS = {
     statCerts: "វិញ្ញាបនបត្រ",
     hero: {
       badge: "⚡ Full-Stack Web + Full-Stack Mobile = Software Developer",
+      goalBadge: "🎯 គោលដៅ៖ ស្វែងរក Internship ផ្នែក Junior Software Developer",
       title: "Software Developer ជំនាញ Full-Stack Web & Mobile App",
       subtitle:
-        "ខ្ញុំបាទ គីម លីហេង ជានិស្សិតឆ្នាំទី២ ជំនាញ MIS នៅវិទ្យាស្ថាន SETEC។ ជំនាញស្នូលរបស់ខ្ញុំមានពីរគឺ Full-Stack Web និង Full-Stack Mobile App ដែលបូកបញ្ចូលគ្នាបង្កើតជា Software Developer ពេញលេញ។",
+        "ខ្ញុំបាទ គីម លីហេង ជានិស្សិតឆ្នាំទី២ ជំនាញ MIS នៅវិទ្យាស្ថាន SETEC ដែលមានគោលដៅស្វែងរកឱកាសកម្មសិក្សា (Internship) ផ្នែក Junior Software Developer។ ជំនាញស្នូលរបស់ខ្ញុំមានពីរគឺ Full-Stack Web និង Full-Stack Mobile App។",
       ctaProjects: "មើលគម្រោងទាំង ១១",
       ctaCerts: "វិញ្ញាបនបត្រ ១៥",
       ctaContact: "ទាក់ទងមកខ្ញុំ",
@@ -177,7 +182,7 @@ export const TRANSLATIONS = {
       leftSub: "វិទ្យាស្ថាន SETEC · រាជធានីភ្នំពេញ",
       dashTitle: "ប្រព័ន្ធព័ត៌មានគ្រប់គ្រង (MIS ឆ្នាំទី២)",
       dashDesc:
-        "បញ្ចូលជំនាញ Full-Stack Web និង Full-Stack Mobile App រួមគ្នាដើម្បីអភិវឌ្ឍប្រព័ន្ធ Software ពេញលេញ ចាប់ពី UI, REST API រហូតដល់ Database។",
+        "កំពុងស្វែងរកឱកាសកម្មសិក្សា (Internship) ផ្នែក Junior Software Developer — បញ្ចូលជំនាញ Full-Stack Web និង Full-Stack Mobile App ដើម្បីអភិវឌ្ឍប្រព័ន្ធ Software ពេញលេញ ចាប់ពី UI, REST API រហូតដល់ Database។",
       rightTitle: "ជំនាញស្នូលទាំង ២ = Software Developer",
       rightBadge: "Web + Mobile",
       rightPill: "២១ បច្ចេកវិទ្យា",
@@ -196,6 +201,9 @@ export const TRANSLATIONS = {
       purposeLabel: "គោលបំណង",
       languagesLabel: "ភាសា និងបច្ចេកវិទ្យា",
       highlightsLabel: "ចំណុចសំខាន់ៗ",
+      gscBadge: "Google Search Console",
+      gscBanner:
+        "គេហទំព័រទាំង ៤ ដែលបានដាក់បង្ហោះលើ Google Search Console ជាផ្លូវការ៖ Khmer Calculator Hub · Khmer Life Helper · Romduol Arcade Game · Khmer Card Arena",
       systemTitle: "ប្រព័ន្ធ Web System និងវីដេអូ Demo",
       systemSticker: "★ ប្រព័ន្ធគ្រប់គ្រងសាលារៀន",
       systemSub:
@@ -219,7 +227,7 @@ export const TRANSLATIONS = {
       year1Title: "លទ្ធផលឆ្នាំទី ១ Basic និងមុខវិជ្ជាឆ្នាំទី ២ MIS",
       currentBadge: "បច្ចុប្បន្ន៖ ឆ្នាំទី ២ ឆមាសទី ១ (កំពុងសិក្សា)",
       y2Sem1Tab: "ឆ្នាំទី ២ · ឆមាសទី ១ (កំពុងសិក្សា ៩)",
-      sem2Tab: "ឆ្នាំទី ១ · ឆមាសទី ២ (824/900 · GPA 3.83)",
+      sem2Tab: "ឆ្នាំទី ១ · ឆមាសទី ២ (824/880 · GPA 3.94)",
       sem1Tab: "ឆ្នាំទី ១ · ឆមាសទី ១ (បានបញ្ចប់ ៩)",
       y2Sem1Banner:
         "ឆ្នាំទី ២ · ឆមាសទី ១ (កំពុងសិក្សា) — មុខវិជ្ជាជំនាញ Networking, C# II, Web Dev II, Data Modeling & UX/UI ទាំង ៩",
@@ -232,17 +240,17 @@ export const TRANSLATIONS = {
       avgLabel: "មធ្យមភាគ",
       gradeLabel: "និទ្ទេសរួម",
       subjectCol: "មុខវិជ្ជា",
-      scoreCol: "ពិន្ទុ (/100)",
+      scoreCol: "ពិន្ទុ",
       gradeCol: "និទ្ទេស",
       gpCol: "ពិន្ទុ GPA",
       viewSheetBtn: "មើលតារាងពិន្ទុផ្លូវការ",
       formulaNote:
-        "គណនាតាមមាត្រដ្ឋាន GPA 4.0 នៃកម្ពុជាលើ ៩ មុខវិជ្ជាស្មើទម្ងន់៖ 85–100 = A (4.00), 80–84 = B+ (3.50), 70–79 = B (3.00) -> 34.50 / 9 = GPA 3.83។",
+        "មុខវិជ្ជា GD II T និង PR T មានពិន្ទុពេញត្រឹម 90 (75/90 = 83.33% B+, 80/90 = 88.89% A) និង ៧ មុខវិជ្ជាទៀតពេញ 100 -> សរុប 824/880 (93.64%)។ គណនាតាមមាត្រដ្ឋាន GPA 4.0 នៃកម្ពុជា៖ 35.50 / 9 = GPA 3.94។",
       milestones: [
         {
           period: "ឆ្នាំទី ១ -> ឆ្នាំទី ២ (បច្ចុប្បន្ន)",
           quote:
-            "«បានបញ្ចប់ថ្នាក់ Basic ឆ្នាំទី ១ នៅវិទ្យាស្ថានស៊ីតិក (SETEC Group SX11) ដោយទទួលពិន្ទុសរុប 824/900 (91.56%, GPA 3.83/4.00)។ បច្ចុប្បន្នជានិស្សិតឆ្នាំទី ២ ជំនាញ MIS។»",
+            "«បានបញ្ចប់ថ្នាក់ Basic ឆ្នាំទី ១ នៅវិទ្យាស្ថានស៊ីតិក (SETEC Group SX11) ដោយទទួលពិន្ទុសរុប 824/880 (93.64%, GPA 3.94/4.00)។ បច្ចុប្បន្នជានិស្សិតឆ្នាំទី ២ ជំនាញ MIS។»",
           author: "វិទ្យាស្ថានស៊ីតិក (SETEC Institute) · ភ្នំពេញ",
         },
         {
@@ -260,9 +268,9 @@ export const TRANSLATIONS = {
       ],
     },
     contact: {
-      badge: "★ តោះសហការគ្នា",
+      badge: "★ ស្វែងរក Internship · Junior Software Developer",
       title: "ផ្ញើសារទំនាក់ទំនង",
-      sub: "អាចទាក់ទងសម្រាប់ការងារ Software Developer, Full-Stack Web ឬ Flutter Mobile App។",
+      sub: "កំពុងស្វែងរកឱកាសកម្មសិក្សា (Internship) ផ្នែក Junior Software Developer! សូមទាក់ទងមកខ្ញុំសម្រាប់ឱកាសកម្មសិក្សា ឬសហការលើ Full-Stack Web និង Flutter Mobile App។",
       nameLabel: "ឈ្មោះរបស់អ្នក",
       emailLabel: "អ៊ីមែលរបស់អ្នក",
       msgLabel: "សាររបស់អ្នក",
@@ -270,7 +278,7 @@ export const TRANSLATIONS = {
       statusSent: "កំពុងបើក Telegram សូមបញ្ចប់ការផ្ញើសារនៅទីនោះ។",
     },
     footer: {
-      desc: "Software Developer ដែលបូកបញ្ចូលជំនាញ Full-Stack Web និង Full-Stack Mobile App — និស្សិត MIS ឆ្នាំទី២ នៅវិទ្យាស្ថាន SETEC ភ្នំពេញ។",
+      desc: "និស្សិត MIS ឆ្នាំទី២ នៅវិទ្យាស្ថាន SETEC ភ្នំពេញ — កំពុងស្វែងរកឱកាសកម្មសិក្សា (Internship) ផ្នែក Junior Software Developer ដោយបូកបញ្ចូលជំនាញ Full-Stack Web និង Full-Stack Mobile App។",
       linksTitle: "ផ្នែកនានា",
       projectsTitle: "គេហទំព័រសំខាន់ៗ",
       creatorTitle: "Software Developer",

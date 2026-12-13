@@ -97,6 +97,7 @@ export interface ProjectItem {
   screenshot: string;
   highlights: string[];
   accentGradient: string;
+  googleSearchConsole?: boolean;
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -145,8 +146,14 @@ export const PROJECTS: ProjectItem[] = [
     link: "https://kimliheng95-smos.github.io/khmer-card-arena/",
     repoUrl: "https://github.com/kimliheng95-smos/khmer-card-arena",
     screenshot: assetUrl("images/projects/02-khmer-card-arena.png"),
-    highlights: ["WebSocket Multiplayer", "Spring Security + JWT", "4 Khmer & Casino Modes"],
+    highlights: [
+      "WebSocket Multiplayer",
+      "Spring Security + JWT",
+      "4 Khmer & Casino Modes",
+      "Google Search Console",
+    ],
     accentGradient: "from-[#0E172A] via-[#B600A8]/65 to-[#1E293B]",
+    googleSearchConsole: true,
   },
   {
     number: "03",
@@ -193,8 +200,14 @@ export const PROJECTS: ProjectItem[] = [
     link: "https://kimliheng95-smos.github.io/Romduol-Arcade-Game/",
     repoUrl: "https://github.com/kimliheng95-smos/Romduol-Arcade-Game",
     screenshot: assetUrl("images/projects/04-romduol-arcade.png"),
-    highlights: ["10 Retro Classics", "Keyboard & Touch Controls", "LocalStorage High Scores"],
+    highlights: [
+      "10 Retro Classics",
+      "Keyboard & Touch Controls",
+      "LocalStorage High Scores",
+      "Google Search Console",
+    ],
     accentGradient: "from-[#130824] via-[#7621B0]/70 to-[#0C0C0C]",
+    googleSearchConsole: true,
   },
   {
     number: "05",
@@ -244,13 +257,13 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web Application",
     filterGroup: "Web Apps",
     description:
-      "React 19 web app guiding Cambodian students and youth across scholarships, careers, life planning, and a 12-week roadmap.",
+      "React 19 platform built for CV Building, Learning Roadmaps, scholarships, career readiness, and personal 12-week goal tracking — published officially on Google Search Console.",
     descriptionKh:
-      "កម្មវិធី Web App សម្រាប់សិស្ស និងយុវជនកម្ពុជា ផ្តល់ព័ត៌មានអាហារូបករណ៍ ការងារ ផែនការជីវិត និងគោលដៅ ១២ សប្តាហ៍ផ្ទាល់ខ្លួន។",
+      "កម្មវិធី Web App សម្រាប់បង្កើត CV (CV Builder), រៀបចំផែនទីការសិក្សា (Learning Roadmap), អាហារូបករណ៍, ត្រៀមអាជីព និងផែនការ ១២ សប្តាហ៍ — បោះពុម្ពលើ Google Search Console ជាផ្លូវការ។",
     purpose:
-      "Designed to guide Cambodian students and young adults in study, career readiness, and personal budgeting — generating an interactive 12-week personal roadmap with browser-saved progress tracking.",
+      "Designed to help Cambodian students and youth build CVs, map out structured learning roadmaps, prepare for interviews & scholarships, budget daily expenses, and track a personalized 12-week roadmap.",
     purposeKh:
-      "បង្កើតឡើងក្នុងគោលបំណងជួយណែនាំសិស្ស និស្សិត និងយុវជនកម្ពុជាលើការសិក្សា ការត្រៀមសម្ភាសន៍ការងារ ការគ្រប់គ្រងថវិកា និងបង្កើតផែនការគោលដៅ ១២ សប្តាហ៍ដោយរក្សាទុកក្នុង Browser។",
+      "បង្កើតឡើងក្នុងគោលបំណងជួយសិស្ស និស្សិត និងយុវជនកម្ពុជា បង្កើតប្រវត្តិរូបការងារ (Build CV), រៀបចំផែនទីការសិក្សា (Learning Roadmap), ស្វែងរកអាហារូបករណ៍ និងតាមដានគោលដៅ ១២ សប្តាហ៍ផ្ទាល់ខ្លួន។",
     languages: [
       "JavaScript (React 19)",
       "React Router v7",
@@ -262,8 +275,14 @@ export const PROJECTS: ProjectItem[] = [
     link: "https://kimliheng95-smos.github.io/khmer-life-helper/",
     repoUrl: "https://github.com/kimliheng95-smos/khmer-life-helper",
     screenshot: assetUrl("images/projects/07-khmer-life-helper.png"),
-    highlights: ["12-Week Goal Roadmap", "Study & Career Guides", "LocalStorage Progress"],
+    highlights: [
+      "CV Builder",
+      "Learning Roadmap",
+      "12-Week Goal Tracker",
+      "Google Search Console",
+    ],
     accentGradient: "from-[#091A1A] via-[#0F766E]/60 to-[#0C0C0C]",
+    googleSearchConsole: true,
   },
   {
     number: "08",
@@ -271,13 +290,13 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web Application",
     filterGroup: "Web Apps",
     description:
-      "All-in-one online calculation platform for study and finance powered by Vite, Firebase Authentication, and Cloud Firestore.",
+      "All-in-one online calculator computing everything — GPA, Tax, Salary, finance, education, and everyday formulas — powered by Vite, Firebase Auth & Cloud Firestore and indexed on Google Search Console.",
     descriptionKh:
-      "គេហទំព័រប្រមូលផ្តុំម៉ាស៊ីនគិតលេខសម្រាប់ការសិក្សា និងហិរញ្ញវត្ថុ ភ្ជាប់ជាមួយ Firebase Authentication និង Cloud Firestore សម្រាប់រក្សាទុកប្រវត្តិគណនា។",
+      "គេហទំព័រគណនាអ្វីៗគ្រប់យ៉ាងគ្រប់មុខ ដូចជា ការគណនា GPA, ពន្ធ (Tax), ប្រាក់ខែ (Salary), ហិរញ្ញវត្ថុ និងការសិក្សា — ភ្ជាប់ Firebase Auth & Firestore និងបោះពុម្ពលើ Google Search Console ជាផ្លូវការ។",
     purpose:
-      "Built as a centralized calculation suite for Cambodian students and everyday finance tasks — upgraded to Firebase Auth and Cloud Firestore so logged-in users keep cloud-synced calculation history.",
+      "Built as an all-in-one calculation platform for students, employees, and daily finance — covering GPA, Tax, Salary, loans, and academic math with Firebase Auth & Cloud Firestore history sync.",
     purposeKh:
-      "បង្កើតឡើងក្នុងគោលបំណងផ្តល់ឧបករណ៍គណនាគ្រប់មុខសម្រាប់ការសិក្សា និងហិរញ្ញវត្ថុប្រចាំថ្ងៃ ដោយប្រើ Firebase Auth និង Firestore ដើម្បីរក្សាទុកប្រវត្តិគណនារបស់អ្នកប្រើប្រាស់លើ Cloud។",
+      "បង្កើតឡើងក្នុងគោលបំណងផ្តល់កម្មវិធីគណនាអ្វីៗគ្រប់យ៉ាងសម្រាប់សិស្ស និងការងារប្រចាំថ្ងៃ ដូចជា គណនា GPA, គណនាពន្ធ (Tax), គណនាប្រាក់ខែ (Salary) និងហិរញ្ញវត្ថុ ដោយរក្សាទុកប្រវត្តិលើ Cloud Firestore។",
     languages: [
       "HTML5",
       "JavaScript (ES Modules)",
@@ -289,8 +308,14 @@ export const PROJECTS: ProjectItem[] = [
     link: "https://kimliheng95-smos.github.io/Khmer-Calculator-Hub/",
     repoUrl: "https://github.com/kimliheng95-smos/Khmer-Calculator-Hub",
     screenshot: assetUrl("images/projects/08-khmer-calculator-hub.png"),
-    highlights: ["Firebase Auth", "Firestore Cloud History", "Multi-Calculator Suite"],
+    highlights: [
+      "GPA · Tax · Salary & More",
+      "Firebase Auth & Firestore",
+      "All-in-One Calculators",
+      "Google Search Console",
+    ],
     accentGradient: "from-[#121324] via-[#6366F1]/55 to-[#0C0C0C]",
+    googleSearchConsole: true,
   },
 ];
 
@@ -635,20 +660,26 @@ export interface AcademicCourseInfo {
 
 export interface AcademicSubjectScore extends AcademicCourseInfo {
   score: number;
+  maxScore: number;
 }
 
 export interface GradedSubjectScore extends AcademicSubjectScore {
+  percent: number;
   grade: string;
   points: number;
 }
 
-export function scoreToGradeInfo(score: number): { grade: string; points: number } {
-  if (score >= 85) return { grade: "A", points: 4.0 };
-  if (score >= 80) return { grade: "B+", points: 3.5 };
-  if (score >= 70) return { grade: "B", points: 3.0 };
-  if (score >= 65) return { grade: "C+", points: 2.5 };
-  if (score >= 50) return { grade: "C", points: 2.0 };
-  return { grade: "F", points: 0.0 };
+export function scoreToGradeInfo(
+  score: number,
+  maxScore = 100
+): { percent: number; grade: string; points: number } {
+  const percent = (score / maxScore) * 100;
+  if (percent >= 85) return { percent, grade: "A", points: 4.0 };
+  if (percent >= 80) return { percent, grade: "B+", points: 3.5 };
+  if (percent >= 70) return { percent, grade: "B", points: 3.0 };
+  if (percent >= 65) return { percent, grade: "C+", points: 2.5 };
+  if (percent >= 50) return { percent, grade: "C", points: 2.0 };
+  return { percent, grade: "F", points: 0.0 };
 }
 
 export const YEAR1_SEMESTER1_COURSES: AcademicCourseInfo[] = [
@@ -676,26 +707,26 @@ export const YEAR2_SEMESTER1_COURSES: AcademicCourseInfo[] = [
 ];
 
 const RAW_YEAR1_SCORES: AcademicSubjectScore[] = [
-  { code: "A/C T", label: "Accounting", labelKh: "គណនេយ្យ", score: 99 },
-  { code: "A+ II T", label: "A+ Computer Repairing II", labelKh: "ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី២", score: 100 },
-  { code: "C# I T", label: "C# Programming I", labelKh: "ការសរសេរកូដភាសា C# វគ្គទី១", score: 98 },
-  { code: "CC T", label: "Culture & Civilisation", labelKh: "វប្បធម៌ និងអរិយធម៌", score: 95 },
-  { code: "DS II T", label: "Data Structure II", labelKh: "រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី២", score: 93 },
-  { code: "ENG 2 T", label: "English 2", labelKh: "ភាសាអង់គ្លេស វគ្គទី២", score: 85 },
-  { code: "GD II T", label: "Graphic Design II", labelKh: "ការរចនាក្រាហ្វិក វគ្គទី២", score: 75 },
-  { code: "PR T", label: "Public Relations", labelKh: "ទំនាក់ទំនងសាធារណៈ", score: 80 },
-  { code: "WD I T", label: "Web Development I", labelKh: "ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី១", score: 99 },
+  { code: "A/C T", label: "Accounting", labelKh: "គណនេយ្យ", score: 99, maxScore: 100 },
+  { code: "A+ II T", label: "A+ Computer Repairing II", labelKh: "ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី២", score: 100, maxScore: 100 },
+  { code: "C# I T", label: "C# Programming I", labelKh: "ការសរសេរកូដភាសា C# វគ្គទី១", score: 98, maxScore: 100 },
+  { code: "CC T", label: "Culture & Civilisation", labelKh: "វប្បធម៌ និងអរិយធម៌", score: 95, maxScore: 100 },
+  { code: "DS II T", label: "Data Structure II", labelKh: "រចនាសម្ព័ន្ធទិន្នន័យ វគ្គទី២", score: 93, maxScore: 100 },
+  { code: "ENG 2 T", label: "English 2", labelKh: "ភាសាអង់គ្លេស វគ្គទី២", score: 85, maxScore: 100 },
+  { code: "GD II T", label: "Graphic Design II", labelKh: "ការរចនាក្រាហ្វិក វគ្គទី២", score: 75, maxScore: 90 },
+  { code: "PR T", label: "Public Relations", labelKh: "ទំនាក់ទំនងសាធារណៈ", score: 80, maxScore: 90 },
+  { code: "WD I T", label: "Web Development I", labelKh: "ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី១", score: 99, maxScore: 100 },
 ];
 
 const GRADED_YEAR1_SUBJECTS: GradedSubjectScore[] = RAW_YEAR1_SCORES.map((item) => ({
   ...item,
-  ...scoreToGradeInfo(item.score),
+  ...scoreToGradeInfo(item.score, item.maxScore),
 }));
 
 const TOTAL_SCORE = GRADED_YEAR1_SUBJECTS.reduce((sum, item) => sum + item.score, 0);
-const MAX_SCORE = GRADED_YEAR1_SUBJECTS.length * 100;
+const MAX_SCORE = GRADED_YEAR1_SUBJECTS.reduce((sum, item) => sum + item.maxScore, 0);
 const GRADE_POINTS_SUM = GRADED_YEAR1_SUBJECTS.reduce((sum, item) => sum + item.points, 0);
-const AVG_PERCENT = TOTAL_SCORE / GRADED_YEAR1_SUBJECTS.length;
+const AVG_PERCENT = (TOTAL_SCORE / MAX_SCORE) * 100;
 
 export const YEAR1_ACADEMIC_RESULT = {
   institution: "SETEC Institute",
@@ -718,5 +749,5 @@ export const YEAR1_ACADEMIC_RESULT = {
   averagePercent: AVG_PERCENT.toFixed(2),
   gradePointsSum: GRADE_POINTS_SUM.toFixed(2),
   gpa: (GRADE_POINTS_SUM / GRADED_YEAR1_SUBJECTS.length).toFixed(2),
-  overallGrade: scoreToGradeInfo(AVG_PERCENT).grade,
+  overallGrade: scoreToGradeInfo(TOTAL_SCORE, MAX_SCORE).grade,
 };

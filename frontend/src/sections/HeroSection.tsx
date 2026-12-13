@@ -194,9 +194,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Text Content */}
               <div className="lg:col-span-7 text-white">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-4 py-1 text-xs sm:text-sm font-bold text-[#111827] mb-5">
-                  {t.hero.badge}
-                </span>
+                <div className="flex flex-wrap items-center gap-2.5 mb-5">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-4 py-1 text-xs sm:text-sm font-bold text-[#111827]">
+                    {t.hero.badge}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#86EFAC] border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-4 py-1 text-xs sm:text-sm font-extrabold text-[#111827]">
+                    {t.hero.goalBadge}
+                  </span>
+                </div>
 
                 <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-white mb-4">
                   {t.hero.title}
