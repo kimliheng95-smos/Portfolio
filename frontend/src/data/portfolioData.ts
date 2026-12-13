@@ -201,6 +201,57 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export interface MobileAppItem {
+  number: string;
+  name: string;
+  category: string;
+  description: string;
+  descriptionKh: string;
+  tech: string[];
+  features: string[];
+  video: string;
+  badgeBg: string;
+}
+
+export const MOBILE_APPS: MobileAppItem[] = [
+  {
+    number: "M1",
+    name: "CINEFLOW",
+    category: "Cinema Booking App",
+    description:
+      "Bilingual (Khmer & English) Flutter cinema ticket booking app with showtimes across branches, interactive Standard/VIP/Twin seat picker, promo codes, KHR/USD KHQR payment, and instant QR E-Tickets.",
+    descriptionKh:
+      "កម្មវិធីកក់សំបុត្រកុនដោយ Flutter (ខ្មែរ & អង់គ្លេស) មានរើសរោងកុន ម៉ោងបញ្ចាំង រើសកៅអីផ្ទាល់ ប្រូម៉ូកូដ បង់ប្រាក់តាម KHQR និង E-Ticket QR។",
+    tech: ["Flutter", "Dart", "KHQR Payment", "QR E-Ticket"],
+    features: [
+      "Movie Carousel & Showtimes",
+      "Interactive Seat Selection",
+      "Bakong / KHQR Checkout",
+      "Instant QR E-Ticket Pass",
+    ],
+    video: assetUrl("videos/cineflow-demo.mp4"),
+    badgeBg: "bg-[#F9A8D4]",
+  },
+  {
+    number: "M2",
+    name: "LH Fashion",
+    category: "Mobile E-Commerce App",
+    description:
+      "Flutter streetwear & fashion shopping app featuring authentication, category filtering, wishlist favorites, live cart quantity & total calculation, ABA/Bakong KHQR checkout, order tracking, and user profile.",
+    descriptionKh:
+      "កម្មវិធីទិញសម្លៀកបំពាក់ដោយ Flutter មានមុខងារ Sign In ស្វែងរកទំនិញ Favorites កន្ត្រកទំនិញ បង់ប្រាក់ KHQR តាមដានការបញ្ជាទិញ និង Profile។",
+    tech: ["Flutter", "Dart", "KHQR Payment", "E-Commerce"],
+    features: [
+      "Auth & Product Catalog",
+      "Favorites & Live Cart",
+      "ABA / Bakong KHQR Pay",
+      "Order Status & Profile",
+    ],
+    video: assetUrl("videos/lh-fashion-demo.mp4"),
+    badgeBg: "bg-[#86EFAC]",
+  },
+];
+
 export type CertificateCategory =
   | "All"
   | "Backend & APIs"

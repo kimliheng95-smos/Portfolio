@@ -3,7 +3,7 @@ export type Lang = "en" | "kh";
 export const TRANSLATIONS = {
   en: {
     topTicker:
-      "★ KIM LIHENG · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 15 CERTIFICATES (11 DISTINCTIONS) ★ 8 LIVE WEBSITES ★",
+      "★ KIM LIHENG · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER MOBILE APPS ★ 15 CERTIFICATES ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -15,7 +15,8 @@ export const TRANSLATIONS = {
       contact: "Let's Talk",
     },
     subNavBadge: "★ Full-Stack Web + Full-Stack Mobile = Software Developer",
-    statProjects: "Live Sites",
+    statProjects: "Websites",
+    statMobile: "Mobile Apps",
     statDistinctions: "Distinctions",
     statCerts: "Certificates",
     hero: {
@@ -23,7 +24,7 @@ export const TRANSLATIONS = {
       title: "Full-Stack Web & Mobile Software Developer",
       subtitle:
         "I'm Kim Liheng, a Year 2 MIS student at SETEC Institute. I specialize in two core tracks — Full-Stack Web Development and Full-Stack Mobile App Development — uniting both to build complete digital solutions as a Software Developer.",
-      ctaProjects: "Explore 8 Projects",
+      ctaProjects: "Explore Projects (10)",
       ctaCerts: "15 Certificates",
       ctaContact: "Contact Me",
       cardSticker: "Software Developer",
@@ -47,9 +48,15 @@ export const TRANSLATIONS = {
     },
     projects: {
       title: "Featured Projects",
-      subtitle: "Click any UI preview or button to launch the live deployed website.",
-      sticker: "★ 8 Live Websites",
+      subtitle:
+        "Explore 8 live deployed websites and 2 Flutter mobile apps with interactive video demos.",
+      sticker: "★ 8 Web + 2 Mobile",
       openBtn: "Live Project",
+      mobileTitle: "Mobile App Projects & Video Demos",
+      mobileSticker: "★ 2 Flutter Apps",
+      mobileSub:
+        "Watch real mobile app walkthroughs featuring KHQR payments, interactive booking, and e-commerce flows.",
+      watchDemoBtn: "Watch Demo Video",
     },
     certificates: {
       title: "Certificates & Credentials",
@@ -82,7 +89,7 @@ export const TRANSLATIONS = {
   },
   kh: {
     topTicker:
-      "★ គីម លីហេង · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ វិញ្ញាបនបត្រ ១៥ ★ គេហទំព័រ ៨ ★",
+      "★ គីម លីហេង · SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS ★ វិញ្ញាបនបត្រ ១៥ ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -95,6 +102,7 @@ export const TRANSLATIONS = {
     },
     subNavBadge: "★ Full-Stack Web + Full-Stack Mobile = Software Developer",
     statProjects: "គេហទំព័រ",
+    statMobile: "Mobile Apps",
     statDistinctions: "កម្រិតល្អប្រសើរ",
     statCerts: "វិញ្ញាបនបត្រ",
     hero: {
@@ -102,7 +110,7 @@ export const TRANSLATIONS = {
       title: "Software Developer ជំនាញ Full-Stack Web & Mobile App",
       subtitle:
         "ខ្ញុំបាទ គីម លីហេង ជានិស្សិតឆ្នាំទី២ ជំនាញ MIS នៅវិទ្យាស្ថាន SETEC។ ជំនាញស្នូលរបស់ខ្ញុំមានពីរគឺ Full-Stack Web និង Full-Stack Mobile App ដែលបូកបញ្ចូលគ្នាបង្កើតជា Software Developer ពេញលេញ។",
-      ctaProjects: "មើលគម្រោងទាំង ៨",
+      ctaProjects: "មើលគម្រោងទាំង ១០",
       ctaCerts: "វិញ្ញាបនបត្រ ១៥",
       ctaContact: "ទាក់ទងមកខ្ញុំ",
       cardSticker: "Software Developer",
@@ -125,10 +133,16 @@ export const TRANSLATIONS = {
         "ការបូកបញ្ចូលគ្នារវាង Full-Stack Web (Frontend, Backend, Databases) និង Full-Stack Mobile App (Flutter, Dart, APIs, Cloud) បង្កើតបានជា Software Developer ពេញលេញ។",
     },
     projects: {
-      title: "គម្រោងគេហទំព័រសំខាន់ៗ",
-      subtitle: "ចុចលើរូបភាព UI ឬប៊ូតុង ដើម្បីចូលទៅកាន់គេហទំព័រផ្ទាល់។",
-      sticker: "★ គេហទំព័រ ៨",
+      title: "គម្រោងសំខាន់ៗ",
+      subtitle:
+        "បង្ហាញគេហទំព័រផ្ទាល់ទាំង ៨ និងកម្មវិធីទូរស័ព្ទ Flutter ទាំង ២ ព្រមទាំងវីដេអូ Demo។",
+      sticker: "★ 8 Web + 2 Mobile",
       openBtn: "បើកមើលផ្ទាល់",
+      mobileTitle: "គម្រោង Mobile App និងវីដេអូ Demo",
+      mobileSticker: "★ កម្មវិធី Flutter ២",
+      mobileSub:
+        "ទស្សនាវីដេអូ Demo ពិតប្រាកដនៃកម្មវិធីទូរស័ព្ទ ដែលមានការទូទាត់ KHQR, កក់សំបុត្រ និង E-Commerce។",
+      watchDemoBtn: "ទស្សនាវីដេអូ Demo",
     },
     certificates: {
       title: "វិញ្ញាបនបត្រ និងស្នាដៃ",

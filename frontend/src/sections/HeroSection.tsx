@@ -151,6 +151,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="neo-card-sm rounded-full bg-white px-3 py-1 text-xs font-bold text-[#111827]">
               {t.statProjects}: 8
             </span>
+            <span className="neo-card-sm rounded-full bg-[#93C5FD] px-3 py-1 text-xs font-bold text-[#111827]">
+              {t.statMobile}: 2
+            </span>
             <span className="neo-card-sm rounded-full bg-[#F9A8D4] px-3 py-1 text-xs font-bold text-[#111827]">
               {t.statDistinctions}: 11
             </span>
