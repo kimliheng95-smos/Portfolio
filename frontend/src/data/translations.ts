@@ -50,17 +50,22 @@ export const TRANSLATIONS = {
     projects: {
       title: "Featured Projects",
       subtitle:
-        "Explore 8 live deployed websites, 1 Full-Stack School Management System, and 2 Flutter mobile apps with interactive video demos.",
+        "Explore 8 live deployed websites, 1 Full-Stack School Management System, and 2 Flutter mobile apps — complete with GitHub languages, tech stacks, and project goals.",
       sticker: "★ 8 Web + 2 Mobile + 1 System",
       openBtn: "Live Project",
+      detailsBtn: "Details",
+      repoBtn: "GitHub Code",
+      purposeLabel: "Purpose",
+      languagesLabel: "Languages & Stack",
+      highlightsLabel: "Key Highlights",
       systemTitle: "Web System Projects & Video Demo",
       systemSticker: "★ Full-Stack System",
       systemSub:
-        "Explore a bilingual University & School Management System featuring analytics dashboards, PDF exports, and batch ID card printing.",
+        "Explore a bilingual University & School Management System built with React 19, TypeScript, Tailwind CSS v4, and Laravel 13 PHP API.",
       mobileTitle: "Mobile App Projects & Video Demos",
       mobileSticker: "★ 2 Flutter Apps",
       mobileSub:
-        "Watch real mobile app walkthroughs featuring KHQR payments, interactive booking, and e-commerce flows.",
+        "Watch real full-stack mobile app demos powered by Flutter, Dart, Laravel PHP, MySQL, Firebase, and Bakong KHQR.",
       watchDemoBtn: "Watch Demo Video",
     },
     certificates: {
@@ -141,17 +146,22 @@ export const TRANSLATIONS = {
     projects: {
       title: "គម្រោងសំខាន់ៗ",
       subtitle:
-        "បង្ហាញគេហទំព័រផ្ទាល់ទាំង ៨, ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ១ និងកម្មវិធីទូរស័ព្ទ Flutter ទាំង ២ ព្រមទាំងវីដេអូ Demo។",
+        "បង្ហាញគេហទំព័រផ្ទាល់ទាំង ៨, ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ១ និងកម្មវិធីទូរស័ព្ទ Flutter ទាំង ២ — មានព័ត៌មានលម្អិតពីភាសាសរសេរកម្មវិធី គោលបំណង និងកូដលើ GitHub។",
       sticker: "★ 8 Web + 2 Mobile + 1 System",
       openBtn: "បើកមើលផ្ទាល់",
+      detailsBtn: "ព័ត៌មានលម្អិត",
+      repoBtn: "កូដ GitHub",
+      purposeLabel: "គោលបំណង",
+      languagesLabel: "ភាសា និងបច្ចេកវិទ្យា",
+      highlightsLabel: "ចំណុចសំខាន់ៗ",
       systemTitle: "ប្រព័ន្ធ Web System និងវីដេអូ Demo",
       systemSticker: "★ ប្រព័ន្ធគ្រប់គ្រងសាលារៀន",
       systemSub:
-        "ទស្សនាវីដេអូ Demo ពិតប្រាកដនៃប្រព័ន្ធគ្រប់គ្រងសាលារៀន ZENO University ដែលមានផ្ទាំង Dashboard, Print កាត និង Export PDF។",
+        "ទស្សនាវីដេអូ Demo ពិតប្រាកដនៃប្រព័ន្ធគ្រប់គ្រងសាលារៀន ZENO University សាងសង់ដោយ React 19, TypeScript, Tailwind CSS v4 និង Laravel 13 PHP API។",
       mobileTitle: "គម្រោង Mobile App និងវីដេអូ Demo",
       mobileSticker: "★ កម្មវិធី Flutter ២",
       mobileSub:
-        "ទស្សនាវីដេអូ Demo ពិតប្រាកដនៃកម្មវិធីទូរស័ព្ទ ដែលមានការទូទាត់ KHQR, កក់សំបុត្រ និង E-Commerce។",
+        "ទស្សនាវីដេអូ Demo ពិតប្រាកដនៃកម្មវិធីទូរស័ព្ទ ដែលសាងសង់ដោយ Flutter, Dart, Laravel PHP, MySQL, Firebase និង Bakong KHQR។",
       watchDemoBtn: "ទស្សនាវីដេអូ Demo",
     },
     certificates: {

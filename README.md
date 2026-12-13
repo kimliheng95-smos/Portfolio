@@ -22,7 +22,7 @@ Designed in a **Neo-Brutalist** UI style with warm cream (`#FFF9E8`), cobalt blu
 - **2 Core Engineering Tracks (`AboutSection.tsx`):**
   - `01` **Full-Stack Web:** React, Next.js, Angular, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Java, Spring Boot, PHP, Laravel, Node.js, REST API, MySQL, PostgreSQL, Neo4j.
   - `02` **Full-Stack Mobile App:** Flutter, Dart, Cross-Platform UI, State Management, REST API, Laravel, Spring Boot, Firebase, MySQL, PostgreSQL.
-- **Featured Projects, Web System & Mobile App Video Demos (`ProjectsSection.tsx`):** Filterable showcase (`All`, `Web Systems`, `Mobile Apps`, `Web Apps`, `E-Commerce`, `Games`) featuring 1 Full-Stack School Management System (`ZENO University`), 2 Flutter mobile apps (`CINEFLOW`, `LH Fashion`) with playable MP4 demo videos & modal viewer, alongside 8 live websites (`1280x800` PNGs).
+- **Featured Projects, Web System & Mobile App Video Demos (`ProjectsSection.tsx`):** Filterable showcase (`All`, `Web Systems`, `Mobile Apps`, `Web Apps`, `E-Commerce`, `Games`) featuring 1 Full-Stack School Management System (`ZENO University`), 2 Flutter mobile apps (`CINEFLOW`, `LH Fashion`) with playable MP4 demo videos & modal viewer, and 8 live websites (`1280x800` PNGs) — every project displays verified GitHub languages/tech stacks, bilingual EN/KH purpose, an interactive detail modal, and direct GitHub repository links.
 - **Certificates & Credentials (`CertificatesSection.tsx`):** 15 verified certificates with summary counters, category filters (`All`, `Backend & APIs`, `Frontend & Web`, `Databases`, `Full-Stack & Mobile`), and an interactive detail modal supporting keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`) and Previous/Next buttons.
 - **Education Speech-Bubble Timeline & Contact (`ContactSection.tsx`):** Milestone cards for SETEC Institute, ETEC Center, and December 2026 certifications, plus a Telegram contact form and curved `#0D152B` footer.
 - **Optional Express Contact API (`backend/server.js`):** Standalone Node.js + Express backend relaying `POST /api/contact` submissions to a Telegram bot via `.env` configuration.
@@ -91,7 +91,7 @@ Portfolio/
             ├── HeroSection.tsx         # Top ticker, sticky navbar, sub-nav & hero banner
             ├── MarqueeSection.tsx      # Dual opposite-direction auto website marquee
             ├── AboutSection.tsx        # Profile tabs, 2 core tracks & 21 technology tags
-            ├── ProjectsSection.tsx     # 1 Web system demo + 2 mobile app video demos + 8 website cards
+            ├── ProjectsSection.tsx     # 1 Web system demo + 2 mobile app demos + 8 websites + project detail modals
             ├── CertificatesSection.tsx # Filterable 15-certificate grid & detail modal
             └── ContactSection.tsx      # Education speech bubbles, contact form & navy footer
 ```
@@ -109,33 +109,38 @@ Portfolio/
 
 ## Web System Project (`1` School Management System with Video Demo)
 
-| # | System Name | Category | Features | Key Highlights | Demo Video |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `S1` | **ZENO University** | School Management System | Full-Stack Web, KH / EN Bilingual, Dark / Light Mode, PDF & ID Print | Interactive dashboard KPIs & tuition analytics, student/teacher CRUD with QR batch ID card printing, attendance & schedule PDF exports (KH & EN), courses, enrollments, exams & fees | `public/videos/school-management-system-demo.mp4` |
+| # | System Name | Languages & Tech Stack | Purpose (គោលបំណង) | GitHub Repository & Demo |
+| :--- | :--- | :--- | :--- | :--- |
+| `S1` | **ZENO University** | **TypeScript**, **React 19**, **Vite 8**, **Tailwind CSS v4**, **shadcn/ui**, **Recharts**, **PHP 8.3**, **Laravel 13** (Sanctum API), **Blade**, **SQLite**, **Docker** | Digitize university & school administration in one bilingual (`EN / KH`) ERP with Dark/Light mode — managing students, teachers, courses, enrollments, attendance & schedule PDF exports (`KH/EN`), exams, tuition analytics, and QR/barcode batch ID card printing. | [ZENO-School](https://github.com/kimliheng95-smos/ZENO-School) · `public/videos/school-management-system-demo.mp4` |
 
 ---
 
 ## Mobile App Projects (`2` Flutter Apps with Video Demos)
 
-| # | App Name | Category | Tech Stack | Key Highlights | Demo Video |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `M1` | **CINEFLOW** | Cinema Booking App | Flutter, Dart, KHQR Payment, QR E-Ticket | Movie carousel & showtimes, interactive Standard/VIP/Twin seat picker, promo codes, Bakong/KHQR payment, instant QR E-Ticket pass | `public/videos/cineflow-demo.mp4` |
-| `M2` | **LH Fashion** | Mobile E-Commerce App | Flutter, Dart, KHQR Payment, E-Commerce | Sign-in auth, product search & category filters, wishlist favorites, live cart calculation, ABA/Bakong KHQR checkout, order tracking & profile | `public/videos/lh-fashion-demo.mp4` |
+| # | App Name | Languages & Tech Stack | Purpose (គោលបំណង) | GitHub Repository & Demo |
+| :--- | :--- | :--- | :--- | :--- |
+| `M1` | **CINEFLOW** | **Dart**, **Flutter** (GetX, Dio, `qr_flutter`), **PHP 8.2**, **Laravel 12** Modular Monolith API (Sanctum), **TypeScript**, **Angular 22** Admin Dashboard, **MySQL / MariaDB** (InnoDB `FOR UPDATE`), **Redis**, **Firebase Cloud Messaging**, **Bakong KHQR** | Full-stack cinema ticketing and branch operations ecosystem built to prevent double-booked seats under concurrency, let customers book seats & pay via Bakong KHQR (`USD / KHR`), receive single-use offline cryptographic QR E-Tickets, and enable staff QR gate check-in. | [CENEFLOW-Movie](https://github.com/kimliheng95-smos/CENEFLOW-Movie) · `public/videos/cineflow-demo.mp4` |
+| `M2` | **LH Fashion** | **Dart**, **Flutter** (Material 3, GetX, `qr_flutter`, `shared_preferences`), **PHP**, **Laravel REST API**, **MySQL** (`product_db`), **Firebase Auth**, **Cloud Firestore**, **Dynamic EMVCo ABA/Bakong KHQR** (`CRC-16`) | Built as a complete Final Laravel & Flutter fashion e-commerce mobile app — combining Firebase email authentication, live clothing inventory served by Laravel + MySQL, size/colorway selection with Fly-to-Cart animation, order tracking, EN/KH UI, and dynamic KHQR checkout. | [Final-Laravel-Project](https://github.com/kimliheng95-smos/Final-Laravel-Project) · `public/videos/lh-fashion-demo.mp4` |
 
 ---
 
 ## Featured Websites (`8` Live Websites)
 
-| # | Project Name | Category | Filter Group | Tech Stack | Screenshot | Live Link |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `01` | **25 Provinces of Cambodia** | Web Development | Web Apps | HTML5, CSS3, JavaScript | `public/images/projects/01-provinces.png` | <https://kimliheng95-smos.github.io/25-Country-in-Cambodia-SETEC.github.io/> |
-| `02` | **Khmer Card Arena** | Game Platform | Games | Angular, Spring Boot | `public/images/projects/02-khmer-card-arena.png` | <https://kimliheng95-smos.github.io/khmer-card-arena/> |
-| `03` | **HengShop Guitar Store** | E-Commerce | E-Commerce | HTML5, CSS3, JavaScript | `public/images/projects/03-guitar-store.png` | <https://kimliheng95-smos.github.io/Heng-Store-for-guitar/pages/en/index.html> |
-| `04` | **Romduol Arcade Game** | Game Development | Games | HTML5, CSS3, JavaScript | `public/images/projects/04-romduol-arcade.png` | <https://kimliheng95-smos.github.io/Romduol-Arcade-Game/> |
-| `05` | **Heng's GameStore** | E-Commerce | E-Commerce | HTML5, CSS3, JavaScript | `public/images/projects/05-heng-gamestore.png` | <https://kimliheng95-smos.github.io/Heng-Stream-Game/> |
-| `06` | **LH Store** | E-Commerce | E-Commerce | HTML5, CSS3, JavaScript | `public/images/projects/06-lh-store.png` | <https://kimliheng95-smos.github.io/LH-Store-Setec-Year1.github.io/> |
-| `07` | **Khmer Life Helper** | Web Application | Web Apps | HTML5, CSS3, JavaScript | `public/images/projects/07-khmer-life-helper.png` | <https://kimliheng95-smos.github.io/khmer-life-helper/> |
-| `08` | **Khmer Calculator Hub** | Web Application | Web Apps | HTML5, CSS3, JavaScript | `public/images/projects/08-khmer-calculator-hub.png` | <https://kimliheng95-smos.github.io/Khmer-Calculator-Hub/> |
+| # | Project Name | Category | Languages & Tech Stack | Purpose (គោលបំណង) | GitHub & Live Link |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `01` | **25 Provinces of Cambodia** | Web Apps | **HTML5**, **CSS3**, **JavaScript**, HTML Image Map (`<map>`/`<area>`), Font Awesome | Created at SETEC Institute to help students and travelers explore all 25 Cambodian provinces interactively by clicking regions on the Cambodia map or navbar to read Khmer provincial guides. | [GitHub](https://github.com/kimliheng95-smos/25-Country-in-Cambodia-SETEC.github.io) · [Live Site](https://kimliheng95-smos.github.io/25-Country-in-Cambodia-SETEC.github.io/) · `public/images/projects/01-provinces.png` |
+| `02` | **Khmer Card Arena** | Games | **Java 17**, **Spring Boot 4** (WebSocket/STOMP, Security + JWT, Data JPA), **TypeScript**, **Angular 22**, **Tailwind CSS v4**, **PostgreSQL**, **HTML5 / CSS3**, **Docker** | Built as a real-time multiplayer gaming platform where friends open private/public rooms (`2–6` players) to play Pok Deng PvP, Tien Len, Khmer Dice / Sic Bo, and Baccarat with AI bots, live chat, and win/loss stats. | [GitHub](https://github.com/kimliheng95-smos/khmer-card-arena) · [Live Site](https://kimliheng95-smos.github.io/khmer-card-arena/) · `public/images/projects/02-khmer-card-arena.png` |
+| `03` | **HengShop Guitar Store** | E-Commerce | **HTML5**, **CSS3**, **JavaScript**, Font Awesome, Multi-page `EN / ខ្មែរ` | Built as a specialized bilingual e-commerce storefront helping guitarists and buyers browse acoustic guitars, electric guitars, and accessories cleanly with a shopping cart badge. | [GitHub](https://github.com/kimliheng95-smos/Heng-Store-for-guitar) · [Live Site](https://kimliheng95-smos.github.io/Heng-Store-for-guitar/pages/en/index.html) · `public/images/projects/03-guitar-store.png` |
+| `04` | **Romduol Arcade Game** | Games | **TypeScript**, **Angular 22** (+ SSR), **Tailwind CSS v4**, **HTML5**, **CSS3**, **Java 17**, **Spring Boot 4**, **Docker** | Created to bring 10 classic childhood games (Super Mario, Contra, Tank 1990, Pac-Man, Snake, Tetris, Bomberman, Galaga, Brick Breaker, Flappy Bird) to desktop and mobile browsers — offline-ready, no login required, with `localStorage` high scores. | [GitHub](https://github.com/kimliheng95-smos/Romduol-Arcade-Game) · [Live Site](https://kimliheng95-smos.github.io/Romduol-Arcade-Game/) · `public/images/projects/04-romduol-arcade.png` |
+| `05` | **Heng's GameStore** | E-Commerce | **HTML5**, **CSS3**, **JavaScript**, Bilingual `EN / ខ្មែរ` | Built as a dark-themed digital PC game storefront enabling gamers to browse pre-installed Steam titles by genre (Horror, Racing, Trending), filter in real time, and manage a cart. | [GitHub](https://github.com/kimliheng95-smos/Heng-Stream-Game) · [Live Site](https://kimliheng95-smos.github.io/Heng-Stream-Game/) · `public/images/projects/05-heng-gamestore.png` |
+| `06` | **LH Store** | E-Commerce | **HTML5**, **CSS3**, **JavaScript**, AOS Scroll Animations, Bilingual `EN / ខ្មែរ` | Developed as the SETEC Year 1 Final Project to deliver a 12-page bilingual (`EN` & `KH`) multi-category e-commerce store covering Health & Beauty, Men's Fashion, Kitchen, and Food & Drinks. | [GitHub](https://github.com/kimliheng95-smos/LH-Store-Setec-Year1.github.io) · [Live Site](https://kimliheng95-smos.github.io/LH-Store-Setec-Year1.github.io/) · `public/images/projects/06-lh-store.png` |
+| `07` | **Khmer Life Helper** | Web Apps | **JavaScript** (ES Modules), **React 19**, **React Router v7**, **Vite 8**, **Bootstrap 5** + Icons, **HTML5 / CSS3**, `localStorage` | Designed to empower Cambodian students and youth with scholarship guides, major exploration, CV/interview preparation, budgeting checklists, and an interactive **12-week personal roadmap** dashboard. | [GitHub](https://github.com/kimliheng95-smos/khmer-life-helper) · [Live Site](https://kimliheng95-smos.github.io/khmer-life-helper/) · `public/images/projects/07-khmer-life-helper.png` |
+| `08` | **Khmer Calculator Hub** | Web Apps | **HTML5**, **JavaScript** (ES Modules), **CSS3**, **Vite 8**, **Firebase Authentication**, **Cloud Firestore**, `localStorage` | Built as an all-in-one online calculation suite for students and everyday finance — upgraded to Vite + Firebase Auth + Cloud Firestore to persist authenticated user calculation history on the cloud. | [GitHub](https://github.com/kimliheng95-smos/Khmer-Calculator-Hub) · [Live Site](https://kimliheng95-smos.github.io/Khmer-Calculator-Hub/) · `public/images/projects/08-khmer-calculator-hub.png` |
+
+### Other Public Repositories on GitHub (`kimliheng95-smos`)
+
+- **[khmer-photomath](https://github.com/kimliheng95-smos/khmer-photomath):** **TypeScript** (`Angular 22`), **Tailwind CSS v4**, **Java 21** (`Spring Boot 4.2.0`), **PostgreSQL**, **Docker** — Bilingual (`ខ្មែរ / EN`) step-by-step math solver web app with Khmer/Arabic numeral toggle, camera/photo OCR review, interactive math keyboard, SVG graph preview, and bookmarked history.
+- **[Bookvers.github.io](https://github.com/kimliheng95-smos/Bookvers.github.io):** **HTML5**, **CSS3**, Multi-page Bilingual (`EN / ខ្មែរ`) — Online bookstore web UI featuring genres (Fantasy, History, Manga, Mystery, Romance, Self-Help), New Arrivals, Authors, Wishlist, Cart, and Profile pages.
 
 ---
 

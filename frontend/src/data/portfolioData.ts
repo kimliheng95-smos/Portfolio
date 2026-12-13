@@ -87,8 +87,13 @@ export interface ProjectItem {
   category: string;
   filterGroup: "Web Apps" | "E-Commerce" | "Games";
   description: string;
+  descriptionKh: string;
+  purpose: string;
+  purposeKh: string;
+  languages: string[];
   tech: string[];
   link: string;
+  repoUrl: string;
   screenshot: string;
   highlights: string[];
   accentGradient: string;
@@ -101,11 +106,19 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web Development",
     filterGroup: "Web Apps",
     description:
-      "Interactive map exploring Cambodia's 25 provinces with cultural facts and geographic navigation.",
+      "Interactive clickable map exploring all 25 provinces and capital of Cambodia with dedicated Khmer provincial guides.",
+    descriptionKh:
+      "គេហទំព័រផែនទីអន្តរកម្មស្វែងយល់ពីរាជធានី-ខេត្តទាំង ២៥ នៃប្រទេសកម្ពុជា ដែលមានទំព័រព័ត៌មានខេត្តនីមួយៗជាភាសាខ្មែរ។",
+    purpose:
+      "Built at SETEC Institute to help students, learners, and travelers explore Cambodia's 25 provinces interactively through clickable SVG/HTML map regions and quick provincial navigation.",
+    purposeKh:
+      "បង្កើតឡើងនៅវិទ្យាស្ថាន SETEC ក្នុងគោលបំណងជួយសិស្ស និស្សិត និងអ្នកទេសចរស្វែងយល់ពីភូមិសាស្ត្រ និងវប្បធម៌រាជធានី-ខេត្តទាំង ២៥ នៃកម្ពុជា ដោយគ្រាន់តែចុចលើផែនទីផ្ទាល់។",
+    languages: ["HTML5", "CSS3", "JavaScript", "HTML Image Map", "Font Awesome"],
     tech: ["HTML5", "CSS3", "JavaScript"],
     link: "https://kimliheng95-smos.github.io/25-Country-in-Cambodia-SETEC.github.io/",
+    repoUrl: "https://github.com/kimliheng95-smos/25-Country-in-Cambodia-SETEC.github.io",
     screenshot: assetUrl("images/projects/01-provinces.png"),
-    highlights: ["Interactive SVG Map", "25 Provincial Guides", "Responsive UI"],
+    highlights: ["Interactive Map Regions", "25 Provincial Pages", "Responsive Navbar"],
     accentGradient: "from-[#18011F] via-[#7621B0] to-[#1B3A57]",
   },
   {
@@ -114,11 +127,25 @@ export const PROJECTS: ProjectItem[] = [
     category: "Game Platform",
     filterGroup: "Games",
     description:
-      "A Cambodian card game platform concept blending traditional gameplay with modern web architecture.",
-    tech: ["Angular", "Spring Boot"],
+      "Real-time multiplayer card and dice arena (Pok Deng PvP, Tien Len, Sic Bo, Baccarat) supporting private/public rooms up to 6 players.",
+    descriptionKh:
+      "វេទិកាលេងល្បែងបៀរ និងគ្រាប់ឡុកឡាក់អនឡាញ Real-time (ប៉ោកដេង PvP, ទៀនលេន, ទាយគ្រាប់ឡុកឡាក់, Baccarat) បង្កើតបន្ទប់លេង ២-៦ នាក់។",
+    purpose:
+      "Created as a real-time multiplayer social gaming platform so friends can play Cambodian card and dice games together online with WebSocket rooms, AI bots, live chat, and win/loss tracking.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងផ្តល់កន្លែងលេងហ្គេមបៀរ និងឡុកឡាក់បែបខ្មែរអនឡាញជាមួយមិត្តភក្តិ តាមរយៈបន្ទប់ WebSocket Real-time មាន Bot ជំនួយ Chat ផ្ទាល់ និងកត់ត្រាស្ថិតិឈ្នះ/ចាញ់។",
+    languages: [
+      "Java 17 (Spring Boot 4)",
+      "TypeScript (Angular 22)",
+      "PostgreSQL & JPA",
+      "WebSocket / STOMP + JWT",
+      "Tailwind CSS v4 & HTML5",
+    ],
+    tech: ["Angular 22", "TypeScript", "Spring Boot 4", "Java 17", "WebSocket", "PostgreSQL"],
     link: "https://kimliheng95-smos.github.io/khmer-card-arena/",
+    repoUrl: "https://github.com/kimliheng95-smos/khmer-card-arena",
     screenshot: assetUrl("images/projects/02-khmer-card-arena.png"),
-    highlights: ["Angular Front-End", "Spring Boot API", "Arena Lobby"],
+    highlights: ["WebSocket Multiplayer", "Spring Security + JWT", "4 Khmer & Casino Modes"],
     accentGradient: "from-[#0E172A] via-[#B600A8]/65 to-[#1E293B]",
   },
   {
@@ -127,11 +154,19 @@ export const PROJECTS: ProjectItem[] = [
     category: "E-Commerce",
     filterGroup: "E-Commerce",
     description:
-      "Online guitar storefront showcasing acoustic, electric guitars, and musical accessories.",
+      "Bilingual (English & Khmer) guitar storefront showcasing acoustic, electric guitars, and musical accessories.",
+    descriptionKh:
+      "គេហទំព័រហាងលក់ឧបករណ៍តន្ត្រីពីរភាសា (ខ្មែរ/អង់គ្លេស) បង្ហាញហ្គីតាអាគូស្ទិក ហ្គីតាអគ្គិសនី និងគ្រឿងបន្ថែមតន្ត្រី។",
+    purpose:
+      "Built as a dedicated bilingual musical-instrument storefront to help guitarists and buyers browse instrument categories cleanly, switch Khmer/English pages, and preview cart selections online.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងជាហាងលក់ហ្គីតាតាមអនឡាញពីរភាសា (ខ្មែរ/អង់គ្លេស) ដើម្បីឱ្យអ្នកចូលចិត្តតន្ត្រីងាយស្រួលស្វែងរកប្រភេទហ្គីតា គ្រឿងបន្ថែម និងបង្កើតទំនុកចិត្តក្នុងការទិញទំនិញ។",
+    languages: ["HTML5", "CSS3", "JavaScript", "Font Awesome", "Bilingual EN / KH"],
     tech: ["HTML5", "CSS3", "JavaScript"],
     link: "https://kimliheng95-smos.github.io/Heng-Store-for-guitar/pages/en/index.html",
+    repoUrl: "https://github.com/kimliheng95-smos/Heng-Store-for-guitar",
     screenshot: assetUrl("images/projects/03-guitar-store.png"),
-    highlights: ["Product Catalog", "Instrument Categories", "Clean Storefront"],
+    highlights: ["Bilingual EN / KM", "Guitar Category Filters", "Interactive Cart Badge"],
     accentGradient: "from-[#1F1209] via-[#BE4C00]/75 to-[#141414]",
   },
   {
@@ -140,11 +175,25 @@ export const PROJECTS: ProjectItem[] = [
     category: "Game Development",
     filterGroup: "Games",
     description:
-      "Classic arcade games inspired by childhood favorites, playable directly in the browser.",
-    tech: ["HTML5", "CSS3", "JavaScript"],
+      "Browser-based retro arcade hub featuring 10 playable childhood classics (Super Mario, Contra, Tank 1990, Pac-Man, Tetris, etc.).",
+    descriptionKh:
+      "គេហទំព័រល្បែងអាខេដបុរាណ ដែលប្រមូលផ្តុំហ្គេមកុមារភាពល្បីៗទាំង ១០ (Super Mario, Contra, Tank 1990, Pac-Man, Tetris ។ល។) លេងផ្ទាល់លើ Browser។",
+    purpose:
+      "Created to let players enjoy 10 nostalgic childhood arcade games instantly on desktop or mobile browsers — offline-ready with no login required, on-screen touch controls, and localStorage high scores.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងនាំយកល្បែងកុមារភាពទាំង ១០ មកលេងលើ Browser ទាំងកុំព្យូទ័រ និងទូរស័ព្ទដោយមិនបាច់ Login និងរក្សាទុកពិន្ទុខ្ពស់បំផុតក្នុង Browser ដោយស្វ័យប្រវត្តិ។",
+    languages: [
+      "TypeScript (Angular 22 + SSR)",
+      "Tailwind CSS v4",
+      "HTML5 & CSS3",
+      "Java 17 (Spring Boot 4)",
+      "Docker",
+    ],
+    tech: ["Angular 22", "TypeScript", "Tailwind CSS v4", "Java 17", "Spring Boot"],
     link: "https://kimliheng95-smos.github.io/Romduol-Arcade-Game/",
+    repoUrl: "https://github.com/kimliheng95-smos/Romduol-Arcade-Game",
     screenshot: assetUrl("images/projects/04-romduol-arcade.png"),
-    highlights: ["Arcade Controls", "Retro Mechanics", "Instant Play"],
+    highlights: ["10 Retro Classics", "Keyboard & Touch Controls", "LocalStorage High Scores"],
     accentGradient: "from-[#130824] via-[#7621B0]/70 to-[#0C0C0C]",
   },
   {
@@ -153,11 +202,19 @@ export const PROJECTS: ProjectItem[] = [
     category: "E-Commerce",
     filterGroup: "E-Commerce",
     description:
-      "A digital PC game storefront featuring curated game titles and product categories.",
+      "Bilingual dark-themed digital PC game store featuring curated Steam pre-installed titles, genre pages, search, and cart.",
+    descriptionKh:
+      "ហាងលក់ហ្គេមកុំព្យូទ័រឌីជីថលពីរភាសា (ខ្មែរ/អង់គ្លេស) បង្ហាញហ្គេម Steam Pre-Installed តាមប្រភេទ Horror, Racing, Trending មានមុខងារស្វែងរក និងកន្ត្រកទំនិញ។",
+    purpose:
+      "Built as a fast digital storefront for PC gamers to discover curated pre-installed Steam titles by genre, search games in real time, switch Khmer/English UI, and manage cart items.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងជាវេទិកាលក់ហ្គេមកុំព្យូទ័រឌីជីថល ដើម្បីឱ្យអ្នកលេងហ្គេមស្វែងរកហ្គេមតាមប្រភេទ មើលតម្លៃ និងដាក់ចូលកន្ត្រកទិញយ៉ាងងាយស្រួល។",
+    languages: ["HTML5", "CSS3", "JavaScript", "Bilingual EN / KH"],
     tech: ["HTML5", "CSS3", "JavaScript"],
     link: "https://kimliheng95-smos.github.io/Heng-Stream-Game/",
+    repoUrl: "https://github.com/kimliheng95-smos/Heng-Stream-Game",
     screenshot: assetUrl("images/projects/05-heng-gamestore.png"),
-    highlights: ["Game Storefront", "Category Browsing", "Modern Dark Layout"],
+    highlights: ["Live Game Search", "Genre Catalogs", "Shopping Cart UI"],
     accentGradient: "from-[#111827] via-[#4F46E5]/55 to-[#0C0C0C]",
   },
   {
@@ -166,11 +223,19 @@ export const PROJECTS: ProjectItem[] = [
     category: "E-Commerce",
     filterGroup: "E-Commerce",
     description:
-      "Bilingual online shopping website supporting both Khmer and English experiences.",
+      "Multi-page bilingual e-commerce retail site covering Health & Beauty, Men's Fashion, Kitchen, and Food & Drinks.",
+    descriptionKh:
+      "គេហទំព័រលក់ទំនិញពហុប្រភេទពីរភាសា (ខ្មែរ/អង់គ្លេស) រួមមាន Health & Beauty, Men's Fashion, Home & Kitchen និង Food & Drinks។",
+    purpose:
+      "Developed as the SETEC Institute Year 1 Final E-Commerce Project to deliver a full bilingual retail catalog across 6 English and 6 Khmer pages with smooth scroll animations and category navigation.",
+    purposeKh:
+      "បង្កើតឡើងជាគម្រោងបញ្ចប់ឆ្នាំទី១ នៅវិទ្យាស្ថាន SETEC ក្នុងគោលបំណងសាងសង់ហាងលក់ទំនិញពហុប្រភេទពីរភាសា (ខ្មែរ/អង់គ្លេស) មានទំព័រផលិតផល និងចលនា Scroll រស់រវើក។",
+    languages: ["HTML5", "CSS3", "JavaScript", "AOS Animations", "Bilingual EN / KH"],
     tech: ["HTML5", "CSS3", "JavaScript"],
     link: "https://kimliheng95-smos.github.io/LH-Store-Setec-Year1.github.io/",
+    repoUrl: "https://github.com/kimliheng95-smos/LH-Store-Setec-Year1.github.io",
     screenshot: assetUrl("images/projects/06-lh-store.png"),
-    highlights: ["Khmer & English", "Shopping UI", "SETEC Year 1 Build"],
+    highlights: ["12 Bilingual Pages", "SETEC Year 1 Final", "Scroll-Spy & Filters"],
     accentGradient: "from-[#1B0B1E] via-[#B600A8]/55 to-[#0C0C0C]",
   },
   {
@@ -179,11 +244,25 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web Application",
     filterGroup: "Web Apps",
     description:
-      "A collection of practical everyday web tools designed for quick daily tasks.",
-    tech: ["HTML5", "CSS3", "JavaScript"],
+      "React 19 web app guiding Cambodian students and youth across scholarships, careers, life planning, and a 12-week roadmap.",
+    descriptionKh:
+      "កម្មវិធី Web App សម្រាប់សិស្ស និងយុវជនកម្ពុជា ផ្តល់ព័ត៌មានអាហារូបករណ៍ ការងារ ផែនការជីវិត និងគោលដៅ ១២ សប្តាហ៍ផ្ទាល់ខ្លួន។",
+    purpose:
+      "Designed to guide Cambodian students and young adults in study, career readiness, and personal budgeting — generating an interactive 12-week personal roadmap with browser-saved progress tracking.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងជួយណែនាំសិស្ស និស្សិត និងយុវជនកម្ពុជាលើការសិក្សា ការត្រៀមសម្ភាសន៍ការងារ ការគ្រប់គ្រងថវិកា និងបង្កើតផែនការគោលដៅ ១២ សប្តាហ៍ដោយរក្សាទុកក្នុង Browser។",
+    languages: [
+      "JavaScript (React 19)",
+      "React Router v7",
+      "Bootstrap 5 & Icons",
+      "Vite 8",
+      "CSS3 & HTML5",
+    ],
+    tech: ["React 19", "JavaScript", "Vite", "React Router", "Bootstrap 5"],
     link: "https://kimliheng95-smos.github.io/khmer-life-helper/",
+    repoUrl: "https://github.com/kimliheng95-smos/khmer-life-helper",
     screenshot: assetUrl("images/projects/07-khmer-life-helper.png"),
-    highlights: ["Everyday Utilities", "Fast Client Tools", "Clean Layout"],
+    highlights: ["12-Week Goal Roadmap", "Study & Career Guides", "LocalStorage Progress"],
     accentGradient: "from-[#091A1A] via-[#0F766E]/60 to-[#0C0C0C]",
   },
   {
@@ -192,11 +271,25 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web Application",
     filterGroup: "Web Apps",
     description:
-      "Online calculators built for education, finance, and everyday computations.",
-    tech: ["HTML5", "CSS3", "JavaScript"],
+      "All-in-one online calculation platform for study and finance powered by Vite, Firebase Authentication, and Cloud Firestore.",
+    descriptionKh:
+      "គេហទំព័រប្រមូលផ្តុំម៉ាស៊ីនគិតលេខសម្រាប់ការសិក្សា និងហិរញ្ញវត្ថុ ភ្ជាប់ជាមួយ Firebase Authentication និង Cloud Firestore សម្រាប់រក្សាទុកប្រវត្តិគណនា។",
+    purpose:
+      "Built as a centralized calculation suite for Cambodian students and everyday finance tasks — upgraded to Firebase Auth and Cloud Firestore so logged-in users keep cloud-synced calculation history.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងផ្តល់ឧបករណ៍គណនាគ្រប់មុខសម្រាប់ការសិក្សា និងហិរញ្ញវត្ថុប្រចាំថ្ងៃ ដោយប្រើ Firebase Auth និង Firestore ដើម្បីរក្សាទុកប្រវត្តិគណនារបស់អ្នកប្រើប្រាស់លើ Cloud។",
+    languages: [
+      "HTML5",
+      "JavaScript (ES Modules)",
+      "CSS3",
+      "Vite 8",
+      "Firebase Auth & Firestore",
+    ],
+    tech: ["HTML5", "JavaScript", "CSS3", "Vite", "Firebase Auth", "Firestore"],
     link: "https://kimliheng95-smos.github.io/Khmer-Calculator-Hub/",
+    repoUrl: "https://github.com/kimliheng95-smos/Khmer-Calculator-Hub",
     screenshot: assetUrl("images/projects/08-khmer-calculator-hub.png"),
-    highlights: ["Finance & Study", "Multi-Calculator", "Instant Results"],
+    highlights: ["Firebase Auth", "Firestore Cloud History", "Multi-Calculator Suite"],
     accentGradient: "from-[#121324] via-[#6366F1]/55 to-[#0C0C0C]",
   },
 ];
@@ -207,9 +300,13 @@ export interface DemoProjectItem {
   category: string;
   description: string;
   descriptionKh: string;
+  purpose: string;
+  purposeKh: string;
+  languages: string[];
   tech: string[];
   features: string[];
   video: string;
+  repoUrl: string;
   badgeBg: string;
   aspect?: "portrait" | "landscape";
 }
@@ -222,17 +319,29 @@ export const MOBILE_APPS: MobileAppItem[] = [
     name: "CINEFLOW",
     category: "Cinema Booking App",
     description:
-      "Bilingual (Khmer & English) Flutter cinema ticket booking app with showtimes across branches, interactive Standard/VIP/Twin seat picker, promo codes, KHR/USD KHQR payment, and instant QR E-Tickets.",
+      "Full-stack cinema ticketing & branch operations platform combining a Flutter mobile app, Laravel 12 Modular Monolith API, and Angular 22 Admin & Staff Dashboard.",
     descriptionKh:
-      "កម្មវិធីកក់សំបុត្រកុនដោយ Flutter (ខ្មែរ & អង់គ្លេស) មានរើសរោងកុន ម៉ោងបញ្ចាំង រើសកៅអីផ្ទាល់ ប្រូម៉ូកូដ បង់ប្រាក់តាម KHQR និង E-Ticket QR។",
-    tech: ["Flutter", "Dart", "KHQR Payment", "QR E-Ticket"],
+      "ប្រព័ន្ធកក់សំបុត្រកុន និងគ្រប់គ្រងរោងកុនពេញលេញ ដែលរួមបញ្ចូលកម្មវិធី Flutter, API Laravel 12 និងផ្ទាំងគ្រប់គ្រង Angular 22 Admin Dashboard។",
+    purpose:
+      "Engineered to eliminate double-booked seats under concurrency and deliver seamless mobile cinema booking — letting customers reserve seats, pay via Bakong KHQR (USD/KHR), receive single-use offline QR E-Tickets, and let gate staff validate tickets in real time.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងការពារការកក់កៅអីជាន់គ្នា និងផ្តល់ភាពងាយស្រួលក្នុងការកក់សំបុត្រកុន — អតិថិជនអាចរើសកៅអី បង់ប្រាក់តាម Bakong KHQR ទទួល E-Ticket QR ប្រើ Offline ចំណែកបុគ្គលិកស្កេនចូលរោងកុនបានភ្លាមៗ។",
+    languages: [
+      "Dart (Flutter + GetX + Dio)",
+      "PHP 8.2 (Laravel 12 Sanctum)",
+      "TypeScript (Angular 22 Admin)",
+      "MySQL / MariaDB + Redis",
+      "Blade, SCSS & Firebase FCM",
+    ],
+    tech: ["Flutter", "Dart", "Laravel 12", "PHP 8.2", "Angular 22", "MySQL", "Bakong KHQR"],
     features: [
       "Movie Carousel & Showtimes",
-      "Interactive Seat Selection",
+      "Concurrency-Safe Seat Lock",
       "Bakong / KHQR Checkout",
-      "Instant QR E-Ticket Pass",
+      "Offline Cryptographic QR Pass",
     ],
     video: assetUrl("videos/cineflow-demo.mp4"),
+    repoUrl: "https://github.com/kimliheng95-smos/CENEFLOW-Movie",
     badgeBg: "bg-[#F9A8D4]",
     aspect: "portrait",
   },
@@ -241,17 +350,29 @@ export const MOBILE_APPS: MobileAppItem[] = [
     name: "LH Fashion",
     category: "Mobile E-Commerce App",
     description:
-      "Flutter streetwear & fashion shopping app featuring authentication, category filtering, wishlist favorites, live cart quantity & total calculation, ABA/Bakong KHQR checkout, order tracking, and user profile.",
+      "Full-stack Flutter clothing e-commerce app powered by Laravel REST API, MySQL, Firebase Authentication, Cloud Firestore, and Dynamic ABA / Bakong KHQR checkout.",
     descriptionKh:
-      "កម្មវិធីទិញសម្លៀកបំពាក់ដោយ Flutter មានមុខងារ Sign In ស្វែងរកទំនិញ Favorites កន្ត្រកទំនិញ បង់ប្រាក់ KHQR តាមដានការបញ្ជាទិញ និង Profile។",
-    tech: ["Flutter", "Dart", "KHQR Payment", "E-Commerce"],
+      "កម្មវិធីទិញសម្លៀកបំពាក់ដោយ Flutter ភ្ជាប់ Laravel REST API, MySQL, Firebase Auth, Cloud Firestore និងបង្កើត QR បង់ប្រាក់ ABA/Bakong ដោយស្វ័យប្រវត្តិ។",
+    purpose:
+      "Built as a complete Final Laravel & Flutter project to power modern mobile fashion retail — offering Firebase email sign-in, live clothing catalog from MySQL, size/colorway selection with Fly-to-Cart animation, order tracking, and Dynamic EMVCo KHQR payment.",
+    purposeKh:
+      "បង្កើតឡើងជាគម្រោងបញ្ចប់វគ្គ Laravel & Flutter ក្នុងគោលបំណងផ្តល់បទពិសោធន៍ទិញសម្លៀកបំពាក់តាមទូរស័ព្ទទំនើប ដែលភ្ជាប់ Firebase Auth, កាតាឡុកទំនិញពី MySQL, កត់ត្រាការបញ្ជាទិញ និងបង់ប្រាក់ ABA/Bakong KHQR។",
+    languages: [
+      "Dart (Flutter Material 3 + GetX)",
+      "PHP (Laravel REST API)",
+      "MySQL (product_db)",
+      "Firebase Auth & Cloud Firestore",
+      "EMVCo Dynamic KHQR (CRC-16)",
+    ],
+    tech: ["Flutter", "Dart", "Laravel", "PHP", "MySQL", "Firebase Auth", "Firestore", "KHQR"],
     features: [
-      "Auth & Product Catalog",
-      "Favorites & Live Cart",
-      "ABA / Bakong KHQR Pay",
-      "Order Status & Profile",
+      "Firebase Auth & Live Catalog",
+      "Fly-to-Cart & Favorites",
+      "Dynamic ABA / Bakong KHQR",
+      "Order History & EN/KH UI",
     ],
     video: assetUrl("videos/lh-fashion-demo.mp4"),
+    repoUrl: "https://github.com/kimliheng95-smos/Final-Laravel-Project",
     badgeBg: "bg-[#86EFAC]",
     aspect: "portrait",
   },
@@ -263,10 +384,21 @@ export const SYSTEM_PROJECTS: DemoProjectItem[] = [
     name: "ZENO University",
     category: "School Management System",
     description:
-      "Bilingual (Khmer & English) university & school management web system with Dark/Light mode, interactive KPI analytics dashboard, student & teacher management, batch ID card printing with QR/barcodes, attendance tracking with KH/EN PDF export, class schedules, exams, tuition fees, and announcements.",
+      "Full-stack bilingual (Khmer & English) University ERP built with React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Recharts, and Laravel 13 PHP API.",
     descriptionKh:
-      "ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ZENO University (ភាសាខ្មែរ & អង់គ្លេស + Dark/Light Mode) មានផ្ទាំង Dashboard ស្ថិតិ, គ្រប់គ្រងសិស្ស និងគ្រូ, Print កាតសិស្ស-គ្រូជាឈុតមាន QR Code, ស្រង់វត្តមាន Export PDF (ខ្មែរ/អង់គ្លេស), កាលវិភាគសិក្សា, ប្រឡង និងបង់ថ្លៃសិក្សា។",
-    tech: ["Full-Stack Web", "KH / EN Bilingual", "Dark / Light Mode", "PDF & ID Print"],
+      "ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ZENO University (ខ្មែរ & អង់គ្លេស) សាងសង់ដោយ React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Recharts និង Backend Laravel 13 PHP API។",
+    purpose:
+      "Created to digitize university and school administration in one unified ERP — streamlining student/teacher records, course & class enrollments, bilingual attendance & schedule PDF exports, exams, tuition collection analytics, and QR batch ID card printing.",
+    purposeKh:
+      "បង្កើតឡើងក្នុងគោលបំណងធ្វើទំនើបកម្មការងាររដ្ឋបាលសាលារៀន និងសាកលវិទ្យាល័យឱ្យទៅជាប្រព័ន្ធឌីជីថលរួមតែមួយ — គ្រប់គ្រងសិស្ស-គ្រូ ថ្នាក់រៀន ការចុះឈ្មោះ វត្តមាន និងកាលវិភាគ (Export PDF ខ្មែរ/អង់គ្លេស) ការបង់ថ្លៃសិក្សា និង Print កាតសម្គាល់ខ្លួនមាន QR Code។",
+    languages: [
+      "TypeScript (React 19 + Vite 8)",
+      "PHP 8.3 (Laravel 13 + Sanctum)",
+      "Tailwind CSS v4 + shadcn/ui",
+      "Recharts + Blade + CSS3",
+      "SQLite + Docker",
+    ],
+    tech: ["React 19", "TypeScript", "Laravel 13", "PHP 8.3", "Tailwind CSS v4", "SQLite", "Docker"],
     features: [
       "Dashboard Analytics & Tuition KPIs",
       "Student & Teacher Batch ID Card Print",
@@ -274,6 +406,7 @@ export const SYSTEM_PROJECTS: DemoProjectItem[] = [
       "Courses, Enrollments, Exams & Fees",
     ],
     video: assetUrl("videos/school-management-system-demo.mp4"),
+    repoUrl: "https://github.com/kimliheng95-smos/ZENO-School",
     badgeBg: "bg-[#FACC15]",
     aspect: "landscape",
   },

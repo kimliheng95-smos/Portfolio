@@ -3,9 +3,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
+  Code2,
+  GitBranch,
+  Info,
   Monitor,
   Play,
   Smartphone,
+  Target,
   X,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
@@ -13,6 +17,7 @@ import {
   DemoProjectItem,
   MOBILE_APPS,
   PROJECTS,
+  ProjectItem,
   SYSTEM_PROJECTS,
 } from "../data/portfolioData";
 import { Lang, TRANSLATIONS } from "../data/translations";
@@ -29,17 +34,126 @@ type ProjectFilter =
   | "E-Commerce"
   | "Games";
 
+interface PurposeCalloutProps {
+  label: string;
+  text: string;
+}
+
+const PurposeCallout: React.FC<PurposeCalloutProps> = ({ label, text }) => (
+  <div className="rounded-xl border border-[#111827] bg-[#FFF9E8] p-3 mb-3.5">
+    <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#2563EB] mb-1">
+      <Target className="w-3.5 h-3.5 shrink-0" />
+      <span>{label}</span>
+    </div>
+    <p className="text-xs sm:text-[13px] text-[#1E293B] font-medium leading-relaxed">
+      {text}
+    </p>
+  </div>
+);
+
+interface LanguagesRowProps {
+  label: string;
+  items: string[];
+}
+
+const LanguagesRow: React.FC<LanguagesRowProps> = ({ label, items }) => (
+  <div>
+    <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
+      <Code2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+      <span>{label}</span>
+    </div>
+    <div className="flex flex-wrap gap-1.5">
+      {items.map((item) => (
+        <span
+          key={item}
+          className="rounded-lg border border-[#111827] bg-white px-2.5 py-1 text-xs font-bold text-[#111827]"
+        >
+          {item}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
+interface ProjectModalShellProps {
+  eyebrow: string;
+  title: string;
+  titleId: string;
+  closeLabel: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}
+
+const ProjectModalShell: React.FC<ProjectModalShellProps> = ({
+  eyebrow,
+  title,
+  titleId,
+  closeLabel,
+  onClose,
+  children,
+}) => (
+  <motion.div
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    onClick={onClose}
+    className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby={titleId}
+  >
+    <motion.div
+      initial={{ opacity: 0, scale: 0.96, y: 12 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96, y: 12 }}
+      transition={{ duration: 0.2 }}
+      onClick={(e) => e.stopPropagation()}
+      className="w-full max-w-4xl max-h-[92vh] rounded-[28px] bg-white text-[#111827] border-2 border-[#111827] shadow-[8px_8px_0_#111827] overflow-hidden flex flex-col"
+    >
+      <div className="flex items-start justify-between gap-4 px-6 py-4 bg-[#FACC15] border-b-2 border-[#111827]">
+        <div>
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#111827]/80">
+            {eyebrow}
+          </span>
+          <h4
+            id={titleId}
+            className="font-display text-xl sm:text-2xl font-bold text-[#111827]"
+          >
+            {title}
+          </h4>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={closeLabel}
+          className="neo-btn rounded-full p-2 bg-white text-[#111827]"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div className="p-5 sm:p-6 overflow-y-auto space-y-5">{children}</div>
+    </motion.div>
+  </motion.div>
+);
+
 interface DemoDetailsProps {
   item: DemoProjectItem;
   lang: Lang;
+  purposeLabel: string;
+  languagesLabel: string;
   watchLabel: string;
+  repoLabel: string;
   onOpen: (item: DemoProjectItem) => void;
 }
 
 const DemoDetails: React.FC<DemoDetailsProps> = ({
   item,
   lang,
+  purposeLabel,
+  languagesLabel,
   watchLabel,
+  repoLabel,
   onOpen,
 }) => (
   <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
@@ -47,9 +161,14 @@ const DemoDetails: React.FC<DemoDetailsProps> = ({
       <h4 className="font-display font-bold text-xl sm:text-2xl text-[#111827] mb-2">
         {item.name}
       </h4>
-      <p className="text-sm text-[#475569] leading-relaxed mb-4">
+      <p className="text-sm text-[#475569] leading-relaxed mb-3.5">
         {lang === "kh" ? item.descriptionKh : item.description}
       </p>
+
+      <PurposeCallout
+        label={purposeLabel}
+        text={lang === "kh" ? item.purposeKh : item.purpose}
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-4">
         {item.features.map((feat) => (
@@ -63,19 +182,10 @@ const DemoDetails: React.FC<DemoDetailsProps> = ({
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
-        {item.tech.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-lg border border-[#111827] bg-[#FFF9E8] px-2.5 py-1 text-xs font-bold text-[#111827]"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
+      <LanguagesRow label={languagesLabel} items={item.languages} />
     </div>
 
-    <div className="pt-2">
+    <div className="pt-2 flex flex-wrap gap-2.5">
       <button
         type="button"
         onClick={() => onOpen(item)}
@@ -84,6 +194,15 @@ const DemoDetails: React.FC<DemoDetailsProps> = ({
         <Play className="w-4 h-4 fill-current" />
         <span>{watchLabel}</span>
       </button>
+      <a
+        href={item.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="neo-btn rounded-full bg-white text-[#111827] px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+      >
+        <GitBranch className="w-4 h-4" />
+        <span>{repoLabel}</span>
+      </a>
     </div>
   </div>
 );
@@ -93,6 +212,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
   const [filter, setFilter] = useState<ProjectFilter>("All");
   const [activeVideoProject, setActiveVideoProject] =
     useState<DemoProjectItem | null>(null);
+  const [activeWebsiteProject, setActiveWebsiteProject] =
+    useState<ProjectItem | null>(null);
 
   const showWebSystems = filter === "All" || filter === "Web Systems";
   const showMobileApps = filter === "All" || filter === "Mobile Apps";
@@ -104,13 +225,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
       : PROJECTS.filter((p) => p.filterGroup === filter);
 
   useEffect(() => {
-    if (!activeVideoProject) return;
+    if (!activeVideoProject && !activeWebsiteProject) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveVideoProject(null);
+      if (e.key === "Escape") {
+        setActiveVideoProject(null);
+        setActiveWebsiteProject(null);
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeVideoProject]);
+  }, [activeVideoProject, activeWebsiteProject]);
 
   return (
     <section
@@ -236,7 +360,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                       <DemoDetails
                         item={sys}
                         lang={lang}
+                        purposeLabel={t.projects.purposeLabel}
+                        languagesLabel={t.projects.languagesLabel}
                         watchLabel={t.projects.watchDemoBtn}
+                        repoLabel={t.projects.repoBtn}
                         onOpen={setActiveVideoProject}
                       />
                     </div>
@@ -321,7 +448,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                     <DemoDetails
                       item={app}
                       lang={lang}
+                      purposeLabel={t.projects.purposeLabel}
+                      languagesLabel={t.projects.languagesLabel}
                       watchLabel={t.projects.watchDemoBtn}
+                      repoLabel={t.projects.repoBtn}
                       onOpen={setActiveVideoProject}
                     />
                   </article>
@@ -338,12 +468,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
           {filteredWebsites.map((project, idx) => (
             <FadeIn key={project.name} delay={(idx % 4) * 0.05} y={20}>
               <article className="neo-card rounded-[26px] overflow-hidden h-full flex flex-col">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.name} website`}
-                  className="group relative block h-[220px] sm:h-[260px] bg-[#E2E8F0] border-b-2 border-[#111827] overflow-hidden"
+                <div
+                  onClick={() => setActiveWebsiteProject(project)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveWebsiteProject(project);
+                    }
+                  }}
+                  aria-label={`Inspect ${project.name} project details`}
+                  className="group relative block h-[220px] sm:h-[260px] bg-[#E2E8F0] border-b-2 border-[#111827] overflow-hidden cursor-pointer"
                 >
                   <img
                     src={project.screenshot}
@@ -360,37 +496,62 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                       {project.category}
                     </span>
                   </div>
-                </a>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-3 py-1 text-xs font-extrabold text-[#111827] group-hover:scale-105 transition-transform">
+                    <Info className="w-3.5 h-3.5 text-[#2563EB]" />
+                    {t.projects.detailsBtn}
+                  </span>
+                </div>
 
                 <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
                   <div>
                     <h3 className="font-display font-bold text-xl sm:text-2xl text-[#111827] mb-2">
                       {project.name}
                     </h3>
-                    <p className="text-sm text-[#475569] leading-relaxed mb-4">
-                      {project.description}
+                    <p className="text-sm text-[#475569] leading-relaxed mb-3.5">
+                      {lang === "kh"
+                        ? project.descriptionKh
+                        : project.description}
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-lg border border-[#111827] bg-[#FFF9E8] px-2.5 py-1 text-xs font-bold text-[#111827]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+
+                    <PurposeCallout
+                      label={t.projects.purposeLabel}
+                      text={
+                        lang === "kh" ? project.purposeKh : project.purpose
+                      }
+                    />
+
+                    <LanguagesRow
+                      label={t.projects.languagesLabel}
+                      items={project.languages}
+                    />
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-wrap gap-2">
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="neo-btn rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+                      className="neo-btn rounded-full bg-[#2563EB] text-white px-4 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
                     >
                       <span>{t.projects.openBtn}</span>
                       <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setActiveWebsiteProject(project)}
+                      className="neo-btn rounded-full bg-[#FACC15] text-[#111827] px-4 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                    >
+                      <Info className="w-4 h-4" />
+                      <span>{t.projects.detailsBtn}</span>
+                    </button>
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="neo-btn rounded-full bg-white text-[#111827] px-4 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                    >
+                      <GitBranch className="w-4 h-4" />
+                      <span>{t.projects.repoBtn}</span>
                     </a>
                   </div>
                 </div>
@@ -403,80 +564,141 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
       {/* Full Project Video Demo Modal (Web System & Mobile Apps) */}
       <AnimatePresence>
         {activeVideoProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveVideoProject(null)}
-            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-demo-title"
+          <ProjectModalShell
+            eyebrow={`${activeVideoProject.number} · ${activeVideoProject.category}`}
+            title={`${activeVideoProject.name} — Demo`}
+            titleId="project-demo-title"
+            closeLabel="Close project demo"
+            onClose={() => setActiveVideoProject(null)}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl max-h-[92vh] rounded-[28px] bg-white text-[#111827] border-2 border-[#111827] shadow-[8px_8px_0_#111827] overflow-hidden flex flex-col"
-            >
-              <div className="flex items-start justify-between gap-4 px-6 py-4 bg-[#FACC15] border-b-2 border-[#111827]">
-                <div>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#111827]/80">
-                    {activeVideoProject.number} · {activeVideoProject.category}
-                  </span>
-                  <h4
-                    id="project-demo-title"
-                    className="font-display text-xl sm:text-2xl font-bold text-[#111827]"
-                  >
-                    {activeVideoProject.name} — Demo
-                  </h4>
+            <div className="rounded-2xl bg-[#0D152B] border-2 border-[#111827] p-3 flex items-center justify-center">
+              <video
+                src={activeVideoProject.video}
+                controls
+                autoPlay
+                playsInline
+                className={
+                  activeVideoProject.aspect === "landscape"
+                    ? "w-full max-h-[58vh] rounded-xl bg-black"
+                    : "max-h-[54vh] w-auto max-w-full rounded-xl"
+                }
+              />
+            </div>
+
+            <p className="text-sm sm:text-base text-[#334155] font-medium leading-relaxed">
+              {lang === "kh"
+                ? activeVideoProject.descriptionKh
+                : activeVideoProject.description}
+            </p>
+
+            <PurposeCallout
+              label={t.projects.purposeLabel}
+              text={
+                lang === "kh"
+                  ? activeVideoProject.purposeKh
+                  : activeVideoProject.purpose
+              }
+            />
+
+            <LanguagesRow
+              label={t.projects.languagesLabel}
+              items={activeVideoProject.languages}
+            />
+
+            <div className="pt-1 flex flex-wrap gap-2.5">
+              <a
+                href={activeVideoProject.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-btn rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+              >
+                <GitBranch className="w-4 h-4" />
+                <span>{t.projects.repoBtn}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </ProjectModalShell>
+        )}
+      </AnimatePresence>
+
+      {/* Website Project Full Detail Modal */}
+      <AnimatePresence>
+        {activeWebsiteProject && (
+          <ProjectModalShell
+            eyebrow={`${activeWebsiteProject.number} · ${activeWebsiteProject.category}`}
+            title={activeWebsiteProject.name}
+            titleId="website-detail-title"
+            closeLabel="Close project details"
+            onClose={() => setActiveWebsiteProject(null)}
+          >
+            <div className="rounded-2xl bg-[#E2E8F0] border-2 border-[#111827] overflow-hidden">
+              <img
+                src={activeWebsiteProject.screenshot}
+                alt={`${activeWebsiteProject.name} full preview`}
+                className="w-full max-h-[52vh] object-cover object-top"
+              />
+            </div>
+
+            <p className="text-sm sm:text-base text-[#334155] font-medium leading-relaxed">
+              {lang === "kh"
+                ? activeWebsiteProject.descriptionKh
+                : activeWebsiteProject.description}
+            </p>
+
+            <PurposeCallout
+              label={t.projects.purposeLabel}
+              text={
+                lang === "kh"
+                  ? activeWebsiteProject.purposeKh
+                  : activeWebsiteProject.purpose
+              }
+            />
+
+            <div className="space-y-3">
+              <LanguagesRow
+                label={t.projects.languagesLabel}
+                items={activeWebsiteProject.languages}
+              />
+
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
+                  {t.projects.highlightsLabel}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveVideoProject(null)}
-                  aria-label="Close project demo"
-                  className="neo-btn rounded-full p-2 bg-white text-[#111827]"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
-                <div className="rounded-2xl bg-[#0D152B] border-2 border-[#111827] p-3 flex items-center justify-center">
-                  <video
-                    src={activeVideoProject.video}
-                    controls
-                    autoPlay
-                    playsInline
-                    className={
-                      activeVideoProject.aspect === "landscape"
-                        ? "w-full max-h-[60vh] rounded-xl bg-black"
-                        : "max-h-[56vh] w-auto max-w-full rounded-xl"
-                    }
-                  />
-                </div>
-
-                <p className="text-sm sm:text-base text-[#334155] font-medium leading-relaxed">
-                  {lang === "kh"
-                    ? activeVideoProject.descriptionKh
-                    : activeVideoProject.description}
-                </p>
-
                 <div className="flex flex-wrap gap-2">
-                  {activeVideoProject.tech.map((tech) => (
+                  {activeWebsiteProject.highlights.map((item) => (
                     <span
-                      key={tech}
-                      className="rounded-lg bg-[#FFF9E8] border border-[#111827] px-3 py-1 text-xs font-bold text-[#111827]"
+                      key={item}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#86EFAC] border border-[#111827] px-3 py-1 text-xs font-bold text-[#111827]"
                     >
-                      {tech}
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#111827]" />
+                      {item}
                     </span>
                   ))}
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={activeWebsiteProject.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-btn rounded-full bg-[#2563EB] text-white px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+              >
+                <span>{t.projects.openBtn}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <a
+                href={activeWebsiteProject.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-btn rounded-full bg-white text-[#111827] px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+              >
+                <GitBranch className="w-4 h-4" />
+                <span>{t.projects.repoBtn}</span>
+              </a>
+            </div>
+          </ProjectModalShell>
         )}
       </AnimatePresence>
     </section>
