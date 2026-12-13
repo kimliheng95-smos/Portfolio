@@ -1,7 +1,21 @@
 import React, { useState } from "react";
-import { BookOpen, Code, Equal, Layers, MapPin, Plus, Smartphone, User } from "lucide-react";
+import {
+  BookOpen,
+  Code,
+  Equal,
+  GraduationCap,
+  Layers,
+  MapPin,
+  Plus,
+  Smartphone,
+  User,
+} from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
-import { CORE_TRACKS, SKILLS } from "../data/portfolioData";
+import {
+  CORE_TRACKS,
+  SKILLS,
+  YEAR1_ACADEMIC_RESULT,
+} from "../data/portfolioData";
 import { Lang, TRANSLATIONS } from "../data/translations";
 
 interface AboutSectionProps {
@@ -32,9 +46,24 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
                   </p>
                 </div>
                 <span className="neo-card-sm rounded-full bg-[#FACC15] px-3 py-1 text-xs font-bold text-[#111827] shrink-0">
-                  MIS Y2
+                  {lang === "kh" ? "និស្សិតឆ្នាំទី ២" : "Year 2 MIS"}
                 </span>
               </div>
+
+              {/* Official SETEC Institute Logo Banner */}
+              <a
+                href="#education"
+                className="mb-4 rounded-2xl border-2 border-[#111827] bg-white shadow-[3px_3px_0_#111827] px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-[#FFF9E8] transition-colors"
+              >
+                <img
+                  src={YEAR1_ACADEMIC_RESULT.logo}
+                  alt="SETEC Institute Official Logo"
+                  className="h-9 sm:h-10 w-auto object-contain"
+                />
+                <span className="rounded-full bg-[#86EFAC] border border-[#111827] px-2.5 py-1 text-[11px] font-extrabold text-[#111827] shrink-0">
+                  Y1 GPA {YEAR1_ACADEMIC_RESULT.gpa}
+                </span>
+              </a>
 
               {/* Tab Pill Switcher */}
               <div className="inline-flex rounded-xl border-2 border-[#111827] bg-[#FFF9E8] p-1 gap-1 mb-4">
@@ -99,6 +128,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
                     <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" />
                     Khmer &amp; English
                   </span>
+                  <a
+                    href="#education"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#FACC15] border border-[#111827] px-3 py-1 text-xs font-bold text-[#111827]"
+                  >
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    Y1 Basic: {YEAR1_ACADEMIC_RESULT.totalScore}/{YEAR1_ACADEMIC_RESULT.maxScore}
+                  </a>
                 </div>
               </div>
             </div>

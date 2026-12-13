@@ -24,7 +24,7 @@ Designed in a **Neo-Brutalist** UI style with warm cream (`#FFF9E8`), cobalt blu
   - `02` **Full-Stack Mobile App:** Flutter, Dart, Cross-Platform UI, State Management, REST API, Laravel, Spring Boot, Firebase, MySQL, PostgreSQL.
 - **Featured Projects, Web System & Mobile App Video Demos (`ProjectsSection.tsx`):** Filterable showcase (`All`, `Web Systems`, `Mobile Apps`, `Web Apps`, `E-Commerce`, `Games`) featuring 1 Full-Stack School Management System (`ZENO University`), 2 Flutter mobile apps (`CINEFLOW`, `LH Fashion`) with playable MP4 demo videos & modal viewer, and 8 live websites (`1280x800` PNGs) — every project displays verified GitHub languages/tech stacks, bilingual EN/KH purpose, an interactive detail modal, and direct GitHub repository links.
 - **Certificates & Credentials (`CertificatesSection.tsx`):** 15 verified certificates with summary counters, category filters (`All`, `Backend & APIs`, `Frontend & Web`, `Databases`, `Full-Stack & Mobile`), and an interactive detail modal supporting keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`) and Previous/Next buttons.
-- **Education Speech-Bubble Timeline & Contact (`ContactSection.tsx`):** Milestone cards for SETEC Institute, ETEC Center, and December 2026 certifications, plus a Telegram contact form and curved `#0D152B` footer.
+- **SETEC Institute Logo, Year 1 Basic Results & Contact (`AboutSection.tsx` / `ContactSection.tsx`):** Showcases the official SETEC Institute logo (`public/images/setec-logo.png`), current **Year 2 MIS Student** status, and full **Year 1 Basic (Group SX11 Final Semester 2)** academic record (`824 / 900` Total · `91.56%` Average · **`3.83 / 4.00` GPA**) with a modal preview of the official score sheet (`public/images/setec-year1-result.jpg`), education timeline bubbles, Telegram contact form, and curved `#0D152B` footer.
 - **Optional Express Contact API (`backend/server.js`):** Standalone Node.js + Express backend relaying `POST /api/contact` submissions to a Telegram bot via `.env` configuration.
 
 ---
@@ -70,6 +70,8 @@ Portfolio/
     ├── public/
     │   ├── images/
     │   │   ├── profile.png             # Cutout portrait photo
+    │   │   ├── setec-logo.png          # Official SETEC Institute logo
+    │   │   ├── setec-year1-result.jpg  # Year 1 Basic (Group SX11 Final Semester 2) score sheet
     │   │   ├── certificates/           # 15 certificate images (.png / .jpg)
     │   │   └── projects/               # 8 website UI screenshots (01..08 .png)
     │   └── videos/
@@ -168,9 +170,26 @@ Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certifica
 
 ---
 
-## Education & Milestones
+## Education, SETEC Year 1 Basic Results & Milestones
 
-1. **2025 — Present · SETEC Institute:** Management Information Systems (MIS) — software engineering, databases, and full-stack architecture.
+- **University:** SETEC Institute · Phnom Penh, Cambodia (`public/images/setec-logo.png`)
+- **Current Standing:** **Year 2 Student** in Management Information Systems (MIS)
+- **Year 1 Basic Completion (`Group SX11 · Final Semester 2`):**
+  - **Total Score:** **`824 / 900`** · **Average:** **`91.56%`** · **GPA:** **`3.83 / 4.00`** (`34.50 / 9` on Cambodian `4.0` scale: `85–100 = A/4.00`, `80–84 = B+/3.50`, `70–79 = B/3.00`) · **Overall Grade:** **`A`**
+
+| Subject Code | Subject | Score (/100) | Grade | Grade Point |
+| :--- | :--- | :---: | :---: | :---: |
+| `A/C T` | Accounting | `99` | `A` | `4.00` |
+| `A+ II T` | A+ Hardware II | `100` | `A` | `4.00` |
+| `C# I T` | C# Programming I | `98` | `A` | `4.00` |
+| `CC T` | CC Module | `95` | `A` | `4.00` |
+| `DS II T` | DS II Module | `93` | `A` | `4.00` |
+| `ENG 2 T` | English II | `85` | `A` | `4.00` |
+| `GD II T` | Graphic Design II | `75` | `B` | `3.00` |
+| `PR T` | Public Relations | `80` | `B+` | `3.50` |
+| `WD I T` | Web Design I | `99` | `A` | `4.00` |
+
+1. **Year 1 -> Year 2 (Current) · SETEC Institute:** Completed Foundation Year (`Year 1 Basic`) with `824/900` (`3.83 GPA`); currently a Year 2 MIS Student focusing on software engineering, databases, and full-stack architecture.
 2. **July 2026 · ETEC Center:** Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: `2608219 ETEC`, signed by Director Mr. Heng Pheakna).
 3. **December 2026 · Neo4j GraphAcademy, Science of Apps & Coddy:** 14 industry & skill certifications (`11` With Distinction, `10` with 100% scores).
 

@@ -626,3 +626,68 @@ export const CERTIFICATE_CATEGORIES: CertificateCategory[] = [
   "Databases",
   "Full-Stack & Mobile",
 ];
+
+export interface AcademicSubjectScore {
+  code: string;
+  label: string;
+  labelKh: string;
+  score: number;
+}
+
+export interface GradedSubjectScore extends AcademicSubjectScore {
+  grade: string;
+  points: number;
+}
+
+export function scoreToGradeInfo(score: number): { grade: string; points: number } {
+  if (score >= 85) return { grade: "A", points: 4.0 };
+  if (score >= 80) return { grade: "B+", points: 3.5 };
+  if (score >= 70) return { grade: "B", points: 3.0 };
+  if (score >= 65) return { grade: "C+", points: 2.5 };
+  if (score >= 50) return { grade: "C", points: 2.0 };
+  return { grade: "F", points: 0.0 };
+}
+
+const RAW_YEAR1_SCORES: AcademicSubjectScore[] = [
+  { code: "A/C T", label: "Accounting", labelKh: "គណនេយ្យ (Accounting)", score: 99 },
+  { code: "A+ II T", label: "A+ Hardware II", labelKh: "ផ្នែករឹងកុំព្យូទ័រ A+ II", score: 100 },
+  { code: "C# I T", label: "C# Programming I", labelKh: "សរសេរកម្មវិធី C# I", score: 98 },
+  { code: "CC T", label: "CC Module", labelKh: "មុខវិជ្ជា CC", score: 95 },
+  { code: "DS II T", label: "DS II Module", labelKh: "មុខវិជ្ជា DS II", score: 93 },
+  { code: "ENG 2 T", label: "English II", labelKh: "ភាសាអង់គ្លេស II", score: 85 },
+  { code: "GD II T", label: "Graphic Design II", labelKh: "រចនាក្រាហ្វិក II", score: 75 },
+  { code: "PR T", label: "Public Relations", labelKh: "ទំនាក់ទំនងសាធារណៈ", score: 80 },
+  { code: "WD I T", label: "Web Design I", labelKh: "រចនាគេហទំព័រ WD I", score: 99 },
+];
+
+const GRADED_YEAR1_SUBJECTS: GradedSubjectScore[] = RAW_YEAR1_SCORES.map((item) => ({
+  ...item,
+  ...scoreToGradeInfo(item.score),
+}));
+
+const TOTAL_SCORE = GRADED_YEAR1_SUBJECTS.reduce((sum, item) => sum + item.score, 0);
+const MAX_SCORE = GRADED_YEAR1_SUBJECTS.length * 100;
+const GRADE_POINTS_SUM = GRADED_YEAR1_SUBJECTS.reduce((sum, item) => sum + item.points, 0);
+const AVG_PERCENT = TOTAL_SCORE / GRADED_YEAR1_SUBJECTS.length;
+
+export const YEAR1_ACADEMIC_RESULT = {
+  institution: "SETEC Institute",
+  institutionKh: "វិទ្យាស្ថានស៊ីតិក (SETEC Institute)",
+  logo: assetUrl("images/setec-logo.png"),
+  transcriptImage: assetUrl("images/setec-year1-result.jpg"),
+  group: "Group SX11 · Final Semester 2",
+  program: "Year 1 Basic (Foundation Year) Completed",
+  programKh: "លទ្ធផលបញ្ចប់ថ្នាក់មូលដ្ឋានគ្រឹះ ឆ្នាំទី ១ (Year 1 Basic)",
+  currentStatus: "Currently Year 2 MIS Student",
+  currentStatusKh: "បច្ចុប្បន្ន៖ និស្សិតឆ្នាំទី ២ ជំនាញ MIS",
+  studentNo: "No. 12",
+  dob: "28/09/07",
+  subjects: GRADED_YEAR1_SUBJECTS,
+  subjectCount: GRADED_YEAR1_SUBJECTS.length,
+  totalScore: TOTAL_SCORE,
+  maxScore: MAX_SCORE,
+  averagePercent: AVG_PERCENT.toFixed(2),
+  gradePointsSum: GRADE_POINTS_SUM.toFixed(2),
+  gpa: (GRADE_POINTS_SUM / GRADED_YEAR1_SUBJECTS.length).toFixed(2),
+  overallGrade: scoreToGradeInfo(AVG_PERCENT).grade,
+};

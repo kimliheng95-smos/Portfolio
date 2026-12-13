@@ -2,7 +2,7 @@ import React from "react";
 import { Award, Code2, Globe, Sparkles } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
 import { Magnet } from "../components/Magnet";
-import { assetUrl, SKILLS } from "../data/portfolioData";
+import { assetUrl, SKILLS, YEAR1_ACADEMIC_RESULT } from "../data/portfolioData";
 import { Lang, TRANSLATIONS } from "../data/translations";
 
 interface HeroSectionProps {
@@ -163,6 +163,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="neo-card-sm rounded-full bg-[#86EFAC] px-3 py-1 text-xs font-bold text-[#111827]">
               Skills: {SKILLS.length}
             </span>
+            <a
+              href="#education"
+              className="neo-card-sm rounded-full bg-white px-3 py-1 text-xs font-bold text-[#111827] hover:bg-[#FACC15] transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>SETEC Year 2 MIS</span>
+              <span className="text-[#2563EB]">· GPA {YEAR1_ACADEMIC_RESULT.gpa}</span>
+            </a>
           </div>
         </div>
       </div>

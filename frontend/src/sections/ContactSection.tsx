@@ -1,29 +1,16 @@
-import React, { useState } from "react";
-import { ArrowUpRight, Github, Send } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  FileText,
+  Github,
+  GraduationCap,
+  Send,
+  X,
+} from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
-import { PROJECTS } from "../data/portfolioData";
+import { PROJECTS, YEAR1_ACADEMIC_RESULT } from "../data/portfolioData";
 import { Lang, TRANSLATIONS } from "../data/translations";
-
-const EDUCATION_MILESTONES = [
-  {
-    period: "2025 — PRESENT",
-    quote:
-      "«Studying Management Information Systems (MIS) at SETEC Institute — mastering software engineering, databases, and full-stack architecture.»",
-    author: "SETEC Institute · Phnom Penh",
-  },
-  {
-    period: "JULY 2026",
-    quote:
-      "«Completed I.T Training Courses in Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: 2608219 ETEC).»",
-    author: "ETEC Center · Director Certified",
-  },
-  {
-    period: "DECEMBER 2026",
-    quote:
-      "«Earned Neo4j Certified Professional plus 12 Science of Apps & Coddy credentials (11 With Distinction, 10 with 100% scores).»",
-    author: "Neo4j, Science of Apps & Coddy",
-  },
-];
 
 interface ContactSectionProps {
   lang: Lang;
@@ -35,6 +22,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
+  const [showTranscript, setShowTranscript] = useState(false);
+
+  useEffect(() => {
+    if (!showTranscript) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowTranscript(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showTranscript]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +43,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
 
   return (
     <>
-      {/* Education Speech-Bubble Row (Matches Screenshot 1) */}
+      {/* Education, SETEC Year 1 Academic Results & Speech-Bubble Row */}
       <section
         id="education"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14"
@@ -62,8 +59,176 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
           </div>
         </FadeIn>
 
+        {/* Official SETEC Institute Year 1 Basic Results & Year 2 Standing Card */}
+        <FadeIn delay={0.05} y={20}>
+          <div className="neo-card rounded-[28px] overflow-hidden mb-10 bg-white">
+            {/* School Logo & Status Header */}
+            <div className="bg-[#FFF9E8] border-b-2 border-[#111827] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="rounded-2xl bg-white border-2 border-[#111827] shadow-[3px_3px_0_#111827] px-4 py-2.5 inline-flex items-center justify-center shrink-0 self-start">
+                  <img
+                    src={YEAR1_ACADEMIC_RESULT.logo}
+                    alt="SETEC Institute Official Logo"
+                    className="h-11 sm:h-14 w-auto object-contain"
+                  />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="rounded-full bg-[#2563EB] border border-[#111827] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      {YEAR1_ACADEMIC_RESULT.group}
+                    </span>
+                    <span className="rounded-full bg-[#FACC15] border border-[#111827] px-2.5 py-0.5 text-[11px] font-bold text-[#111827]">
+                      {YEAR1_ACADEMIC_RESULT.studentNo} · Kim Liheng
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#111827]">
+                    {t.education.year1Title}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-semibold text-[#475569]">
+                    {lang === "kh"
+                      ? YEAR1_ACADEMIC_RESULT.institutionKh
+                      : YEAR1_ACADEMIC_RESULT.institution}{" "}
+                    · Phnom Penh
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#86EFAC] border-2 border-[#111827] shadow-[3px_3px_0_#111827] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#111827]">
+                  <GraduationCap className="w-4 h-4 shrink-0" />
+                  <span>{t.education.currentBadge}</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Body: 4 KPI Cards + 9 Subjects Grid */}
+            <div className="p-5 sm:p-6 space-y-6">
+              {/* Total / GPA / Average / Grade Row */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="rounded-2xl bg-[#FACC15] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4">
+                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#111827]/80 mb-1">
+                    {t.education.totalLabel}
+                  </span>
+                  <div className="font-display text-2xl sm:text-3xl font-black text-[#111827]">
+                    {YEAR1_ACADEMIC_RESULT.totalScore}
+                    <span className="text-base sm:text-lg font-bold text-[#111827]/75">
+                      {" "}
+                      / {YEAR1_ACADEMIC_RESULT.maxScore}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-[#2563EB] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4 text-white">
+                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-white/85 mb-1">
+                    {t.education.gpaLabel}
+                  </span>
+                  <div className="font-display text-2xl sm:text-3xl font-black">
+                    {YEAR1_ACADEMIC_RESULT.gpa}
+                    <span className="text-base sm:text-lg font-bold text-white/80">
+                      {" "}
+                      / 4.00
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-[#86EFAC] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4">
+                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#111827]/80 mb-1">
+                    {t.education.avgLabel}
+                  </span>
+                  <div className="font-display text-2xl sm:text-3xl font-black text-[#111827]">
+                    {YEAR1_ACADEMIC_RESULT.averagePercent}%
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-[#F9A8D4] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4">
+                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#111827]/80 mb-1">
+                    {t.education.gradeLabel}
+                  </span>
+                  <div className="font-display text-2xl sm:text-3xl font-black text-[#111827]">
+                    {YEAR1_ACADEMIC_RESULT.overallGrade}
+                    <span className="ml-2 text-xs sm:text-sm font-bold text-[#111827]/80">
+                      ({YEAR1_ACADEMIC_RESULT.subjectCount} Subjects)
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* 9 Subject Breakdown Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {YEAR1_ACADEMIC_RESULT.subjects.map((subj) => (
+                  <div
+                    key={subj.code}
+                    className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex flex-col justify-between gap-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
+                          {subj.code}
+                        </span>
+                        <h4 className="font-display font-bold text-sm text-[#111827]">
+                          {lang === "kh" ? subj.labelKh : subj.label}
+                        </h4>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="font-display font-black text-xl text-[#111827] leading-none">
+                          {subj.score}
+                        </span>
+                        <span className="block text-[10px] font-bold text-[#475569]">
+                          / 100
+                        </span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="w-full h-2.5 rounded-full bg-white border border-[#111827] overflow-hidden mb-1.5">
+                        <div
+                          className={`h-full ${
+                            subj.score >= 85
+                              ? "bg-[#2563EB]"
+                              : subj.score >= 80
+                              ? "bg-[#86EFAC]"
+                              : "bg-[#FACC15]"
+                          }`}
+                          style={{ width: `${subj.score}%` }}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#334155]">
+                        <span>
+                          {t.education.gradeCol}:{" "}
+                          <strong className="text-[#111827]">{subj.grade}</strong>
+                        </span>
+                        <span>
+                          {t.education.gpCol}:{" "}
+                          <strong className="text-[#2563EB]">
+                            {subj.points.toFixed(2)}
+                          </strong>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Formula Explanation & View Original Score Sheet Button */}
+              <div className="rounded-2xl bg-[#FFF9E8] border-2 border-dashed border-[#111827]/40 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm font-semibold text-[#334155] leading-relaxed">
+                  {t.education.formulaNote}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowTranscript(true)}
+                  className="neo-btn rounded-full bg-[#FACC15] text-[#111827] px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shrink-0 self-start md:self-center"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>{t.education.viewSheetBtn}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {EDUCATION_MILESTONES.map((item, idx) => (
+          {t.education.milestones.map((item, idx) => (
             <FadeIn key={item.author} delay={idx * 0.08} y={20}>
               <div className="flex flex-col">
                 <div className="speech-bubble rounded-2xl p-5 sm:p-6 mb-5">
@@ -81,6 +246,76 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
             </FadeIn>
           ))}
         </div>
+
+        {/* Official Year 1 Score Sheet Preview Modal */}
+        <AnimatePresence>
+          {showTranscript && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowTranscript(false)}
+              className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="transcript-modal-title"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ duration: 0.2 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-3xl max-h-[92vh] rounded-[28px] bg-white text-[#111827] border-2 border-[#111827] shadow-[8px_8px_0_#111827] overflow-hidden flex flex-col"
+              >
+                <div className="flex items-start justify-between gap-4 px-6 py-4 bg-[#FACC15] border-b-2 border-[#111827]">
+                  <div>
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#111827]/80">
+                      {YEAR1_ACADEMIC_RESULT.institution} · {YEAR1_ACADEMIC_RESULT.group}
+                    </span>
+                    <h4
+                      id="transcript-modal-title"
+                      className="font-display text-lg sm:text-xl font-bold text-[#111827]"
+                    >
+                      {t.education.year1Title}
+                    </h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowTranscript(false)}
+                    aria-label="Close score sheet preview"
+                    className="neo-btn rounded-full p-2 bg-white text-[#111827]"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+                  <div className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] overflow-hidden flex justify-center p-2">
+                    <img
+                      src={YEAR1_ACADEMIC_RESULT.transcriptImage}
+                      alt="SETEC Group SX11 Final Semester 2 Year 1 score sheet"
+                      className="max-h-[62vh] w-auto max-w-full rounded-xl object-contain"
+                    />
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#334155]">
+                    {t.education.totalLabel}:{" "}
+                    <strong>
+                      {YEAR1_ACADEMIC_RESULT.totalScore} /{" "}
+                      {YEAR1_ACADEMIC_RESULT.maxScore}
+                    </strong>{" "}
+                    ({YEAR1_ACADEMIC_RESULT.averagePercent}%) ·{" "}
+                    {t.education.gpaLabel}:{" "}
+                    <strong className="text-[#2563EB]">
+                      {YEAR1_ACADEMIC_RESULT.gpa} / 4.00
+                    </strong>{" "}
+                    · {t.education.currentBadge}
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* Contact Form Section */}

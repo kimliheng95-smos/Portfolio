@@ -76,8 +76,41 @@ export const TRANSLATIONS = {
       viewBtn: "View Certificate & Info",
     },
     education: {
-      title: "Education & Milestones",
-      sticker: "★ Continuous Learning",
+      title: "Education, SETEC Year 1 Results & Milestones",
+      sticker: "★ Currently Year 2 MIS",
+      year1Title: "Year 1 Basic (Foundation Year) — Final Semester 2",
+      currentBadge: "Currently Year 2 MIS Student",
+      totalLabel: "Total Score",
+      gpaLabel: "Calculated GPA",
+      avgLabel: "Average",
+      gradeLabel: "Overall Grade",
+      subjectCol: "Subject",
+      scoreCol: "Score (/100)",
+      gradeCol: "Grade",
+      gpCol: "Grade Point",
+      viewSheetBtn: "View Official Score Sheet",
+      formulaNote:
+        "Calculated on Cambodian 4.0 GPA scale across 9 equal-weight subjects: 85–100 = A (4.00), 80–84 = B+ (3.50), 70–79 = B (3.00) -> 34.50 / 9 = 3.83 GPA.",
+      milestones: [
+        {
+          period: "YEAR 1 -> YEAR 2 (CURRENT)",
+          quote:
+            "«Completed Foundation Year (Year 1 Basic) at SETEC Institute in Group SX11 with Total 824/900 (91.56%, 3.83 GPA). Currently advancing as a Year 2 MIS Student.»",
+          author: "SETEC Institute · Phnom Penh",
+        },
+        {
+          period: "JULY 2026",
+          quote:
+            "«Completed I.T Training Courses in Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: 2608219 ETEC).»",
+          author: "ETEC Center · Director Certified",
+        },
+        {
+          period: "DECEMBER 2026",
+          quote:
+            "«Earned Neo4j Certified Professional plus 12 Science of Apps & Coddy credentials (11 With Distinction, 10 with 100% scores).»",
+          author: "Neo4j, Science of Apps & Coddy",
+        },
+      ],
     },
     contact: {
       badge: "★ Let's Work Together",
@@ -172,8 +205,41 @@ export const TRANSLATIONS = {
       viewBtn: "មើលវិញ្ញាបនបត្រ និងព័ត៌មាន",
     },
     education: {
-      title: "ការសិក្សា និងសមិទ្ធផល",
-      sticker: "★ ការអភិវឌ្ឍជំនាញ",
+      title: "ការសិក្សា, លទ្ធផលឆ្នាំទី ១ SETEC និងសមិទ្ធផល",
+      sticker: "★ បច្ចុប្បន្ន ឆ្នាំទី ២ MIS",
+      year1Title: "លទ្ធផលបញ្ចប់ Basic ឆ្នាំទី ១ — Group SX11 Final Semester 2",
+      currentBadge: "បច្ចុប្បន្ន៖ និស្សិតឆ្នាំទី ២ ជំនាញ MIS",
+      totalLabel: "ពិន្ទុសរុប (Total)",
+      gpaLabel: "GPA សរុប",
+      avgLabel: "មធ្យមភាគ",
+      gradeLabel: "និទ្ទេសរួម",
+      subjectCol: "មុខវិជ្ជា",
+      scoreCol: "ពិន្ទុ (/100)",
+      gradeCol: "និទ្ទេស",
+      gpCol: "ពិន្ទុ GPA",
+      viewSheetBtn: "មើលតារាងពិន្ទុផ្លូវការ",
+      formulaNote:
+        "គណនាតាមមាត្រដ្ឋាន GPA 4.0 នៃកម្ពុជាលើ ៩ មុខវិជ្ជាស្មើទម្ងន់៖ 85–100 = A (4.00), 80–84 = B+ (3.50), 70–79 = B (3.00) -> 34.50 / 9 = GPA 3.83។",
+      milestones: [
+        {
+          period: "ឆ្នាំទី ១ -> ឆ្នាំទី ២ (បច្ចុប្បន្ន)",
+          quote:
+            "«បានបញ្ចប់ថ្នាក់ Basic ឆ្នាំទី ១ នៅវិទ្យាស្ថានស៊ីតិក (SETEC Group SX11) ដោយទទួលពិន្ទុសរុប 824/900 (91.56%, GPA 3.83/4.00)។ បច្ចុប្បន្នជានិស្សិតឆ្នាំទី ២ ជំនាញ MIS។»",
+          author: "វិទ្យាស្ថានស៊ីតិក (SETEC Institute) · ភ្នំពេញ",
+        },
+        {
+          period: "កក្កដា ២០២៦",
+          quote:
+            "«បញ្ចប់វគ្គបណ្តុះបណ្តាលជំនាញ Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: 2608219 ETEC)។»",
+          author: "មជ្ឈមណ្ឌល ETEC · ទទួលស្គាល់ដោយនាយក",
+        },
+        {
+          period: "ធ្នូ ២០២៦",
+          quote:
+            "«ទទួលបានវិញ្ញាបនបត្រ Neo4j Certified Professional និងវិញ្ញាបនបត្រពី Science of Apps & Coddy (និទ្ទេស Distinction ១១ និងពិន្ទុ 100% ចំនួន ១០)។»",
+          author: "Neo4j, Science of Apps & Coddy",
+        },
+      ],
     },
     contact: {
       badge: "★ តោះសហការគ្នា",
