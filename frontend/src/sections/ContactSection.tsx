@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
+  Clock,
   FileText,
   Github,
   GraduationCap,
@@ -10,12 +11,64 @@ import {
   X,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
-import { PROJECTS, YEAR1_ACADEMIC_RESULT } from "../data/portfolioData";
+import {
+  AcademicCourseInfo,
+  PROJECTS,
+  YEAR1_ACADEMIC_RESULT,
+} from "../data/portfolioData";
 import { Lang, TRANSLATIONS } from "../data/translations";
 
 interface ContactSectionProps {
   lang: Lang;
 }
+
+interface CourseCurriculumGridProps {
+  courses: AcademicCourseInfo[];
+  lang: Lang;
+  bannerText: string;
+  badgeText: string;
+  badgeBgClass: string;
+  BadgeIcon: React.ElementType;
+}
+
+const CourseCurriculumGrid: React.FC<CourseCurriculumGridProps> = ({
+  courses,
+  lang,
+  bannerText,
+  badgeText,
+  badgeBgClass,
+  BadgeIcon,
+}) => (
+  <div className="space-y-3.5">
+    <p className="text-xs sm:text-sm font-bold text-[#2563EB]">{bannerText}</p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      {courses.map((course) => (
+        <div
+          key={course.code}
+          className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex items-center justify-between gap-3"
+        >
+          <div>
+            <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
+              {course.code}
+            </span>
+            <h4 className="font-display font-bold text-sm text-[#111827]">
+              {lang === "kh" ? course.labelKh : course.label}
+            </h4>
+            <p className="text-[11px] font-medium text-[#475569]">
+              {lang === "kh" ? course.label : course.labelKh}
+            </p>
+          </div>
+          <span
+            className={`inline-flex items-center gap-1 rounded-full ${badgeBgClass} border border-[#111827] px-2.5 py-1 text-[10px] font-extrabold text-[#111827] shrink-0`}
+          >
+            <BadgeIcon className="w-3 h-3" />
+            {badgeText}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
   const t = TRANSLATIONS[lang];
@@ -24,7 +77,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const [showTranscript, setShowTranscript] = useState(false);
-  const [activeSemester, setActiveSemester] = useState<"sem2" | "sem1">("sem2");
+  const [activeSemester, setActiveSemester] = useState<
+    "y2sem1" | "y1sem2" | "y1sem1"
+  >("y1sem2");
 
   useEffect(() => {
     if (!showTranscript) return;
@@ -160,9 +215,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                 <div className="inline-flex flex-wrap rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-1 gap-1">
                   <button
                     type="button"
-                    onClick={() => setActiveSemester("sem2")}
+                    onClick={() => setActiveSemester("y2sem1")}
                     className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
-                      activeSemester === "sem2"
+                      activeSemester === "y2sem1"
+                        ? "bg-[#2563EB] text-white"
+                        : "text-[#111827] hover:bg-white"
+                    }`}
+                  >
+                    {t.education.y2Sem1Tab}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSemester("y1sem2")}
+                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
+                      activeSemester === "y1sem2"
                         ? "bg-[#2563EB] text-white"
                         : "text-[#111827] hover:bg-white"
                     }`}
@@ -171,9 +237,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveSemester("sem1")}
+                    onClick={() => setActiveSemester("y1sem1")}
                     className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
-                      activeSemester === "sem1"
+                      activeSemester === "y1sem1"
                         ? "bg-[#2563EB] text-white"
                         : "text-[#111827] hover:bg-white"
                     }`}
@@ -183,7 +249,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                 </div>
               </div>
 
-              {activeSemester === "sem2" ? (
+              {activeSemester === "y1sem2" ? (
                 /* 9 Semester 2 Subject Score Breakdown Cards */
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {YEAR1_ACADEMIC_RESULT.subjects.map((subj) => (
@@ -239,37 +305,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                     </div>
                   ))}
                 </div>
+              ) : activeSemester === "y2sem1" ? (
+                <CourseCurriculumGrid
+                  courses={YEAR1_ACADEMIC_RESULT.year2Sem1Courses}
+                  lang={lang}
+                  bannerText={t.education.y2Sem1Banner}
+                  badgeText={t.education.inProgressBadge}
+                  badgeBgClass="bg-[#FACC15]"
+                  BadgeIcon={Clock}
+                />
               ) : (
-                /* 9 Semester 1 Foundation Curriculum Cards */
-                <div className="space-y-3.5">
-                  <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
-                    {t.education.sem1Banner}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                    {YEAR1_ACADEMIC_RESULT.semester1Courses.map((course) => (
-                      <div
-                        key={course.code}
-                        className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex items-center justify-between gap-3"
-                      >
-                        <div>
-                          <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
-                            {course.code}
-                          </span>
-                          <h4 className="font-display font-bold text-sm text-[#111827]">
-                            {lang === "kh" ? course.labelKh : course.label}
-                          </h4>
-                          <p className="text-[11px] font-medium text-[#475569]">
-                            {lang === "kh" ? course.label : course.labelKh}
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#86EFAC] border border-[#111827] px-2.5 py-1 text-[10px] font-extrabold text-[#111827] shrink-0">
-                          <CheckCircle2 className="w-3 h-3" />
-                          {t.education.completedBadge}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <CourseCurriculumGrid
+                  courses={YEAR1_ACADEMIC_RESULT.semester1Courses}
+                  lang={lang}
+                  bannerText={t.education.sem1Banner}
+                  badgeText={t.education.completedBadge}
+                  badgeBgClass="bg-[#86EFAC]"
+                  BadgeIcon={CheckCircle2}
+                />
               )}
 
               {/* Formula Explanation & View Original Score Sheet Button */}

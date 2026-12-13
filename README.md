@@ -205,7 +205,21 @@ Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certifica
 | `PR T` | Public Relations (ទំនាក់ទំនងសាធារណៈ) | `80` | `B+` | `3.50` |
 | `WD I T` | Web Development I (ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី១) | `99` | `A` | `4.00` |
 
-1. **Year 1 -> Year 2 (Current) · SETEC Institute:** Completed Foundation Year (`Year 1 Basic`) with `824/900` (`3.83 GPA`); currently a Year 2 MIS Student focusing on software engineering, databases, and full-stack architecture.
+### Year 2 — Semester 1 Courses (`9` Courses · Currently Studying / កំពុងសិក្សា)
+
+| Code | Subject (English) | Subject (Khmer) | Status |
+| :--- | :--- | :--- | :--- |
+| `NET I` | Networking I | បណ្តាញកុំព្យូទ័រ វគ្គទី១ | Currently Studying (`កំពុងសិក្សា`) |
+| `C# II` | C# Programming II | ការសរសេរកូដភាសា C# វគ្គទី២ | Currently Studying (`កំពុងសិក្សា`) |
+| `WD II` | Web Development II | ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី២ | Currently Studying (`កំពុងសិក្សា`) |
+| `DATA` | Data Modeling | ការរចនាគំរូទិន្នន័យ | Currently Studying (`កំពុងសិក្សា`) |
+| `DSA I` | Database Server Applications I | កម្មវិធីម៉ាស៊ីនមេមូលដ្ឋានទិន្នន័យ វគ្គទី១ | Currently Studying (`កំពុងសិក្សា`) |
+| `SP I` | Studio and Photography I | ស្ទូឌីយោ និងការថតរូប វគ្គទី១ | Currently Studying (`កំពុងសិក្សា`) |
+| `C A/C` | Cost Accounting / Computerized Accounting | គណនេយ្យថ្លៃដើម ឬគណនេយ្យកុំព្យូទ័រ | Currently Studying (`កំពុងសិក្សា`) |
+| `GD III` | Graphic Design III | ការរចនាក្រាហ្វិក វគ្គទី៣ | Currently Studying (`កំពុងសិក្សា`) |
+| `UX/UI` | User Experience / User Interface Design | ការរចនាបទពិសោធន៍ និងផ្ទៃអ្នកប្រើប្រាស់ | Currently Studying (`កំពុងសិក្សា`) |
+
+1. **Year 1 -> Year 2 Sem 1 (Currently Studying) · SETEC Institute:** Completed Foundation Year (`Year 1 Basic`) with `824/900` (`3.83 GPA`); currently studying Year 2 Semester 1 (`Networking I`, `C# II`, `Web Development II`, `Data Modeling`, `Database Server Applications I`, `UX/UI`, etc.).
 2. **July 2026 · ETEC Center:** Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: `2608219 ETEC`, signed by Director Mr. Heng Pheakna).
 3. **December 2026 · Neo4j GraphAcademy, Science of Apps & Coddy:** 14 industry & skill certifications (`11` With Distinction, `10` with 100% scores).
 

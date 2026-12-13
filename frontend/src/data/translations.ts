@@ -78,12 +78,16 @@ export const TRANSLATIONS = {
     education: {
       title: "Education, SETEC Year 1 Results & Milestones",
       sticker: "★ Currently Year 2 MIS",
-      year1Title: "Year 1 Basic (Foundation Year) — Final Semester 2",
-      currentBadge: "Currently Year 2 MIS Student",
-      sem2Tab: "Semester 2 Results (824/900 · GPA 3.83)",
-      sem1Tab: "Semester 1 Courses (9 Foundation Subjects)",
+      year1Title: "Year 1 Basic Results & Year 2 MIS Progress",
+      currentBadge: "Currently Year 2 · Sem 1 (Studying)",
+      y2Sem1Tab: "Year 2 · Sem 1 (9 Studying)",
+      sem2Tab: "Year 1 · Sem 2 Results (824/900 · GPA 3.83)",
+      sem1Tab: "Year 1 · Sem 1 (9 Completed)",
+      y2Sem1Banner:
+        "Year 2 · Semester 1 (Currently Studying) — 9 Core Networking, Database, Programming & UX/UI Courses",
       sem1Banner:
         "Year 1 · Semester 1 Foundation Curriculum — 9 Core Technical & Management Subjects Completed",
+      inProgressBadge: "Studying",
       completedBadge: "Completed",
       totalLabel: "Total Score",
       gpaLabel: "Calculated GPA",
@@ -212,12 +216,16 @@ export const TRANSLATIONS = {
     education: {
       title: "ការសិក្សា, លទ្ធផលឆ្នាំទី ១ SETEC និងសមិទ្ធផល",
       sticker: "★ បច្ចុប្បន្ន ឆ្នាំទី ២ MIS",
-      year1Title: "លទ្ធផលបញ្ចប់ Basic ឆ្នាំទី ១ — Group SX11 Final Semester 2",
-      currentBadge: "បច្ចុប្បន្ន៖ និស្សិតឆ្នាំទី ២ ជំនាញ MIS",
-      sem2Tab: "លទ្ធផលឆមាសទី ២ (824/900 · GPA 3.83)",
-      sem1Tab: "មុខវិជ្ជាឆមាសទី ១ (៩ មុខវិជ្ជា)",
+      year1Title: "លទ្ធផលឆ្នាំទី ១ Basic និងមុខវិជ្ជាឆ្នាំទី ២ MIS",
+      currentBadge: "បច្ចុប្បន្ន៖ ឆ្នាំទី ២ ឆមាសទី ១ (កំពុងសិក្សា)",
+      y2Sem1Tab: "ឆ្នាំទី ២ · ឆមាសទី ១ (កំពុងសិក្សា ៩)",
+      sem2Tab: "ឆ្នាំទី ១ · ឆមាសទី ២ (824/900 · GPA 3.83)",
+      sem1Tab: "ឆ្នាំទី ១ · ឆមាសទី ១ (បានបញ្ចប់ ៩)",
+      y2Sem1Banner:
+        "ឆ្នាំទី ២ · ឆមាសទី ១ (កំពុងសិក្សា) — មុខវិជ្ជាជំនាញ Networking, C# II, Web Dev II, Data Modeling & UX/UI ទាំង ៩",
       sem1Banner:
         "ឆ្នាំទី ១ · ឆមាសទី ១ — មុខវិជ្ជាស្នូលបច្ចេកវិទ្យា និងគ្រប់គ្រងទាំង ៩ ដែលបានបញ្ចប់",
+      inProgressBadge: "កំពុងសិក្សា",
       completedBadge: "បានបញ្ចប់",
       totalLabel: "ពិន្ទុសរុប (Total)",
       gpaLabel: "GPA សរុប",

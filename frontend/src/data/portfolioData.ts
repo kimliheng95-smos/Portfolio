@@ -663,6 +663,18 @@ export const YEAR1_SEMESTER1_COURSES: AcademicCourseInfo[] = [
   { code: "ENG 1", label: "English 1", labelKh: "ភាសាអង់គ្លេស វគ្គទី១" },
 ];
 
+export const YEAR2_SEMESTER1_COURSES: AcademicCourseInfo[] = [
+  { code: "NET I", label: "Networking I", labelKh: "បណ្តាញកុំព្យូទ័រ វគ្គទី១" },
+  { code: "C# II", label: "C# Programming II", labelKh: "ការសរសេរកូដភាសា C# វគ្គទី២" },
+  { code: "WD II", label: "Web Development II", labelKh: "ការអភិវឌ្ឍន៍គេហទំព័រ វគ្គទី២" },
+  { code: "DATA", label: "Data Modeling", labelKh: "ការរចនាគំរូទិន្នន័យ" },
+  { code: "DSA I", label: "Database Server Applications I", labelKh: "កម្មវិធីម៉ាស៊ីនមេមូលដ្ឋានទិន្នន័យ វគ្គទី១" },
+  { code: "SP I", label: "Studio and Photography I", labelKh: "ស្ទូឌីយោ និងការថតរូប វគ្គទី១" },
+  { code: "C A/C", label: "Cost Accounting / Computerized Accounting", labelKh: "គណនេយ្យថ្លៃដើម ឬគណនេយ្យកុំព្យូទ័រ" },
+  { code: "GD III", label: "Graphic Design III", labelKh: "ការរចនាក្រាហ្វិក វគ្គទី៣" },
+  { code: "UX/UI", label: "User Experience / User Interface Design", labelKh: "ការរចនាបទពិសោធន៍ និងផ្ទៃអ្នកប្រើប្រាស់" },
+];
+
 const RAW_YEAR1_SCORES: AcademicSubjectScore[] = [
   { code: "A/C T", label: "Accounting", labelKh: "គណនេយ្យ", score: 99 },
   { code: "A+ II T", label: "A+ Computer Repairing II", labelKh: "ការជួសជុលកុំព្យូទ័រ A+ វគ្គទី២", score: 100 },
@@ -698,6 +710,7 @@ export const YEAR1_ACADEMIC_RESULT = {
   studentNo: "No. 12",
   dob: "28/09/07",
   semester1Courses: YEAR1_SEMESTER1_COURSES,
+  year2Sem1Courses: YEAR2_SEMESTER1_COURSES,
   subjects: GRADED_YEAR1_SUBJECTS,
   subjectCount: GRADED_YEAR1_SUBJECTS.length,
   totalScore: TOTAL_SCORE,
