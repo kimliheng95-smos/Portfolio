@@ -1,8 +1,25 @@
-import React from "react";
-import { Award, Code2, Globe, Sparkles } from "lucide-react";
+import React, { useRef, useState } from "react";
+import {
+  Award,
+  Code2,
+  Cpu,
+  Database,
+  Flame,
+  Globe,
+  Layers,
+  Menu,
+  Smartphone,
+  Sparkles,
+  Terminal,
+  X,
+} from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
-import { Magnet } from "../components/Magnet";
-import { assetUrl, SKILLS, YEAR1_ACADEMIC_RESULT } from "../data/portfolioData";
+import {
+  assetUrl,
+  CERTIFICATES,
+  SKILLS,
+  YEAR1_ACADEMIC_RESULT,
+} from "../data/portfolioData";
 import { Lang, TRANSLATIONS } from "../data/translations";
 
 interface HeroSectionProps {
@@ -10,96 +27,113 @@ interface HeroSectionProps {
   onToggleLang: (next: Lang) => void;
 }
 
+const HERO_TECH_TILES = [
+  { name: "React", Icon: Code2, tint: "text-[#61DAFB]" },
+  { name: "Angular", Icon: Layers, tint: "text-[#F87171]" },
+  { name: "TypeScript", Icon: Terminal, tint: "text-[#60A5FA]" },
+  { name: "Spring Boot", Icon: Cpu, tint: "text-[#34D399]" },
+  { name: "Laravel", Icon: Flame, tint: "text-[#DF7F59]" },
+  { name: "Flutter", Icon: Smartphone, tint: "text-[#38BDF8]" },
+  { name: "PostgreSQL", Icon: Database, tint: "text-[#E6B465]" },
+] as const;
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   lang,
   onToggleLang,
 }) => {
   const t = TRANSLATIONS[lang];
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [fullArmor, setFullArmor] = useState(false);
+  const [spot, setSpot] = useState<{
+    x: number;
+    y: number;
+    r: number;
+    active: boolean;
+  }>({
+    x: 0,
+    y: 0,
+    r: 100,
+    active: false,
+  });
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const navItems = [
+    { label: t.nav.about, href: "#about" },
+    { label: t.nav.skills, href: "#services" },
+    { label: t.nav.projects, href: "#projects" },
+    { label: t.nav.certificates, href: "#certificates" },
+    { label: t.nav.education, href: "#education" },
+  ];
+
+  const updatePointer = (clientX: number, clientY: number) => {
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const radius = Math.max(76, Math.min(118, Math.round(rect.width * 0.25)));
+    setSpot({
+      x: clientX - rect.left,
+      y: clientY - rect.top,
+      r: radius,
+      active: true,
+    });
+  };
+
+  const bgTopPhrase =
+    "FULL-STACK WEB & MOBILE DEV · JUNIOR SOFTWARE DEVELOPER INTERNSHIP · ";
+  const bgBottomPhrase =
+    "KIM LIHENG · BUILD BEYOND · SETEC INSTITUTE · SOFTWARE DEVELOPER · ";
 
   return (
-    <header id="home" className="w-full">
-      {/* Top Cobalt Blue Running Ticker Strip */}
-      <div className="w-full bg-[#2563EB] text-white border-b-2 border-[#111827] overflow-hidden py-2">
-        <div className="animate-marquee-top-strip text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap">
-          <span className="px-6">{t.topTicker}</span>
-          <span className="px-6">{t.topTicker}</span>
-          <span className="px-6">{t.topTicker}</span>
-          <span className="px-6">{t.topTicker}</span>
-        </div>
-      </div>
-
-      {/* Main Sticky Neo-Brutalist White Navbar */}
+    <>
+      {/* Sticky Minimal Obsidian Navbar + Mobile Quick-Jump Bar */}
       <nav
         aria-label="Primary Navigation"
-        className="sticky top-0 z-40 w-full bg-white border-b-2 border-[#111827]"
+        className="sticky top-0 z-40 w-full bg-[#111111]/95 backdrop-blur-md border-b border-white/[0.07]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-          {/* Left Brand */}
-          <a href="#home" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#111827] shadow-[2px_2px_0_#111827] flex items-center justify-center group-hover:bg-[#FACC15] transition-colors">
-              <Code2 className="w-5 h-5 text-[#111827]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display font-bold text-base sm:text-lg text-[#111827] leading-none">
-                  Kim Liheng
-                </span>
-                <span className="hidden sm:inline-block -rotate-2 rounded-full bg-[#F9A8D4] border-2 border-[#111827] px-2 py-0.5 text-[10px] font-bold text-[#111827] leading-none">
-                  {t.brandPill}
-                </span>
-              </div>
-              <p className="text-[11px] font-medium text-[#475569] mt-0.5">
-                {t.brandSub}
-              </p>
-            </div>
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-12 sm:h-16 flex items-center justify-between gap-2">
+          {/* Pixel/Mono Brand Mark */}
+          <a href="#home" className="flex items-center gap-2 min-w-0 shrink-0">
+            <span className="font-mono-brand font-extrabold text-[15px] sm:text-xl tracking-tight text-white">
+              KIM <span className="text-[#A3E635]">{"{"}លីហេង{"}"}</span>
+            </span>
+            <span className="hidden md:inline-flex items-center rounded-md status-zinc px-2 py-0.5 text-[11px] font-semibold">
+              {t.brandPill}
+            </span>
           </a>
 
-          {/* Center Links */}
-          <div className="hidden lg:flex items-center gap-2">
-            {[
-              { label: t.nav.about, href: "#about" },
-              { label: t.nav.skills, href: "#services" },
-              { label: t.nav.projects, href: "#projects", highlight: true },
-              { label: t.nav.certificates, href: "#certificates" },
-              { label: t.nav.education, href: "#education" },
-            ].map((item) => (
+          {/* Desktop Center Navigation Links */}
+          <div className="hidden lg:flex items-center gap-1">
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={
-                  item.highlight
-                    ? "neo-btn rounded-full bg-[#2563EB] text-white px-4 py-1.5 text-sm font-bold"
-                    : "rounded-full px-3.5 py-1.5 text-sm font-semibold text-[#111827] hover:bg-[#FFF9E8] transition-colors"
-                }
+                className="rounded-lg px-3 py-1.5 text-sm font-medium text-[#A1A1AA] hover:text-white hover:bg-white/[0.05] transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </div>
 
-          {/* Right Status Pills & Language Toggle */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Right Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <a
-              href="#certificates"
-              className="hidden md:inline-flex items-center gap-1.5 neo-btn rounded-full bg-[#86EFAC] text-[#111827] px-3.5 py-1.5 text-xs font-bold"
+              href="#education"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg status-amber px-2.5 py-1 text-xs font-semibold hover:brightness-110 transition"
             >
-              <Award className="w-3.5 h-3.5" />
-              <span>15 {t.statCerts}</span>
+              <span>SETEC Y2</span>
+              <span className="opacity-70">·</span>
+              <span>GPA {YEAR1_ACADEMIC_RESULT.gpa}</span>
             </a>
 
-            <span className="hidden sm:inline-flex items-center justify-center neo-card-sm rounded-full bg-[#FACC15] text-[#111827] px-3 py-1.5 text-xs font-extrabold">
-              11★
-            </span>
-
-            {/* KH | EN Switch Pill */}
-            <div className="inline-flex items-center rounded-full border-2 border-[#111827] bg-white shadow-[2px_2px_0_#111827] p-0.5">
+            {/* KH | EN Switch */}
+            <div className="inline-flex items-center rounded-lg border border-[#2A2A2E] bg-[#18181A] p-0.5">
               <button
                 type="button"
                 onClick={() => onToggleLang("kh")}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${
+                className={`rounded-md px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition-colors ${
                   lang === "kh"
-                    ? "bg-[#2563EB] text-white"
-                    : "text-[#111827] hover:bg-[#FFF9E8]"
+                    ? "bg-[#DF7F59] text-white"
+                    : "text-[#A1A1AA] hover:text-white"
                 }`}
               >
                 ខ្មែរ
@@ -107,10 +141,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onToggleLang("en")}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${
+                className={`rounded-md px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition-colors ${
                   lang === "en"
-                    ? "bg-[#2563EB] text-white"
-                    : "text-[#111827] hover:bg-[#FFF9E8]"
+                    ? "bg-[#DF7F59] text-white"
+                    : "text-[#A1A1AA] hover:text-white"
                 }`}
               >
                 EN
@@ -119,160 +153,348 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <a
               href="#contact"
-              className="neo-btn rounded-full bg-[#FACC15] text-[#111827] px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-bold"
+              className="copper-btn rounded-lg px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-sm font-bold whitespace-nowrap"
+            >
+              {t.nav.contact}
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle mobile navigation"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden dev-pill rounded-lg p-1.5 sm:p-2 text-[#E4E4E7]"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Always-Accessible Mobile Quick-Jump Strip for HR */}
+        <div className="lg:hidden border-t border-white/[0.06] bg-[#141416]/95">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-3 py-1.5">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="dev-pill rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#education"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-full status-amber px-2.5 py-1 text-[11px] font-bold whitespace-nowrap shrink-0"
+            >
+              GPA {YEAR1_ACADEMIC_RESULT.gpa}
+            </a>
+          </div>
+        </div>
+
+        {/* Expandable Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-white/[0.07] bg-[#151517] px-4 py-3 space-y-1.5">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#E4E4E7] hover:bg-white/[0.05]"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-bold text-[#DF8764] hover:bg-white/[0.05]"
             >
               {t.nav.contact}
             </a>
           </div>
-        </div>
+        )}
       </nav>
 
-      {/* Sub-Nav Quick Skill & Stat Strip */}
-      <div className="w-full bg-[#FFF9E8] border-b-2 border-[#111827]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="neo-card-sm rounded-full bg-[#FACC15] px-3.5 py-1 text-xs font-bold text-[#111827]">
-              {t.subNavBadge}
-            </span>
-            {["React / Next.js", "Angular", "Spring Boot", "Laravel", "Flutter", "Neo4j"].map(
-              (tag) => (
-                <a
-                  key={tag}
-                  href="#services"
-                  className="neo-card-sm rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#111827] hover:bg-[#FACC15] transition-colors"
-                >
-                  {tag}
-                </a>
-              )
+      <header id="home" className="w-full relative overflow-x-clip">
+      {/* Interactive Midnight Portrait Hero with Dual Marquee Behind Cutout & Spotlight Suit-Up */}
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#071828]/70 via-[#0B2239]/55 to-transparent pt-3.5 sm:pt-7">
+        {/* Subtle Center Ambient Glow Behind Portrait */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] rounded-full bg-[#1D4ED8]/20 blur-[90px] sm:blur-[110px]"
+        />
+
+        {/* Top Compact Goal Bar */}
+        <div className="relative z-20 max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-1 sm:mb-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full status-emerald px-3 py-1 text-[11px] sm:text-xs font-semibold text-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0" />
+            {t.hero.goalBadge}
+          </span>
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-[#CBD5E1]">
+            {t.statProjects}: 8 · {t.statMobile}: 2 · {t.statSystems}: 1 ·{" "}
+            {CERTIFICATES.length} Certs
+          </span>
+        </div>
+
+        {/* Behind-Portrait Dual Typography Marquee + Centered Dual-Layer Spotlight Cutout */}
+        <div className="relative w-full min-h-[340px] sm:min-h-[540px] lg:min-h-[600px] flex items-end justify-center">
+          {/* GIANT MARQUEE ROWS BEHIND PORTRAIT (z-0) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-x-0 top-[42%] -translate-y-1/2 z-0 flex flex-col gap-1 sm:gap-2 overflow-hidden"
+          >
+            {/* Top Row: Muted Translucent Text Scrolling Right */}
+            <div className="animate-marquee-right">
+              <span className="font-display font-black uppercase text-[14vw] sm:text-[9.5vw] lg:text-[7.2rem] leading-[0.88] tracking-tight text-white/[0.13] whitespace-nowrap">
+                {bgTopPhrase}
+              </span>
+              <span className="font-display font-black uppercase text-[14vw] sm:text-[9.5vw] lg:text-[7.2rem] leading-[0.88] tracking-tight text-white/[0.13] whitespace-nowrap">
+                {bgTopPhrase}
+              </span>
+            </div>
+
+            {/* Bottom Row: Bright White Display Text Scrolling Left */}
+            <div className="animate-marquee-left">
+              <span className="font-display font-black uppercase text-[14vw] sm:text-[9.5vw] lg:text-[7.2rem] leading-[0.88] tracking-tight text-white/95 whitespace-nowrap">
+                {bgBottomPhrase}
+              </span>
+              <span className="font-display font-black uppercase text-[14vw] sm:text-[9.5vw] lg:text-[7.2rem] leading-[0.88] tracking-tight text-white/95 whitespace-nowrap">
+                {bgBottomPhrase}
+              </span>
+            </div>
+          </div>
+
+          {/* CENTERED CUTOUT PORTRAIT WITH HOVER SPOTLIGHT SUIT-UP (z-10) */}
+          <div
+            ref={stageRef}
+            onMouseMove={(e) => updatePointer(e.clientX, e.clientY)}
+            onMouseEnter={(e) => updatePointer(e.clientX, e.clientY)}
+            onMouseLeave={() => setSpot((prev) => ({ ...prev, active: false }))}
+            onTouchStart={(e) => {
+              const touch = e.touches[0];
+              if (touch) updatePointer(touch.clientX, touch.clientY);
+            }}
+            onTouchMove={(e) => {
+              const touch = e.touches[0];
+              if (touch) updatePointer(touch.clientX, touch.clientY);
+            }}
+            onTouchEnd={() => setSpot((prev) => ({ ...prev, active: false }))}
+            onClick={() => setFullArmor((prev) => !prev)}
+            role="button"
+            tabIndex={0}
+            aria-label={
+              lang === "kh"
+                ? "រំកិល Mouse ឬចុចលើរូបភាពដើម្បីប្តូរឈុត Suit Up"
+                : "Move cursor or click portrait to toggle Suit Up mode"
+            }
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setFullArmor((prev) => !prev);
+              }
+            }}
+            className="relative z-10 w-[245px] sm:w-[370px] md:w-[430px] lg:w-[465px] aspect-[3/4] mx-auto select-none cursor-crosshair touch-pan-y"
+          >
+            {/* Base Cutout Portrait: Navy Blazer & White Tee (inverse-masked inside hover spotlight so zero hair/ears bleed behind sleek helmet) */}
+            <img
+              src={assetUrl("images/profile.png")}
+              alt="Kim Liheng portrait"
+              style={
+                fullArmor
+                  ? {
+                      opacity: 0,
+                      transition: "opacity 0.35s ease-out",
+                    }
+                  : spot.active
+                  ? {
+                      opacity: 1,
+                      WebkitMaskImage: `radial-gradient(circle at ${spot.x}px ${spot.y}px, transparent ${spot.r - 1}px, black ${spot.r + 1}px)`,
+                      maskImage: `radial-gradient(circle at ${spot.x}px ${spot.y}px, transparent ${spot.r - 1}px, black ${spot.r + 1}px)`,
+                    }
+                  : {
+                      opacity: 1,
+                      transition: "opacity 0.28s ease-out",
+                    }
+              }
+              className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_38px_rgba(0,0,0,0.65)] pointer-events-none"
+              draggable={false}
+            />
+
+            {/* Reveal Layer: Full Crimson & Titanium-Silver Iron Man Suit + Matched Helmet */}
+            <img
+              src={assetUrl("images/profile-armor.png")}
+              alt="Kim Liheng full Iron Man armored suit up reveal"
+              draggable={false}
+              style={{
+                clipPath: fullArmor
+                  ? "circle(150% at 50% 50%)"
+                  : spot.active
+                  ? `circle(${spot.r}px at ${spot.x}px ${spot.y}px)`
+                  : "circle(0px at 50% 50%)",
+                transition: fullArmor
+                  ? "clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
+                  : spot.active
+                  ? "none"
+                  : "clip-path 0.28s ease-out",
+              }}
+              className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none drop-shadow-[0_18px_38px_rgba(0,0,0,0.65)]"
+            />
+
+            {/* Subtle Glowing Cursor Indicator Inside Spotlight */}
+            {spot.active && !fullArmor && (
+              <div
+                aria-hidden="true"
+                style={{ left: spot.x, top: spot.y }}
+                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+              >
+                <span
+                  style={{ width: spot.r * 2, height: spot.r * 2 }}
+                  className="block rounded-full border border-[#38BDF8]/60 shadow-[0_0_26px_rgba(56,189,248,0.32)]"
+                />
+                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_3px_rgba(56,189,248,0.9)]" />
+              </div>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="neo-card-sm rounded-full bg-white px-3 py-1 text-xs font-bold text-[#111827]">
-              {t.statProjects}: 8
-            </span>
-            <span className="neo-card-sm rounded-full bg-[#93C5FD] px-3 py-1 text-xs font-bold text-[#111827]">
-              {t.statMobile}: 2
-            </span>
-            <span className="neo-card-sm rounded-full bg-[#FACC15] px-3 py-1 text-xs font-bold text-[#111827]">
-              {t.statSystems}: 1
-            </span>
-            <span className="neo-card-sm rounded-full bg-[#F9A8D4] px-3 py-1 text-xs font-bold text-[#111827]">
-              {t.statDistinctions}: 11
-            </span>
-            <span className="neo-card-sm rounded-full bg-[#86EFAC] px-3 py-1 text-xs font-bold text-[#111827]">
-              Skills: {SKILLS.length}
-            </span>
+          {/* Smooth Bottom Gradient Blend into Night Sky */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-28 z-20 bg-gradient-to-t from-[#080B14]/85 via-[#080B14]/40 to-transparent"
+          />
+
+          {/* Bottom Corner HUD Matching Reference Screenshot */}
+          <div className="absolute inset-x-0 bottom-2.5 sm:bottom-5 z-30 max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-center sm:justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setFullArmor((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-full bg-[#171717]/90 border border-white/15 hover:border-[#38BDF8]/60 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#E2E8F0] transition-colors backdrop-blur-sm"
+            >
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  fullArmor ? "bg-[#DF7F59]" : "bg-[#38BDF8] animate-pulse"
+                }`}
+              />
+              <span>
+                {fullArmor
+                  ? lang === "kh"
+                    ? "ប្តូរទៅឈុតដើមវិញ"
+                    : "Tap to reset outfit"
+                  : lang === "kh"
+                  ? "ដាក់ Mouse ឬចុចលើរូបដើម្បី Suit Up"
+                  : "Hover or tap to Suit Up"}
+              </span>
+            </button>
+
             <a
               href="#education"
-              className="neo-card-sm rounded-full bg-white px-3 py-1 text-xs font-bold text-[#111827] hover:bg-[#FACC15] transition-colors inline-flex items-center gap-1.5"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#171717]/90 border border-white/15 hover:border-[#DF8764]/60 px-3.5 py-1.5 text-xs font-medium text-[#E2E8F0] transition-colors"
             >
-              <span>SETEC Year 2 MIS</span>
-              <span className="text-[#2563EB]">· GPA {YEAR1_ACADEMIC_RESULT.gpa}</span>
+              <span>
+                Kim Liheng · SETEC MIS · GPA {YEAR1_ACADEMIC_RESULT.gpa}
+              </span>
+              <span className="w-5 h-5 rounded-full bg-white text-[#111111] flex items-center justify-center font-bold text-[10px]">
+                <Sparkles className="w-3 h-3 text-[#DF7F59]" />
+              </span>
             </a>
           </div>
         </div>
-      </div>
-
-      {/* Main Hero Banner Card (Cobalt Blue + White Portrait Card) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
-        <FadeIn delay={0.05} y={24}>
-          <div className="relative rounded-[28px] bg-[#2563EB] border-2 border-[#111827] shadow-[6px_6px_0_#111827] p-6 sm:p-8 lg:p-10 overflow-hidden">
-            {/* Subtle Background Tech Glyphs */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-0 overflow-hidden opacity-15 font-display font-bold text-white"
-            >
-              <span className="absolute right-[38%] top-4 text-6xl sm:text-8xl">
-                {"</>"}
-              </span>
-              <span className="absolute left-[42%] -bottom-6 text-7xl sm:text-9xl">
-                {"{ }"}
-              </span>
-            </div>
-
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Text Content */}
-              <div className="lg:col-span-7 text-white">
-                <div className="flex flex-wrap items-center gap-2.5 mb-5">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-4 py-1 text-xs sm:text-sm font-bold text-[#111827]">
-                    {t.hero.badge}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#86EFAC] border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-4 py-1 text-xs sm:text-sm font-extrabold text-[#111827]">
-                    {t.hero.goalBadge}
-                  </span>
-                </div>
-
-                <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-white mb-4">
-                  {t.hero.title}
-                </h1>
-
-                <p className="text-sm sm:text-base lg:text-lg text-white/90 font-normal leading-relaxed max-w-2xl mb-7">
-                  {t.hero.subtitle}
-                </p>
-
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href="#projects"
-                    className="neo-btn rounded-full bg-[#FACC15] text-[#111827] px-6 py-3 text-sm font-bold inline-flex items-center gap-2"
-                  >
-                    <Globe className="w-4 h-4" />
-                    {t.hero.ctaProjects}
-                  </a>
-                  <a
-                    href="#certificates"
-                    className="neo-btn rounded-full bg-white text-[#111827] px-6 py-3 text-sm font-bold inline-flex items-center gap-2"
-                  >
-                    <Award className="w-4 h-4" />
-                    {t.hero.ctaCerts}
-                  </a>
-                  <a
-                    href="#contact"
-                    className="neo-btn rounded-full bg-[#86EFAC] text-[#111827] px-6 py-3 text-sm font-bold inline-flex items-center gap-2"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    {t.hero.ctaContact}
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Inner White Portrait Card */}
-              <div className="lg:col-span-5 relative">
-                <div className="relative rounded-2xl bg-white border-2 border-[#111827] shadow-[5px_5px_0_#111827] p-4 sm:p-5">
-                  {/* Tilted Pink Sticker */}
-                  <span className="absolute -top-3.5 right-4 rotate-3 rounded-full bg-[#F9A8D4] border-2 border-[#111827] shadow-[2px_2px_0_#111827] px-3.5 py-1 text-xs font-extrabold text-[#111827] z-20">
-                    {t.hero.cardSticker}
-                  </span>
-
-                  <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] overflow-hidden pt-4 px-4 flex justify-center">
-                    <Magnet padding={100} strength={5}>
-                      <img
-                        src={assetUrl("images/profile.png")}
-                        alt="Kim Liheng portrait"
-                        className="w-[210px] sm:w-[240px] h-[250px] sm:h-[275px] object-contain object-bottom select-none"
-                      />
-                    </Magnet>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between gap-2">
-                    <div>
-                      <h2 className="font-display font-bold text-base sm:text-lg text-[#111827]">
-                        {t.hero.cardTitle}
-                      </h2>
-                      <p className="text-xs text-[#475569] font-medium">
-                        {t.hero.cardSub}
-                      </p>
-                    </div>
-                    <span className="rounded-lg bg-[#2563EB] border-2 border-[#111827] px-2.5 py-1 text-xs font-bold text-white shrink-0">
-                      KH
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
       </section>
-    </header>
+
+      {/* Hero Info Bar + Action CTAs + 7 Core Tech Tiles Below Portrait Stage */}
+      <section className="relative bg-[#090C15]/55 border-b border-white/[0.06] pt-4 sm:pt-6 pb-7 sm:pb-8 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto text-center">
+          <FadeIn delay={0.04} y={14}>
+            <h1 className="font-display font-bold tracking-tight leading-[1.2] mb-2">
+              <span className="block text-[20px] sm:text-3xl lg:text-[2.25rem] text-[#DF8764]">
+                {t.hero.title}
+              </span>
+              <span className="block text-xs sm:text-lg text-[#D4D4D8] mt-1 font-medium">
+                {t.brandSub}
+              </span>
+            </h1>
+
+            {/* Mobile-First HR Quick Metrics Strip */}
+            <div className="sm:hidden flex flex-wrap items-center justify-center gap-1.5 mb-3">
+              <a
+                href="#education"
+                className="rounded-full status-amber px-2.5 py-0.5 text-[11px] font-bold"
+              >
+                SETEC Y2 · GPA {YEAR1_ACADEMIC_RESULT.gpa}
+              </a>
+              <a
+                href="#projects"
+                className="rounded-full status-zinc px-2.5 py-0.5 text-[11px] font-semibold"
+              >
+                11 Projects
+              </a>
+              <a
+                href="#certificates"
+                className="rounded-full status-zinc px-2.5 py-0.5 text-[11px] font-semibold"
+              >
+                {CERTIFICATES.length} Certs
+              </a>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed max-w-2xl mx-auto mb-4 sm:mb-5">
+              {t.hero.subtitle}
+            </p>
+
+            {/* Responsive Thumb-Friendly CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2 sm:gap-2.5 max-w-md sm:max-w-none mx-auto mb-6 sm:mb-8">
+              <a
+                href="#projects"
+                className="copper-btn rounded-xl px-5 min-h-[44px] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
+              >
+                <Globe className="w-4 h-4 shrink-0" />
+                <span>{t.hero.ctaProjects}</span>
+              </a>
+              <div className="grid grid-cols-2 sm:flex gap-2 sm:gap-2.5">
+                <a
+                  href="#certificates"
+                  className="dev-pill rounded-xl px-3 sm:px-5 min-h-[44px] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2"
+                >
+                  <Award className="w-4 h-4 text-[#DF8764] shrink-0" />
+                  <span className="truncate">{t.hero.ctaCerts}</span>
+                </a>
+                <a
+                  href="#contact"
+                  className="dev-pill rounded-xl px-3 sm:px-5 min-h-[44px] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2"
+                >
+                  <span className="truncate">{t.hero.ctaContact}</span>
+                </a>
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Centered 7 Square Tech Icons Row */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-7 max-w-sm sm:max-w-none mx-auto">
+            {HERO_TECH_TILES.map(({ name, Icon, tint }) => (
+              <a
+                key={name}
+                href="#services"
+                className="group flex flex-col items-center gap-1.5 sm:gap-2 w-[68px] sm:w-auto"
+              >
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-[#18181A] border border-[#2A2A2E] group-hover:border-[#DF8764]/60 group-hover:bg-[#1F1F23] transition-all flex items-center justify-center shadow-inner">
+                  <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${tint}`} />
+                </div>
+                <span className="text-[10px] sm:text-[11px] font-medium text-[#71717A] group-hover:text-[#E4E4E7] transition-colors truncate max-w-full">
+                  {name}
+                </span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 text-[11px] font-medium text-[#71717A]">
+            {SKILLS.length} Technologies · {CERTIFICATES.length} Certificates
+          </p>
+        </div>
+      </section>
+      </header>
+    </>
   );
 };

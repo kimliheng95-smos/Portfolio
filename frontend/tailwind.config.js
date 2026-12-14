@@ -6,6 +6,7 @@ export default {
       fontFamily: {
         sans: ["Plus Jakarta Sans", "Kantumruy Pro", "sans-serif"],
         display: ["Space Grotesk", "Kantumruy Pro", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
     },
   },

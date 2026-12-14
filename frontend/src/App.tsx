@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { NightSkyBackground } from "./components/NightSkyBackground";
 import { HeroSection } from "./sections/HeroSection";
 import { MarqueeSection } from "./sections/MarqueeSection";
 import { AboutSection } from "./sections/AboutSection";
@@ -12,15 +13,18 @@ export function App(): React.ReactElement {
 
   return (
     <main
-      className="min-h-screen w-full bg-[#FFF9E8] text-[#0F172A]"
+      className="relative min-h-screen w-full bg-gradient-to-b from-[#060913] via-[#090C15] to-[#0B0D13] text-[#F4F4F5]"
       style={{ overflowX: "clip" }}
     >
-      <HeroSection lang={lang} onToggleLang={setLang} />
-      <MarqueeSection lang={lang} />
-      <AboutSection lang={lang} />
-      <ProjectsSection lang={lang} />
-      <CertificatesSection lang={lang} />
-      <ContactSection lang={lang} />
+      <NightSkyBackground />
+      <div className="relative z-10">
+        <HeroSection lang={lang} onToggleLang={setLang} />
+        <MarqueeSection lang={lang} />
+        <AboutSection lang={lang} />
+        <ProjectsSection lang={lang} />
+        <CertificatesSection lang={lang} />
+        <ContactSection lang={lang} />
+      </div>
     </main>
   );
 }

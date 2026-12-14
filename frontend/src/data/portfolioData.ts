@@ -50,7 +50,7 @@ export const CORE_TRACKS: CoreTrack[] = [
       },
       {
         label: "Backend & Cloud",
-        items: ["REST API", "Laravel", "Spring Boot", "Firebase", "MySQL", "PostgreSQL"],
+        items: ["REST API", "Laravel", "Spring Boot", "AWS Cloud", "Firebase", "MySQL", "PostgreSQL"],
       },
     ],
     badgeBg: "bg-[#86EFAC]",
@@ -78,6 +78,7 @@ export const SKILLS: string[] = [
   "MySQL",
   "PostgreSQL",
   "Firebase",
+  "AWS Cloud",
   "REST API",
 ];
 
@@ -439,6 +440,7 @@ export const SYSTEM_PROJECTS: DemoProjectItem[] = [
 
 export type CertificateCategory =
   | "All"
+  | "Cloud & DevOps"
   | "Backend & APIs"
   | "Frontend & Web"
   | "Databases"
@@ -501,6 +503,25 @@ function createSoaCertificate({
 }
 
 export const CERTIFICATES: CertificateItem[] = [
+  {
+    title: "AWS Academy Graduate - Cloud Foundations - Training Badge",
+    issuer: "AWS Academy (Amazon Web Services)",
+    shortIssuer: "AWS Academy",
+    type: "Certificate of Completion",
+    category: "Cloud & DevOps",
+    date: "November 14, 2026",
+    recipient: "Kim Liheng",
+    score: null,
+    distinction: false,
+    statusLabel: "20 Hours Completed",
+    credentialId: "ZN14hPY8",
+    verifyUrl: "https://www.credly.com/go/ZN14hPY8",
+    verifyLabel: "credly.com/go/ZN14hPY8",
+    signatory: null,
+    description:
+      "Completed the 20-hour AWS Academy Cloud Foundations course and earned the official digital training badge issued on 11/14/2026.",
+    image: assetUrl("images/certificates/aws-academy-cloud-foundations.jpg"),
+  },
   {
     title: "Neo4j Certified Professional",
     issuer: "Neo4j GraphAcademy",
@@ -646,6 +667,7 @@ export const CERTIFICATES: CertificateItem[] = [
 
 export const CERTIFICATE_CATEGORIES: CertificateCategory[] = [
   "All",
+  "Cloud & DevOps",
   "Backend & APIs",
   "Frontend & Web",
   "Databases",

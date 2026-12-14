@@ -3,7 +3,7 @@ export type Lang = "en" | "kh";
 export const TRANSLATIONS = {
   en: {
     topTicker:
-      "★ KIM LIHENG · SEEKING JUNIOR SOFTWARE DEVELOPER INTERNSHIP ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER APPS + 1 WEB SYSTEM ★ 15 CERTIFICATES ★",
+      "★ KIM LIHENG · SEEKING JUNIOR SOFTWARE DEVELOPER INTERNSHIP ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER APPS + 1 WEB SYSTEM ★ 16 CERTIFICATES ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -27,7 +27,7 @@ export const TRANSLATIONS = {
       subtitle:
         "I'm Kim Liheng, a Year 2 MIS student at SETEC Institute seeking a Junior Software Developer Internship. I specialize in two core tracks — Full-Stack Web Development and Full-Stack Mobile App Development — uniting both to build complete digital solutions.",
       ctaProjects: "Explore Projects (11)",
-      ctaCerts: "15 Certificates",
+      ctaCerts: "16 Certificates",
       ctaContact: "Contact Me",
       cardSticker: "Software Developer",
       cardTitle: "Kim Liheng · Software Developer",
@@ -43,7 +43,7 @@ export const TRANSLATIONS = {
         "Year 2 MIS student actively seeking a Junior Software Developer Internship — combining Full-Stack Web and Full-Stack Mobile App skills from UI and REST APIs to databases.",
       rightTitle: "2 Core Specialties = Software Developer",
       rightBadge: "Web + Mobile",
-      rightPill: "21 Technologies",
+      rightPill: "22 Technologies",
       formulaResult: "Software Developer",
       formulaDesc:
         "Combining Full-Stack Web (Frontend, Backend, Databases) and Full-Stack Mobile App (Flutter, Dart, APIs, Cloud) to build complete products.",
@@ -75,7 +75,7 @@ export const TRANSLATIONS = {
     certificates: {
       title: "Certificates & Credentials",
       subtitle:
-        "15 verified certificates backing my Full-Stack Web and Full-Stack Mobile App skills. Click any card for full details.",
+        "16 verified certificates (including AWS Academy Cloud Foundations, Neo4j, ETEC, Science of Apps & Coddy) backing my Full-Stack Web and Mobile App skills.",
       sticker: "★ 11 With Distinction",
       viewBtn: "View Certificate & Info",
     },
@@ -118,10 +118,10 @@ export const TRANSLATIONS = {
           author: "ETEC Center · Director Certified",
         },
         {
-          period: "DECEMBER 2026",
+          period: "NOV – DEC 2026",
           quote:
-            "«Earned Neo4j Certified Professional plus 12 Science of Apps & Coddy credentials (11 With Distinction, 10 with 100% scores).»",
-          author: "Neo4j, Science of Apps & Coddy",
+            "«Completed AWS Academy Cloud Foundations (20 hours, Credly badge), earned Neo4j Certified Professional, plus 13 Science of Apps & Coddy credentials (11 With Distinction, 10 with 100% scores).»",
+          author: "AWS Academy, Neo4j, Science of Apps & Coddy",
         },
       ],
     },
@@ -145,7 +145,7 @@ export const TRANSLATIONS = {
   },
   kh: {
     topTicker:
-      "★ គីម លីហេង · ស្វែងរក INTERNSHIP ផ្នែក JUNIOR SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS + 1 WEB SYSTEM ★ វិញ្ញាបនបត្រ ១៥ ★",
+      "★ គីម លីហេង · ស្វែងរក INTERNSHIP ផ្នែក JUNIOR SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS + 1 WEB SYSTEM ★ វិញ្ញាបនបត្រ ១៦ ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -169,7 +169,7 @@ export const TRANSLATIONS = {
       subtitle:
         "ខ្ញុំបាទ គីម លីហេង ជានិស្សិតឆ្នាំទី២ ជំនាញ MIS នៅវិទ្យាស្ថាន SETEC ដែលមានគោលដៅស្វែងរកឱកាសកម្មសិក្សា (Internship) ផ្នែក Junior Software Developer។ ជំនាញស្នូលរបស់ខ្ញុំមានពីរគឺ Full-Stack Web និង Full-Stack Mobile App។",
       ctaProjects: "មើលគម្រោងទាំង ១១",
-      ctaCerts: "វិញ្ញាបនបត្រ ១៥",
+      ctaCerts: "វិញ្ញាបនបត្រ ១៦",
       ctaContact: "ទាក់ទងមកខ្ញុំ",
       cardSticker: "Software Developer",
       cardTitle: "គីម លីហេង · Software Developer",
@@ -185,7 +185,7 @@ export const TRANSLATIONS = {
         "កំពុងស្វែងរកឱកាសកម្មសិក្សា (Internship) ផ្នែក Junior Software Developer — បញ្ចូលជំនាញ Full-Stack Web និង Full-Stack Mobile App ដើម្បីអភិវឌ្ឍប្រព័ន្ធ Software ពេញលេញ ចាប់ពី UI, REST API រហូតដល់ Database។",
       rightTitle: "ជំនាញស្នូលទាំង ២ = Software Developer",
       rightBadge: "Web + Mobile",
-      rightPill: "២១ បច្ចេកវិទ្យា",
+      rightPill: "២២ បច្ចេកវិទ្យា",
       formulaResult: "Software Developer",
       formulaDesc:
         "ការបូកបញ្ចូលគ្នារវាង Full-Stack Web (Frontend, Backend, Databases) និង Full-Stack Mobile App (Flutter, Dart, APIs, Cloud) បង្កើតបានជា Software Developer ពេញលេញ។",
@@ -217,7 +217,7 @@ export const TRANSLATIONS = {
     certificates: {
       title: "វិញ្ញាបនបត្រ និងស្នាដៃ",
       subtitle:
-        "វិញ្ញាបនបត្រចំនួន ១៥ ដែលបញ្ជាក់ពីជំនាញ Full-Stack Web និង Full-Stack Mobile App របស់ខ្ញុំ។ ចុចលើកាតដើម្បីមើលព័ត៌មានលម្អិត។",
+        "វិញ្ញាបនបត្រចំនួន ១៦ (រួមទាំង AWS Academy Cloud Foundations, Neo4j, ETEC, Science of Apps និង Coddy) ដែលបញ្ជាក់ពីជំនាញ Full-Stack Web និង Mobile App របស់ខ្ញុំ។",
       sticker: "★ និទ្ទេស Distinction ១១",
       viewBtn: "មើលវិញ្ញាបនបត្រ និងព័ត៌មាន",
     },
@@ -260,10 +260,10 @@ export const TRANSLATIONS = {
           author: "មជ្ឈមណ្ឌល ETEC · ទទួលស្គាល់ដោយនាយក",
         },
         {
-          period: "ធ្នូ ២០២៦",
+          period: "វិច្ឆិកា – ធ្នូ ២០២៦",
           quote:
-            "«ទទួលបានវិញ្ញាបនបត្រ Neo4j Certified Professional និងវិញ្ញាបនបត្រពី Science of Apps & Coddy (និទ្ទេស Distinction ១១ និងពិន្ទុ 100% ចំនួន ១០)។»",
-          author: "Neo4j, Science of Apps & Coddy",
+            "«បញ្ចប់វគ្គ AWS Academy Cloud Foundations (20 ម៉ោង · Credly Badge), ទទួលវិញ្ញាបនបត្រ Neo4j Certified Professional និងវិញ្ញាបនបត្រពី Science of Apps & Coddy (និទ្ទេស Distinction ១១ និងពិន្ទុ 100% ចំនួន ១០)។»",
+          author: "AWS Academy, Neo4j, Science of Apps & Coddy",
         },
       ],
     },

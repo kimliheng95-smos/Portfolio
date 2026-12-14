@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowLeft,
   Award,
   ChevronLeft,
   ChevronRight,
@@ -41,10 +42,10 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
     const perfectScores = CERTIFICATES.filter((c) => c.score === "100%").length;
 
     return [
-      { value: CERTIFICATES.length, label: "Total Certificates", bg: "bg-[#FACC15]" },
-      { value: issuers, label: "Issuing Orgs", bg: "bg-[#86EFAC]" },
-      { value: distinctions, label: "With Distinction", bg: "bg-[#F9A8D4]" },
-      { value: perfectScores, label: "100% Skill Scores", bg: "bg-[#93C5FD]" },
+      { value: CERTIFICATES.length, label: "Total Certificates", tint: "text-[#DF8764]" },
+      { value: issuers, label: "Issuing Orgs", tint: "text-[#34D399]" },
+      { value: distinctions, label: "With Distinction", tint: "text-[#E6B465]" },
+      { value: perfectScores, label: "100% Skill Scores", tint: "text-white" },
     ];
   }, []);
 
@@ -83,46 +84,44 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
   return (
     <section
       id="certificates"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-16"
     >
       {/* Header */}
-      <FadeIn delay={0} y={24}>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="flex flex-wrap items-center gap-3 mb-2">
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#111827]">
-                {t.certificates.title}
-              </h2>
-              <span className="neo-card-sm rounded-full bg-[#86EFAC] px-3.5 py-1 text-xs font-extrabold text-[#111827] -rotate-2">
-                {t.certificates.sticker}
-              </span>
-            </div>
-            <p className="text-sm sm:text-base text-[#475569] font-medium max-w-2xl">
-              {t.certificates.subtitle}
-            </p>
-          </div>
+      <FadeIn delay={0} y={20}>
+        <div className="text-center mb-6 sm:mb-8">
+          <span className="inline-flex items-center rounded-full status-amber px-3.5 py-1 text-xs font-semibold mb-3">
+            {t.certificates.sticker}
+          </span>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
+            {t.certificates.title}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-2xl mx-auto">
+            {t.certificates.subtitle}
+          </p>
         </div>
       </FadeIn>
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 mb-6 sm:mb-7">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className={`neo-card-sm rounded-2xl ${stat.bg} px-4 py-4 text-center`}
+            className="dev-card rounded-2xl px-3 py-3 sm:px-4 sm:py-4 text-center"
           >
-            <strong className="font-display block text-2xl sm:text-3xl font-bold text-[#111827]">
+            <strong
+              className={`font-display block text-xl sm:text-3xl font-bold ${stat.tint}`}
+            >
               {stat.value}
             </strong>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#111827]/85">
+            <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
               {stat.label}
             </span>
           </div>
         ))}
       </div>
 
-      {/* Category Filters */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      {/* Category Filters (Mobile Horizontal Swipe / Desktop Centered) */}
+      <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 mb-7 sm:mb-8">
         {CERTIFICATE_CATEGORIES.map((category) => {
           const count =
             category === "All"
@@ -135,18 +134,14 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
               key={category}
               type="button"
               onClick={() => handleCategoryChange(category)}
-              className={`neo-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-bold ${
-                isActive
-                  ? "bg-[#2563EB] text-white"
-                  : "bg-white text-[#111827]"
+              className={`inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 ${
+                isActive ? "dev-pill-active" : "dev-pill"
               }`}
             >
               <span>{category}</span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${
-                  isActive
-                    ? "bg-[#FACC15] text-[#111827]"
-                    : "bg-[#FFF9E8] text-[#111827] border border-[#111827]"
+                className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                  isActive ? "status-copper" : "status-zinc"
                 }`}
               >
                 {count}
@@ -157,20 +152,20 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
       </div>
 
       {/* Certificates Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredCertificates.map((cert, index) => (
           <motion.article
             key={`${cert.title}-${cert.shortIssuer}`}
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "40px", amount: 0 }}
-            transition={{ duration: 0.35, delay: (index % 6) * 0.04 }}
-            className="neo-card rounded-[24px] overflow-hidden flex flex-col"
+            transition={{ duration: 0.3, delay: (index % 6) * 0.04 }}
+            className="dev-card rounded-2xl overflow-hidden flex flex-col"
           >
             <button
               type="button"
               onClick={() => setSelectedIndex(index)}
-              className="group relative w-full h-[210px] p-3 bg-[#FFF9E8] border-b-2 border-[#111827] flex items-center justify-center overflow-hidden cursor-pointer"
+              className="group relative w-full h-[155px] sm:h-[200px] p-2.5 sm:p-3 bg-[#111113] border-b border-[#27272A] flex items-center justify-center overflow-hidden cursor-pointer"
               aria-label={`View details for ${cert.title}`}
             >
               <img
@@ -180,48 +175,46 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
                 decoding="async"
                 className="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300"
               />
-              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-[#111827] text-white text-[11px] font-bold px-3 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                <ZoomIn className="w-3.5 h-3.5" />
+              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-lg bg-[#171717]/95 border border-white/15 text-white text-[11px] font-semibold px-2.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <ZoomIn className="w-3.5 h-3.5 text-[#DF8764]" />
                 Preview
               </span>
             </button>
 
-            <div className="p-5 flex flex-col flex-1">
-              <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+            <div className="p-4 sm:p-5 flex flex-col flex-1">
+              <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#DF8764]">
                   {cert.shortIssuer} · {cert.date}
                 </span>
                 <span
-                  className={`rounded-full border border-[#111827] px-2.5 py-0.5 text-[11px] font-bold ${
-                    cert.distinction
-                      ? "bg-[#FACC15] text-[#111827]"
-                      : "bg-[#86EFAC] text-[#111827]"
+                  className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                    cert.distinction ? "status-amber" : "status-emerald"
                   }`}
                 >
                   {cert.statusLabel}
                 </span>
               </div>
 
-              <h3 className="font-display text-lg font-bold text-[#111827] leading-snug mb-2">
+              <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug mb-1.5 sm:mb-2">
                 {cert.title}
               </h3>
 
-              <p className="text-sm text-[#475569] leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed line-clamp-2 sm:line-clamp-none mb-3.5 sm:mb-4">
                 {cert.description}
               </p>
 
-              <div className="mt-auto flex flex-wrap items-center gap-2 mb-4">
-                <span className="rounded-lg bg-[#FFF9E8] border border-[#111827] px-2.5 py-1 text-[11px] font-bold text-[#111827]">
+              <div className="mt-auto flex flex-wrap items-center gap-1.5 mb-4">
+                <span className="rounded-md status-zinc px-2 py-0.5 text-[11px] font-semibold">
                   {cert.category}
                 </span>
                 {cert.credentialId ? (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF9E8] border border-[#111827] px-2.5 py-1 text-[11px] font-semibold text-[#111827] truncate max-w-full">
-                    <Award className="w-3 h-3 shrink-0 text-[#2563EB]" />
+                  <span className="inline-flex items-center gap-1 rounded-md status-zinc px-2 py-0.5 text-[11px] font-medium truncate max-w-full">
+                    <Award className="w-3 h-3 shrink-0 text-[#DF8764]" />
                     {cert.credentialId}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF9E8] border border-[#111827] px-2.5 py-1 text-[11px] font-semibold text-[#475569]">
-                    <QrCode className="w-3 h-3 shrink-0 text-[#2563EB]" />
+                  <span className="inline-flex items-center gap-1 rounded-md status-zinc px-2 py-0.5 text-[11px] font-medium">
+                    <QrCode className="w-3 h-3 shrink-0 text-[#34D399]" />
                     QR on Certificate
                   </span>
                 )}
@@ -230,17 +223,17 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedIndex(index)}
-                className="neo-btn rounded-xl bg-[#FFF9E8] hover:bg-[#FACC15] text-[#111827] w-full px-4 py-2.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider"
+                className="dev-pill hover:border-[#DF8764]/60 rounded-xl w-full px-4 min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-wider"
               >
                 <span>{t.certificates.viewBtn}</span>
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-4 h-4 text-[#DF8764]" />
               </button>
             </div>
           </motion.article>
         ))}
       </div>
 
-      {/* Modal Preview & Information */}
+      {/* Certificate Detail Modal (Matching Screenshot 1 Dark Style) */}
       <AnimatePresence>
         {selectedCert && selectedIndex !== null && (
           <motion.div
@@ -248,167 +241,176 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedIndex(null)}
-            className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="cert-modal-title"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              exit={{ opacity: 0, scale: 0.97, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl max-h-[90vh] rounded-[28px] bg-white text-[#111827] border-2 border-[#111827] shadow-[8px_8px_0_#111827] overflow-hidden flex flex-col"
+              className="w-full max-w-4xl max-h-[92dvh] overflow-y-auto space-y-2.5 sm:space-y-3"
             >
-              {/* Modal Header */}
-              <div className="flex items-start justify-between gap-4 px-6 py-4 bg-[#FACC15] border-b-2 border-[#111827]">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#111827]/80 mb-0.5">
-                    {selectedCert.issuer} · {selectedCert.type}
-                  </p>
-                  <h4
-                    id="cert-modal-title"
-                    className="font-display text-xl sm:text-2xl font-bold text-[#111827]"
-                  >
-                    {selectedCert.title}
-                  </h4>
-                </div>
+              <div className="flex items-center justify-between px-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(null)}
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>{lang === "kh" ? "ត្រឡប់ក្រោយ" : "Back to Certificates"}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(null)}
                   aria-label="Close certificate preview"
-                  className="neo-btn rounded-full p-2 bg-white text-[#111827]"
+                  className="dev-pill rounded-lg p-1.5 text-[#A1A1AA] hover:text-white"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Modal Body */}
-              <div className="p-6 overflow-y-auto space-y-5">
-                <div className="rounded-2xl bg-[#FFF9E8] border-2 border-[#111827] p-3 flex items-center justify-center">
-                  <img
-                    src={selectedCert.image}
-                    alt={`${selectedCert.title} preview`}
-                    className="max-h-[50vh] w-auto object-contain rounded-lg"
-                  />
+              <div className="rounded-2xl bg-[#171717] border border-[#2A2A2F] overflow-hidden shadow-2xl">
+                <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#27272A]">
+                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#DF8764] mb-0.5">
+                    {selectedCert.issuer} · {selectedCert.type}
+                  </p>
+                  <h4
+                    id="cert-modal-title"
+                    className="font-display text-lg sm:text-2xl font-bold text-white"
+                  >
+                    {selectedCert.title}
+                  </h4>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#334155] leading-relaxed font-medium">
-                  {selectedCert.description}
-                </p>
+                <div className="p-4 sm:p-6 space-y-4 sm:space-y-5">
+                  <div className="rounded-xl bg-[#0E0E10] border border-[#26262A] p-3 flex items-center justify-center">
+                    <img
+                      src={selectedCert.image}
+                      alt={`${selectedCert.title} preview`}
+                      className="max-h-[48vh] w-auto object-contain rounded-lg"
+                    />
+                  </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] p-3.5">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
-                      Recipient
-                    </span>
-                    <strong className="text-sm font-bold text-[#111827]">
-                      {selectedCert.recipient}
-                    </strong>
-                  </div>
-                  <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] p-3.5">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
-                      Issued By
-                    </span>
-                    <strong className="text-sm font-bold text-[#111827]">
-                      {selectedCert.issuer}
-                    </strong>
-                  </div>
-                  <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] p-3.5">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
-                      Date Issued
-                    </span>
-                    <strong className="text-sm font-bold text-[#111827]">
-                      {selectedCert.date}
-                    </strong>
-                  </div>
-                  <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] p-3.5">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
-                      Result / Honor
-                    </span>
-                    <strong className="text-sm font-bold text-[#111827]">
-                      {selectedCert.statusLabel}
-                    </strong>
-                  </div>
-                  <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] p-3.5">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
-                      Category
-                    </span>
-                    <strong className="text-sm font-bold text-[#111827]">
-                      {selectedCert.category}
-                    </strong>
-                  </div>
-                  {selectedCert.credentialId && (
-                    <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] p-3.5">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
-                        Credential ID
+                  <p className="text-sm text-[#B4B4BC] leading-relaxed">
+                    {selectedCert.description}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div className="rounded-xl bg-[#121214] border border-[#26262A] p-3.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DF8764] mb-1">
+                        Recipient
                       </span>
-                      <code className="text-xs font-bold text-[#111827] break-all">
-                        {selectedCert.credentialId}
-                      </code>
-                    </div>
-                  )}
-                  {selectedCert.signatory && (
-                    <div className="rounded-xl bg-[#FFF9E8] border-2 border-[#111827] p-3.5">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
-                        Authorized By
-                      </span>
-                      <strong className="text-sm font-bold text-[#111827]">
-                        {selectedCert.signatory}
+                      <strong className="text-sm font-semibold text-white">
+                        {selectedCert.recipient}
                       </strong>
                     </div>
+                    <div className="rounded-xl bg-[#121214] border border-[#26262A] p-3.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DF8764] mb-1">
+                        Issued By
+                      </span>
+                      <strong className="text-sm font-semibold text-white">
+                        {selectedCert.issuer}
+                      </strong>
+                    </div>
+                    <div className="rounded-xl bg-[#121214] border border-[#26262A] p-3.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DF8764] mb-1">
+                        Date Issued
+                      </span>
+                      <strong className="text-sm font-semibold text-white">
+                        {selectedCert.date}
+                      </strong>
+                    </div>
+                    <div className="rounded-xl bg-[#121214] border border-[#26262A] p-3.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DF8764] mb-1">
+                        Result / Honor
+                      </span>
+                      <strong className="text-sm font-semibold text-[#34D399]">
+                        {selectedCert.statusLabel}
+                      </strong>
+                    </div>
+                    <div className="rounded-xl bg-[#121214] border border-[#26262A] p-3.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DF8764] mb-1">
+                        Category
+                      </span>
+                      <strong className="text-sm font-semibold text-white">
+                        {selectedCert.category}
+                      </strong>
+                    </div>
+                    {selectedCert.credentialId && (
+                      <div className="rounded-xl bg-[#121214] border border-[#26262A] p-3.5">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DF8764] mb-1">
+                          Credential ID
+                        </span>
+                        <code className="text-xs font-semibold text-[#E6B465] break-all">
+                          {selectedCert.credentialId}
+                        </code>
+                      </div>
+                    )}
+                    {selectedCert.signatory && (
+                      <div className="rounded-xl bg-[#121214] border border-[#26262A] p-3.5">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DF8764] mb-1">
+                          Authorized By
+                        </span>
+                        <strong className="text-sm font-semibold text-white">
+                          {selectedCert.signatory}
+                        </strong>
+                      </div>
+                    )}
+                  </div>
+
+                  {selectedCert.verifyUrl && (
+                    <a
+                      href={selectedCert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl status-emerald px-5 py-2.5 text-xs font-bold uppercase tracking-wider hover:brightness-110 transition"
+                    >
+                      <ShieldCheck className="w-4 h-4" />
+                      <span>Verify at {selectedCert.verifyLabel}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   )}
                 </div>
 
-                {selectedCert.verifyUrl && (
-                  <a
-                    href={selectedCert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="neo-btn rounded-full bg-[#86EFAC] text-[#111827] inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider"
+                {/* Modal Navigation Footer */}
+                <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-[#121214] border-t border-[#27272A]">
+                  <button
+                    type="button"
+                    disabled={filteredCertificates.length <= 1}
+                    onClick={() =>
+                      setSelectedIndex(
+                        (selectedIndex - 1 + filteredCertificates.length) %
+                          filteredCertificates.length
+                      )
+                    }
+                    className="dev-pill inline-flex items-center gap-1.5 rounded-lg px-3.5 sm:px-4 min-h-[40px] text-xs font-semibold disabled:opacity-40"
                   >
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Verify at {selectedCert.verifyLabel}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
+                    <ChevronLeft className="w-4 h-4" />
+                    Previous
+                  </button>
 
-              {/* Modal Footer */}
-              <div className="flex items-center justify-between px-6 py-4 bg-[#FFF9E8] border-t-2 border-[#111827]">
-                <button
-                  type="button"
-                  disabled={filteredCertificates.length <= 1}
-                  onClick={() =>
-                    setSelectedIndex(
-                      (selectedIndex - 1 + filteredCertificates.length) %
-                        filteredCertificates.length
-                    )
-                  }
-                  className="neo-btn inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#111827] disabled:opacity-40"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  Previous
-                </button>
+                  <span className="text-xs font-semibold text-[#A1A1AA]">
+                    {selectedIndex + 1} / {filteredCertificates.length}
+                  </span>
 
-                <span className="text-xs font-bold text-[#111827]">
-                  {selectedIndex + 1} / {filteredCertificates.length}
-                </span>
-
-                <button
-                  type="button"
-                  disabled={filteredCertificates.length <= 1}
-                  onClick={() =>
-                    setSelectedIndex(
-                      (selectedIndex + 1) % filteredCertificates.length
-                    )
-                  }
-                  className="neo-btn inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs font-bold text-white disabled:opacity-40"
-                >
-                  Next
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  <button
+                    type="button"
+                    disabled={filteredCertificates.length <= 1}
+                    onClick={() =>
+                      setSelectedIndex(
+                        (selectedIndex + 1) % filteredCertificates.length
+                      )
+                    }
+                    className="copper-btn inline-flex items-center gap-1.5 rounded-lg px-4 min-h-[40px] text-xs font-bold disabled:opacity-40"
+                  >
+                    Next
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>

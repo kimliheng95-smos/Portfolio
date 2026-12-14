@@ -12,11 +12,25 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+div[id],
+header[id] {
+  scroll-margin-top: 94px;
+}
+
+@media (min-width: 1024px) {
+  section[id],
+  div[id],
+  header[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
 html,
 body,
 #root {
-  background: #FFF9E8;
-  color: #0F172A;
+  background: #060913;
+  color: #f4f4f5;
   font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -24,59 +38,91 @@ body,
   font-family: 'Space Grotesk', 'Kantumruy Pro', sans-serif;
 }
 
-.neo-card {
-  background: #FFFFFF;
-  border: 2px solid #111827;
-  box-shadow: 5px 5px 0px #111827;
+.font-mono-brand {
+  font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace;
 }
 
-.neo-card-sm {
-  background: #FFFFFF;
-  border: 2px solid #111827;
-  box-shadow: 3px 3px 0px #111827;
+/* Sleek Dark Obsidian Cards & Controls (Semi-translucent so night sky shines subtly around them) */
+.dev-card {
+  background: rgba(20, 22, 29, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid #27272a;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.neo-btn {
-  border: 2px solid #111827;
-  box-shadow: 3px 3px 0px #111827;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+.dev-card:hover {
+  border-color: #3a3a3f;
+  background: rgba(26, 28, 36, 0.92);
 }
 
-.neo-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #111827;
+.dev-pill {
+  background: #18181a;
+  border: 1px solid #2a2a2e;
+  color: #d4d4d8;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
 }
 
-.neo-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #111827;
+.dev-pill:hover {
+  border-color: #46464d;
+  background: #202024;
+  color: #ffffff;
 }
 
-.speech-bubble {
-  position: relative;
-  background: #FFFFFF;
-  border: 2px solid #111827;
-  box-shadow: 4px 4px 0px #111827;
+.dev-pill-active {
+  background: radial-gradient(circle at 50% 50%, #2a2a2e 0%, #1b1b1e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
 }
 
-.speech-bubble::before {
-  content: "";
-  position: absolute;
-  bottom: -14px;
-  left: 28px;
-  border-width: 14px 14px 0 0;
-  border-style: solid;
-  border-color: #111827 transparent transparent transparent;
+.copper-btn {
+  background: linear-gradient(180deg, #df7f59 0%, #c6623d 100%);
+  border: 1px solid rgba(244, 174, 146, 0.35);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(217, 120, 82, 0.16);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.speech-bubble::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 30px;
-  border-width: 11px 11px 0 0;
-  border-style: solid;
-  border-color: #FFFFFF transparent transparent transparent;
+.copper-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(217, 120, 82, 0.26);
+}
+
+.copper-btn:active {
+  transform: translateY(0);
+}
+
+.status-emerald {
+  background: #102a1f;
+  border: 1px solid #1d4c37;
+  color: #34d399;
+}
+
+.status-amber {
+  background: #2b2213;
+  border: 1px solid #49381c;
+  color: #e6b465;
+}
+
+.status-copper {
+  background: #2a1f1b;
+  border: 1px solid #4a3228;
+  color: #e38866;
+}
+
+.status-zinc {
+  background: #212124;
+  border: 1px solid #303035;
+  color: #a1a1aa;
+}
+
+.hero-horizon-arc {
+  background: radial-gradient(ellipse 68% 100% at 50% 0%, rgba(196, 108, 69, 0.22) 0%, rgba(110, 56, 36, 0.09) 48%, rgba(17, 17, 17, 0) 76%);
+}
+
+.hero-horizon-line {
+  background: radial-gradient(ellipse 58% 100% at 50% 100%, rgba(223, 127, 89, 0.38) 0%, rgba(223, 127, 89, 0.1) 50%, transparent 78%);
 }
 
 @keyframes marquee-left {
@@ -123,4 +169,13 @@ body,
 .marquee-row:hover .animate-marquee-left,
 .marquee-row:hover .animate-marquee-right {
   animation-play-state: paused;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

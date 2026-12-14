@@ -15,9 +15,9 @@ const MarqueeWebsiteCard: React.FC<MarqueeWebsiteCardProps> = ({ project }) => {
       rel="noopener noreferrer"
       aria-label={`Open ${project.name} website`}
       style={{ contain: "layout style paint" }}
-      className="group relative w-[290px] h-[195px] sm:w-[370px] sm:h-[240px] shrink-0 rounded-2xl overflow-hidden bg-white border-2 border-[#111827] shadow-[4px_4px_0_#111827] hover:translate-y-[-2px] transition-transform duration-200 flex flex-col"
+      className="group relative w-[250px] h-[168px] sm:w-[370px] sm:h-[240px] shrink-0 rounded-2xl overflow-hidden dev-card hover:border-[#DF8764]/60 flex flex-col"
     >
-      <div className="relative flex-1 overflow-hidden bg-[#F1F5F9] border-b-2 border-[#111827]">
+      <div className="relative flex-1 overflow-hidden bg-[#141416] border-b border-[#27272A]">
         <img
           src={project.screenshot}
           alt={`${project.name} UI preview`}
@@ -25,21 +25,21 @@ const MarqueeWebsiteCard: React.FC<MarqueeWebsiteCardProps> = ({ project }) => {
           decoding="async"
           className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
         />
-        <span className="absolute top-2.5 left-2.5 rounded-full bg-[#FACC15] border-2 border-[#111827] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#111827]">
+        <span className="absolute top-2.5 left-2.5 rounded-md bg-[#111111]/90 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#DF8764]">
           {project.number} · {project.category}
         </span>
       </div>
 
-      <div className="px-3.5 py-2.5 bg-white flex items-center justify-between gap-2">
+      <div className="px-3.5 py-2.5 bg-[#171717] flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="font-display text-sm font-bold text-[#111827] truncate">
+          <h3 className="font-display text-sm font-bold text-white truncate">
             {project.name}
           </h3>
-          <p className="text-[11px] font-medium text-[#475569] truncate">
+          <p className="text-[11px] font-medium text-[#A1A1AA] truncate">
             {project.tech.join(" · ")}
           </p>
         </div>
-        <span className="w-7 h-7 rounded-full bg-[#2563EB] border-2 border-[#111827] text-white flex items-center justify-center shrink-0 group-hover:bg-[#FACC15] group-hover:text-[#111827] transition-colors">
+        <span className="w-7 h-7 rounded-lg bg-[#222226] border border-[#34343A] text-[#E4E4E7] flex items-center justify-center shrink-0 group-hover:bg-[#DF7F59] group-hover:border-[#DF7F59] group-hover:text-white transition-colors">
           <ArrowUpRight className="w-3.5 h-3.5" />
         </span>
       </div>
@@ -60,13 +60,13 @@ export const MarqueeSection: React.FC<MarqueeSectionProps> = ({ lang }) => {
   return (
     <section
       aria-label="Live websites marquee showcase"
-      className="w-full py-6 sm:py-10 overflow-hidden"
+      className="w-full py-5 sm:py-10 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display font-bold text-xl sm:text-2xl text-[#111827]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 sm:mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+        <h2 className="font-display font-bold text-base sm:text-xl text-white">
           {t.marqueeHeading}
         </h2>
-        <span className="neo-card-sm rounded-full bg-[#86EFAC] px-3.5 py-1 text-xs font-bold text-[#111827] -rotate-1">
+        <span className="self-start sm:self-auto rounded-full status-amber px-3 py-1 text-[11px] sm:text-xs font-semibold">
           {t.marqueeBadge}
         </span>
       </div>

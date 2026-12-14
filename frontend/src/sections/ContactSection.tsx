@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
   Clock,
@@ -27,7 +28,7 @@ interface CourseCurriculumGridProps {
   lang: Lang;
   bannerText: string;
   badgeText: string;
-  badgeBgClass: string;
+  statusClass: string;
   BadgeIcon: React.ElementType;
 }
 
@@ -36,30 +37,32 @@ const CourseCurriculumGrid: React.FC<CourseCurriculumGridProps> = ({
   lang,
   bannerText,
   badgeText,
-  badgeBgClass,
+  statusClass,
   BadgeIcon,
 }) => (
   <div className="space-y-3.5">
-    <p className="text-xs sm:text-sm font-bold text-[#2563EB]">{bannerText}</p>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+    <p className="text-xs sm:text-sm font-semibold text-[#DF8764]">
+      {bannerText}
+    </p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
       {courses.map((course) => (
         <div
           key={course.code}
-          className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex items-center justify-between gap-3"
+          className="rounded-xl border border-[#27272A] bg-[#121214] p-3.5 flex items-center justify-between gap-3"
         >
           <div>
-            <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
+            <span className="inline-block rounded-md status-copper px-2 py-0.5 text-[10px] font-bold mb-1">
               {course.code}
             </span>
-            <h4 className="font-display font-bold text-sm text-[#111827]">
+            <h4 className="font-display font-bold text-sm text-white">
               {lang === "kh" ? course.labelKh : course.label}
             </h4>
-            <p className="text-[11px] font-medium text-[#475569]">
+            <p className="text-[11px] text-[#71717A]">
               {lang === "kh" ? course.label : course.labelKh}
             </p>
           </div>
           <span
-            className={`inline-flex items-center gap-1 rounded-full ${badgeBgClass} border border-[#111827] px-2.5 py-1 text-[10px] font-extrabold text-[#111827] shrink-0`}
+            className={`inline-flex items-center gap-1 rounded-md ${statusClass} px-2 py-1 text-[10px] font-bold shrink-0`}
           >
             <BadgeIcon className="w-3 h-3" />
             {badgeText}
@@ -100,48 +103,48 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
 
   return (
     <>
-      {/* Education, SETEC Year 1 Academic Results & Speech-Bubble Row */}
+      {/* Education, SETEC Year 1 Academic Results & Year 2 Progress */}
       <section
         id="education"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14"
+        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-10 sm:pb-14"
       >
-        <FadeIn delay={0} y={24}>
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#111827]">
+        <FadeIn delay={0} y={20}>
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-5 sm:mb-7">
+            <h2 className="font-display font-bold text-xl sm:text-3xl text-white">
               {t.education.title}
             </h2>
-            <span className="neo-card-sm rounded-full bg-[#86EFAC] px-3.5 py-1 text-xs font-extrabold text-[#111827] -rotate-2">
+            <span className="rounded-full status-emerald px-3 py-1 text-[11px] sm:text-xs font-semibold">
               {t.education.sticker}
             </span>
           </div>
         </FadeIn>
 
-        {/* Official SETEC Institute Year 1 Basic Results & Year 2 Standing Card */}
-        <FadeIn delay={0.05} y={20}>
-          <div className="neo-card rounded-[28px] overflow-hidden mb-10 bg-white">
-            {/* School Logo & Status Header */}
-            <div className="bg-[#FFF9E8] border-b-2 border-[#111827] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        {/* SETEC Academic Card */}
+        <FadeIn delay={0.05} y={18}>
+          <div className="dev-card rounded-2xl overflow-hidden mb-7 sm:mb-9">
+            {/* School Logo & Standing Header */}
+            <div className="bg-[#141416] border-b border-[#27272A] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <div className="rounded-2xl bg-white border-2 border-[#111827] shadow-[3px_3px_0_#111827] px-4 py-2.5 inline-flex items-center justify-center shrink-0 self-start">
+                <div className="rounded-xl bg-white border border-white/20 px-3.5 py-2 inline-flex items-center justify-center shrink-0 self-start max-w-[210px] sm:max-w-none">
                   <img
                     src={YEAR1_ACADEMIC_RESULT.logo}
                     alt="SETEC Institute Official Logo"
-                    className="h-11 sm:h-14 w-auto object-contain"
+                    className="h-9 sm:h-12 w-auto max-w-full object-contain"
                   />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="rounded-full bg-[#2563EB] border border-[#111827] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                    <span className="rounded-md status-copper px-2.5 py-0.5 text-[11px] font-bold">
                       {YEAR1_ACADEMIC_RESULT.group}
                     </span>
-                    <span className="rounded-full bg-[#FACC15] border border-[#111827] px-2.5 py-0.5 text-[11px] font-bold text-[#111827]">
+                    <span className="rounded-md status-amber px-2.5 py-0.5 text-[11px] font-semibold">
                       {YEAR1_ACADEMIC_RESULT.studentNo} · Kim Liheng
                     </span>
                   </div>
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#111827]">
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-white">
                     {t.education.year1Title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-semibold text-[#475569]">
+                  <p className="text-xs sm:text-sm text-[#A1A1AA]">
                     {lang === "kh"
                       ? YEAR1_ACADEMIC_RESULT.institutionKh
                       : YEAR1_ACADEMIC_RESULT.institution}{" "}
@@ -151,152 +154,143 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#86EFAC] border-2 border-[#111827] shadow-[3px_3px_0_#111827] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#111827]">
+                <span className="inline-flex items-center gap-2 rounded-full status-emerald px-4 py-2 text-xs sm:text-sm font-bold">
                   <GraduationCap className="w-4 h-4 shrink-0" />
                   <span>{t.education.currentBadge}</span>
                 </span>
               </div>
             </div>
 
-            {/* Body: 4 KPI Cards + 9 Subjects Grid */}
-            <div className="p-5 sm:p-6 space-y-6">
-              {/* Total / GPA / Average / Grade Row */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="rounded-2xl bg-[#FACC15] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4">
-                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#111827]/80 mb-1">
+            {/* Body */}
+            <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+              {/* 4 KPI Summary Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+                <div className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4">
+                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.totalLabel}
                   </span>
-                  <div className="font-display text-2xl sm:text-3xl font-black text-[#111827]">
+                  <div className="font-display text-xl sm:text-3xl font-bold text-[#E6B465]">
                     {YEAR1_ACADEMIC_RESULT.totalScore}
-                    <span className="text-base sm:text-lg font-bold text-[#111827]/75">
+                    <span className="text-xs sm:text-base font-medium text-[#71717A]">
                       {" "}
                       / {YEAR1_ACADEMIC_RESULT.maxScore}
                     </span>
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#2563EB] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4 text-white">
-                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-white/85 mb-1">
+                <div className="rounded-xl bg-[#121214] border border-[#DF7F59]/40 p-3.5 sm:p-4">
+                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.gpaLabel}
                   </span>
-                  <div className="font-display text-2xl sm:text-3xl font-black">
+                  <div className="font-display text-xl sm:text-3xl font-bold text-[#DF8764]">
                     {YEAR1_ACADEMIC_RESULT.gpa}
-                    <span className="text-base sm:text-lg font-bold text-white/80">
+                    <span className="text-xs sm:text-base font-medium text-[#71717A]">
                       {" "}
                       / 4.00
                     </span>
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#86EFAC] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4">
-                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#111827]/80 mb-1">
+                <div className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4">
+                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.avgLabel}
                   </span>
-                  <div className="font-display text-2xl sm:text-3xl font-black text-[#111827]">
+                  <div className="font-display text-xl sm:text-3xl font-bold text-[#34D399]">
                     {YEAR1_ACADEMIC_RESULT.averagePercent}%
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#F9A8D4] border-2 border-[#111827] shadow-[3px_3px_0_#111827] p-4">
-                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#111827]/80 mb-1">
+                <div className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4">
+                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.gradeLabel}
                   </span>
-                  <div className="font-display text-2xl sm:text-3xl font-black text-[#111827]">
+                  <div className="font-display text-xl sm:text-3xl font-bold text-white">
                     {YEAR1_ACADEMIC_RESULT.overallGrade}
-                    <span className="ml-2 text-xs sm:text-sm font-bold text-[#111827]/80">
+                    <span className="block sm:inline sm:ml-2 text-[11px] sm:text-xs font-medium text-[#9CA3AF]">
                       ({YEAR1_ACADEMIC_RESULT.subjectCount} Subjects)
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Semester Toggle Tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex flex-wrap rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-1 gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setActiveSemester("y2sem1")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
-                      activeSemester === "y2sem1"
-                        ? "bg-[#2563EB] text-white"
-                        : "text-[#111827] hover:bg-white"
-                    }`}
-                  >
-                    {t.education.y2Sem1Tab}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSemester("y1sem2")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
-                      activeSemester === "y1sem2"
-                        ? "bg-[#2563EB] text-white"
-                        : "text-[#111827] hover:bg-white"
-                    }`}
-                  >
-                    {t.education.sem2Tab}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSemester("y1sem1")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-colors ${
-                      activeSemester === "y1sem1"
-                        ? "bg-[#2563EB] text-white"
-                        : "text-[#111827] hover:bg-white"
-                    }`}
-                  >
-                    {t.education.sem1Tab}
-                  </button>
-                </div>
+              {/* Semester Pill Switcher (Horizontal Swipe on Mobile) */}
+              <div className="flex sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+                <button
+                  type="button"
+                  onClick={() => setActiveSemester("y2sem1")}
+                  className={`rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 ${
+                    activeSemester === "y2sem1" ? "dev-pill-active" : "dev-pill"
+                  }`}
+                >
+                  {t.education.y2Sem1Tab}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSemester("y1sem2")}
+                  className={`rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 ${
+                    activeSemester === "y1sem2" ? "dev-pill-active" : "dev-pill"
+                  }`}
+                >
+                  {t.education.sem2Tab}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSemester("y1sem1")}
+                  className={`rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 ${
+                    activeSemester === "y1sem1" ? "dev-pill-active" : "dev-pill"
+                  }`}
+                >
+                  {t.education.sem1Tab}
+                </button>
               </div>
 
               {activeSemester === "y1sem2" ? (
-                /* 9 Semester 2 Subject Score Breakdown Cards */
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {YEAR1_ACADEMIC_RESULT.subjects.map((subj) => (
                     <div
                       key={subj.code}
-                      className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] p-3.5 flex flex-col justify-between gap-2.5"
+                      className="rounded-xl border border-[#27272A] bg-[#121214] p-3.5 flex flex-col justify-between gap-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="inline-block rounded-md bg-white border border-[#111827] px-2 py-0.5 text-[11px] font-extrabold text-[#2563EB] mb-1">
+                          <span className="inline-block rounded-md status-copper px-2 py-0.5 text-[10px] font-bold mb-1">
                             {subj.code}
                           </span>
-                          <h4 className="font-display font-bold text-sm text-[#111827]">
+                          <h4 className="font-display font-bold text-sm text-white">
                             {lang === "kh" ? subj.labelKh : subj.label}
                           </h4>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="font-display font-black text-xl text-[#111827] leading-none">
+                          <span className="font-display font-bold text-xl text-white leading-none">
                             {subj.score}
                           </span>
-                          <span className="block text-[10px] font-bold text-[#475569]">
+                          <span className="block text-[10px] font-medium text-[#71717A]">
                             / {subj.maxScore} ({subj.percent.toFixed(1)}%)
                           </span>
                         </div>
                       </div>
 
                       <div>
-                        <div className="w-full h-2.5 rounded-full bg-white border border-[#111827] overflow-hidden mb-1.5">
+                        <div className="w-full h-2 rounded-full bg-[#1C1C20] overflow-hidden mb-1.5">
                           <div
-                            className={`h-full ${
+                            className={`h-full rounded-full ${
                               subj.percent >= 85
-                                ? "bg-[#2563EB]"
+                                ? "bg-[#34D399]"
                                 : subj.percent >= 80
-                                ? "bg-[#86EFAC]"
-                                : "bg-[#FACC15]"
+                                ? "bg-[#DF7F59]"
+                                : "bg-[#E6B465]"
                             }`}
                             style={{ width: `${Math.min(subj.percent, 100)}%` }}
                           />
                         </div>
-                        <div className="flex items-center justify-between text-[11px] font-bold text-[#334155]">
+                        <div className="flex items-center justify-between text-[11px] font-medium text-[#9CA3AF]">
                           <span>
                             {t.education.gradeCol}:{" "}
-                            <strong className="text-[#111827]">{subj.grade}</strong>
+                            <strong className="text-white">{subj.grade}</strong>
                           </span>
                           <span>
                             {t.education.gpCol}:{" "}
-                            <strong className="text-[#2563EB]">
+                            <strong className="text-[#DF8764]">
                               {subj.points.toFixed(2)}
                             </strong>
                           </span>
@@ -311,7 +305,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   lang={lang}
                   bannerText={t.education.y2Sem1Banner}
                   badgeText={t.education.inProgressBadge}
-                  badgeBgClass="bg-[#FACC15]"
+                  statusClass="status-amber"
                   BadgeIcon={Clock}
                 />
               ) : (
@@ -320,20 +314,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   lang={lang}
                   bannerText={t.education.sem1Banner}
                   badgeText={t.education.completedBadge}
-                  badgeBgClass="bg-[#86EFAC]"
+                  statusClass="status-emerald"
                   BadgeIcon={CheckCircle2}
                 />
               )}
 
-              {/* Formula Explanation & View Original Score Sheet Button */}
-              <div className="rounded-2xl bg-[#FFF9E8] border-2 border-dashed border-[#111827]/40 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <p className="text-xs sm:text-sm font-semibold text-[#334155] leading-relaxed">
+              {/* Formula & View Official Score Sheet */}
+              <div className="rounded-xl bg-[#121214] border border-[#27272A] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                   {t.education.formulaNote}
                 </p>
                 <button
                   type="button"
                   onClick={() => setShowTranscript(true)}
-                  className="neo-btn rounded-full bg-[#FACC15] text-[#111827] px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shrink-0 self-start md:self-center"
+                  className="copper-btn rounded-xl w-full md:w-auto px-5 min-h-[44px] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shrink-0 self-start md:self-center"
                 >
                   <FileText className="w-4 h-4" />
                   <span>{t.education.viewSheetBtn}</span>
@@ -343,19 +337,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
           </div>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3 Milestone Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {t.education.milestones.map((item, idx) => (
-            <FadeIn key={item.author} delay={idx * 0.08} y={20}>
-              <div className="flex flex-col">
-                <div className="speech-bubble rounded-2xl p-5 sm:p-6 mb-5">
-                  <span className="inline-block rounded-full bg-[#FACC15] border border-[#111827] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#111827] mb-3">
+            <FadeIn key={item.author} delay={idx * 0.06} y={16}>
+              <div className="dev-card rounded-2xl p-5 h-full flex flex-col justify-between">
+                <div>
+                  <span className="inline-block rounded-md status-amber px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-3">
                     {item.period}
                   </span>
-                  <p className="text-sm sm:text-base font-semibold text-[#111827] leading-relaxed">
+                  <p className="text-sm text-[#E4E4E7] leading-relaxed mb-4">
                     {item.quote}
                   </p>
                 </div>
-                <p className="text-xs sm:text-sm font-bold text-[#475569] pl-6">
+                <p className="text-xs font-semibold text-[#71717A] border-t border-[#26262A] pt-3">
                   — {item.author}
                 </p>
               </div>
@@ -371,62 +366,74 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowTranscript(false)}
-              className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6"
+              className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
               role="dialog"
               aria-modal="true"
               aria-labelledby="transcript-modal-title"
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                initial={{ opacity: 0, scale: 0.97, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                exit={{ opacity: 0, scale: 0.97, y: 12 }}
                 transition={{ duration: 0.2 }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-3xl max-h-[92vh] rounded-[28px] bg-white text-[#111827] border-2 border-[#111827] shadow-[8px_8px_0_#111827] overflow-hidden flex flex-col"
+                className="w-full max-w-3xl max-h-[92vh] overflow-y-auto space-y-3"
               >
-                <div className="flex items-start justify-between gap-4 px-6 py-4 bg-[#FACC15] border-b-2 border-[#111827]">
-                  <div>
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#111827]/80">
-                      {YEAR1_ACADEMIC_RESULT.institution} · {YEAR1_ACADEMIC_RESULT.group}
-                    </span>
-                    <h4
-                      id="transcript-modal-title"
-                      className="font-display text-lg sm:text-xl font-bold text-[#111827]"
-                    >
-                      {t.education.year1Title}
-                    </h4>
-                  </div>
+                <div className="flex items-center justify-between px-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowTranscript(false)}
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>{lang === "kh" ? "ត្រឡប់ក្រោយ" : "Back to Education"}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setShowTranscript(false)}
                     aria-label="Close score sheet preview"
-                    className="neo-btn rounded-full p-2 bg-white text-[#111827]"
+                    className="dev-pill rounded-lg p-1.5 text-[#A1A1AA] hover:text-white"
                   >
-                    <X className="w-5 h-5" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
-                  <div className="rounded-2xl border-2 border-[#111827] bg-[#FFF9E8] overflow-hidden flex justify-center p-2">
-                    <img
-                      src={YEAR1_ACADEMIC_RESULT.transcriptImage}
-                      alt="SETEC Group SX11 Final Semester 2 Year 1 score sheet"
-                      className="max-h-[62vh] w-auto max-w-full rounded-xl object-contain"
-                    />
+                <div className="rounded-2xl bg-[#171717] border border-[#2A2A2F] overflow-hidden shadow-2xl">
+                  <div className="px-6 py-4 border-b border-[#27272A]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#DF8764]">
+                      {YEAR1_ACADEMIC_RESULT.institution} ·{" "}
+                      {YEAR1_ACADEMIC_RESULT.group}
+                    </span>
+                    <h4
+                      id="transcript-modal-title"
+                      className="font-display text-lg sm:text-xl font-bold text-white"
+                    >
+                      {t.education.year1Title}
+                    </h4>
                   </div>
-                  <p className="text-xs sm:text-sm font-semibold text-[#334155]">
-                    {t.education.totalLabel}:{" "}
-                    <strong>
-                      {YEAR1_ACADEMIC_RESULT.totalScore} /{" "}
-                      {YEAR1_ACADEMIC_RESULT.maxScore}
-                    </strong>{" "}
-                    ({YEAR1_ACADEMIC_RESULT.averagePercent}%) ·{" "}
-                    {t.education.gpaLabel}:{" "}
-                    <strong className="text-[#2563EB]">
-                      {YEAR1_ACADEMIC_RESULT.gpa} / 4.00
-                    </strong>{" "}
-                    · {t.education.currentBadge}
-                  </p>
+
+                  <div className="p-5 sm:p-6 space-y-4">
+                    <div className="rounded-xl border border-[#27272A] bg-[#0E0E10] overflow-hidden flex justify-center p-2">
+                      <img
+                        src={YEAR1_ACADEMIC_RESULT.transcriptImage}
+                        alt="SETEC Group SX11 Final Semester 2 Year 1 score sheet"
+                        className="max-h-[60vh] w-auto max-w-full rounded-lg object-contain"
+                      />
+                    </div>
+                    <p className="text-xs sm:text-sm font-medium text-[#A1A1AA]">
+                      {t.education.totalLabel}:{" "}
+                      <strong className="text-white">
+                        {YEAR1_ACADEMIC_RESULT.totalScore} /{" "}
+                        {YEAR1_ACADEMIC_RESULT.maxScore}
+                      </strong>{" "}
+                      ({YEAR1_ACADEMIC_RESULT.averagePercent}%) ·{" "}
+                      {t.education.gpaLabel}:{" "}
+                      <strong className="text-[#34D399]">
+                        {YEAR1_ACADEMIC_RESULT.gpa} / 4.00
+                      </strong>{" "}
+                      · {t.education.currentBadge}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             </motion.div>
@@ -437,19 +444,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
       {/* Contact Form Section */}
       <section
         id="contact"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16"
+        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Blue Contact Info Card */}
-          <FadeIn delay={0.05} y={24} className="lg:col-span-5">
-            <div className="rounded-[28px] bg-[#2563EB] border-2 border-[#111827] shadow-[5px_5px_0_#111827] p-6 text-white space-y-4">
-              <span className="inline-block rounded-full bg-[#FACC15] border-2 border-[#111827] px-3.5 py-1 text-xs font-bold text-[#111827]">
+          {/* Left Dark Info Card */}
+          <FadeIn delay={0.05} y={18} className="lg:col-span-5">
+            <div className="dev-card rounded-2xl p-6 space-y-4">
+              <span className="inline-block rounded-full status-emerald px-3.5 py-1 text-xs font-bold">
                 {t.contact.badge}
               </span>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
                 {t.contact.title}
               </h2>
-              <p className="text-sm text-white/90 leading-relaxed">
+              <p className="text-sm text-[#A1A1AA] leading-relaxed">
                 {t.contact.sub}
               </p>
 
@@ -457,59 +464,59 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                 href="https://t.me/Heng77777"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="neo-btn rounded-2xl bg-white text-[#111827] p-4 flex items-center justify-between"
+                className="dev-pill hover:border-[#DF8764]/60 rounded-xl p-3.5 sm:p-4 min-h-[60px] flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#2563EB] border-2 border-[#111827] text-white flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg status-copper flex items-center justify-center">
                     <Send className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-bold uppercase text-[#475569]">
+                    <span className="block text-[10px] font-bold uppercase text-[#71717A]">
                       Telegram
                     </span>
-                    <strong className="text-sm font-bold text-[#111827]">
+                    <strong className="text-sm font-bold text-white">
                       @Heng77777
                     </strong>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-[#111827]" />
+                <ArrowUpRight className="w-5 h-5 text-[#A1A1AA]" />
               </a>
 
               <a
                 href="https://github.com/kimliheng95-smos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="neo-btn rounded-2xl bg-[#FFF9E8] text-[#111827] p-4 flex items-center justify-between"
+                className="dev-pill hover:border-[#DF8764]/60 rounded-xl p-3.5 sm:p-4 min-h-[60px] flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FACC15] border-2 border-[#111827] text-[#111827] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg status-amber flex items-center justify-center">
                     <Github className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-bold uppercase text-[#475569]">
+                    <span className="block text-[10px] font-bold uppercase text-[#71717A]">
                       GitHub
                     </span>
-                    <strong className="text-sm font-bold text-[#111827]">
+                    <strong className="text-sm font-bold text-white">
                       kimliheng95-smos
                     </strong>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-[#111827]" />
+                <ArrowUpRight className="w-5 h-5 text-[#A1A1AA]" />
               </a>
             </div>
           </FadeIn>
 
           {/* Right Form Card */}
-          <FadeIn delay={0.1} y={24} className="lg:col-span-7">
+          <FadeIn delay={0.1} y={18} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="neo-card rounded-[28px] p-6 sm:p-8 space-y-4"
+              className="dev-card rounded-2xl p-4 sm:p-8 space-y-4"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#111827] mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] mb-1.5"
                   >
                     {t.contact.nameLabel}
                   </label>
@@ -520,14 +527,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full rounded-xl bg-[#FFF9E8] border-2 border-[#111827] px-4 py-2.5 text-sm font-medium text-[#111827] placeholder-[#64748B] focus:outline-none focus:bg-white"
+                    className="w-full rounded-xl bg-[#111113] border border-[#2C2C32] px-4 py-2.5 text-base sm:text-sm text-white placeholder-[#52525B] focus:outline-none focus:border-[#DF7F59]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#111827] mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] mb-1.5"
                   >
                     {t.contact.emailLabel}
                   </label>
@@ -538,7 +545,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full rounded-xl bg-[#FFF9E8] border-2 border-[#111827] px-4 py-2.5 text-sm font-medium text-[#111827] placeholder-[#64748B] focus:outline-none focus:bg-white"
+                    className="w-full rounded-xl bg-[#111113] border border-[#2C2C32] px-4 py-2.5 text-base sm:text-sm text-white placeholder-[#52525B] focus:outline-none focus:border-[#DF7F59]"
                   />
                 </div>
               </div>
@@ -546,7 +553,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#111827] mb-1.5"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] mb-1.5"
                 >
                   {t.contact.msgLabel}
                 </label>
@@ -557,20 +564,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write your message..."
-                  className="w-full rounded-xl bg-[#FFF9E8] border-2 border-[#111827] px-4 py-3 text-sm font-medium text-[#111827] placeholder-[#64748B] focus:outline-none focus:bg-white"
+                  className="w-full rounded-xl bg-[#111113] border border-[#2C2C32] px-4 py-3 text-base sm:text-sm text-white placeholder-[#52525B] focus:outline-none focus:border-[#DF7F59]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="neo-btn rounded-full bg-[#FACC15] text-[#111827] px-7 py-3 text-sm font-extrabold inline-flex items-center gap-2"
+                className="copper-btn w-full sm:w-auto rounded-xl px-7 min-h-[46px] text-sm font-bold inline-flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 <span>{t.contact.sendBtn}</span>
               </button>
 
               {status && (
-                <p className="text-sm font-bold text-[#2563EB] pt-1">
+                <p className="text-sm font-semibold text-[#34D399] pt-1">
                   {status}
                 </p>
               )}
@@ -579,72 +586,55 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
         </div>
       </section>
 
-      {/* Curved Dark-Navy Footer Matching Screenshot 1 */}
-      <footer className="relative bg-[#0D152B] text-white pt-6 pb-10">
-        {/* Smooth Top Wave Divider */}
-        <div
-          aria-hidden="true"
-          className="w-full overflow-hidden leading-none -mt-12 sm:-mt-16 mb-6"
-        >
-          <svg
-            viewBox="0 0 1440 70"
-            preserveAspectRatio="none"
-            className="w-full h-10 sm:h-16 block"
-          >
-            <path
-              d="M0,48 C360,0 1080,0 1440,48 L1440,70 L0,70 Z"
-              fill="#0D152B"
-            />
-          </svg>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Huge Bold Yellow Banner Heading */}
-          <h2 className="font-display font-black uppercase text-center text-[#FACC15] tracking-tight leading-none text-[13vw] sm:text-[11vw] lg:text-[9.5rem] mb-10 select-none">
-            KIM LIHENG
-          </h2>
-
-          {/* Footer Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-10 border-b border-white/15">
-            {/* Left Summary */}
-            <div className="md:col-span-4 space-y-4">
-              <span className="inline-block rounded-full bg-[#2563EB] border-2 border-white/25 px-3.5 py-1 text-xs font-bold text-white">
-                ★ Full-Stack Web + Mobile = Software Developer
+      {/* Clean Minimal Dark Footer */}
+      <footer className="bg-[#070910]/85 backdrop-blur-sm border-t border-white/[0.07] text-white py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-8 border-b border-white/[0.07]">
+            {/* Left Brand & Goal Summary */}
+            <div className="md:col-span-4 space-y-3.5">
+              <div className="font-mono-brand font-extrabold text-xl text-white">
+                KIM{" "}
+                <span className="text-[#A3E635]">
+                  {"{"}លីហេង{"}"}
+                </span>
+              </div>
+              <span className="inline-block rounded-md status-emerald px-2.5 py-1 text-[11px] font-semibold">
+                {t.hero.goalBadge}
               </span>
-              <p className="text-sm text-white/75 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                 {t.footer.desc}
               </p>
             </div>
 
-            {/* Middle Quick Links */}
+            {/* Middle Links */}
             <div className="md:col-span-4 grid grid-cols-2 gap-6 text-sm">
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-white/60 mb-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#71717A] mb-3">
                   {t.footer.linksTitle}
                 </h3>
-                <ul className="space-y-2 text-white/85">
+                <ul className="space-y-2 text-[#A1A1AA] text-xs sm:text-sm">
                   <li>
-                    <a href="#about" className="hover:text-[#FACC15]">
+                    <a href="#about" className="hover:text-[#DF8764]">
                       → {t.nav.about}
                     </a>
                   </li>
                   <li>
-                    <a href="#services" className="hover:text-[#FACC15]">
+                    <a href="#services" className="hover:text-[#DF8764]">
                       → {t.nav.skills}
                     </a>
                   </li>
                   <li>
-                    <a href="#projects" className="hover:text-[#FACC15]">
+                    <a href="#projects" className="hover:text-[#DF8764]">
                       → {t.nav.projects}
                     </a>
                   </li>
                   <li>
-                    <a href="#certificates" className="hover:text-[#FACC15]">
+                    <a href="#certificates" className="hover:text-[#DF8764]">
                       → {t.nav.certificates}
                     </a>
                   </li>
                   <li>
-                    <a href="#education" className="hover:text-[#FACC15]">
+                    <a href="#education" className="hover:text-[#DF8764]">
                       → {t.nav.education}
                     </a>
                   </li>
@@ -652,17 +642,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               </div>
 
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-white/60 mb-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#71717A] mb-3">
                   {t.footer.projectsTitle}
                 </h3>
-                <ul className="space-y-2 text-white/85">
+                <ul className="space-y-2 text-[#A1A1AA] text-xs sm:text-sm">
                   {PROJECTS.slice(0, 4).map((p) => (
                     <li key={p.number}>
                       <a
                         href={p.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-[#FACC15] truncate block"
+                        className="hover:text-[#DF8764] truncate block"
                       >
                         → {p.name}
                       </a>
@@ -672,14 +662,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               </div>
             </div>
 
-            {/* Right Yellow-Bordered Author Badge Card (Matches Screenshot 1!) */}
+            {/* Right Dark Developer Card */}
             <div className="md:col-span-4">
-              <div className="rounded-2xl border-2 border-[#FACC15] bg-white text-[#111827] p-4 shadow-[4px_4px_0_#FACC15]">
+              <div className="dev-card rounded-2xl p-4">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-bold text-[#2563EB]">
+                  <span className="text-xs font-bold text-[#DF8764]">
                     ✦ {t.footer.creatorTitle}
                   </span>
-                  <span className="rounded-full bg-[#F9A8D4] border border-[#111827] px-2.5 py-0.5 text-[10px] font-extrabold text-[#111827]">
+                  <span className="rounded-md status-amber px-2 py-0.5 text-[10px] font-bold">
                     {t.footer.creatorBadge}
                   </span>
                 </div>
@@ -689,17 +679,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                     href="https://github.com/kimliheng95-smos"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 rounded-xl border-2 border-[#111827] bg-[#FFF9E8] px-3 py-2 flex-1 min-w-[160px] hover:bg-[#FACC15] transition-colors"
+                    className="dev-pill rounded-xl px-3 py-2 flex items-center gap-2.5 flex-1 min-w-[150px]"
                   >
-                    <span className="w-8 h-8 rounded-full bg-[#2563EB] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-lg status-copper font-bold text-xs flex items-center justify-center shrink-0">
                       KL
                     </span>
                     <div className="min-w-0">
-                      <strong className="block text-xs font-bold text-[#111827] truncate">
+                      <strong className="block text-xs font-bold text-white truncate">
                         Kim Liheng
                       </strong>
-                      <span className="block text-[10px] text-[#475569] truncate">
-                        SETEC Institute · MIS Y2
+                      <span className="block text-[10px] text-[#9CA3AF] truncate">
+                        SETEC · MIS Y2
                       </span>
                     </div>
                   </a>
@@ -708,16 +698,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                     href="https://t.me/Heng77777"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 rounded-xl border-2 border-[#111827] bg-white px-3 py-2 flex-1 min-w-[140px] hover:bg-[#86EFAC] transition-colors"
+                    className="dev-pill rounded-xl px-3 py-2 flex items-center gap-2.5 flex-1 min-w-[135px]"
                   >
-                    <span className="w-8 h-8 rounded-full bg-[#FACC15] text-[#111827] font-bold text-xs flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-lg status-emerald font-bold text-xs flex items-center justify-center shrink-0">
                       TG
                     </span>
                     <div className="min-w-0">
-                      <strong className="block text-xs font-bold text-[#111827] truncate">
+                      <strong className="block text-xs font-bold text-white truncate">
                         @Heng77777
                       </strong>
-                      <span className="block text-[10px] text-[#475569] truncate">
+                      <span className="block text-[10px] text-[#9CA3AF] truncate">
                         Direct Telegram
                       </span>
                     </div>
@@ -727,18 +717,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
             </div>
           </div>
 
-          {/* Bottom Bar */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
-            <p>© 2026 Kim Liheng — Software Developer Portfolio</p>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
+            <p>© 2026 Kim Liheng — Junior Software Developer Portfolio</p>
             <div className="flex flex-wrap items-center gap-2">
               {["React 18", "TypeScript", "Tailwind CSS", "Framer Motion"].map(
                 (tech, i) => (
                   <span
                     key={tech}
-                    className={`rounded-full px-3 py-1 font-bold ${
-                      i === 3
-                        ? "bg-[#FACC15] text-[#111827]"
-                        : "bg-white/10 text-white/85 border border-white/15"
+                    className={`rounded-md px-2.5 py-1 font-semibold ${
+                      i === 3 ? "status-copper" : "status-zinc"
                     }`}
                   >
                     {tech}

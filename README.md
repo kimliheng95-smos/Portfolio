@@ -4,7 +4,7 @@ Personal portfolio website for **Kim Liheng**, a Year 2 Management Information S
 
 **`01 Full-Stack Web` + `02 Full-Stack Mobile App` = `Software Developer`**
 
-Designed in a **Neo-Brutalist** UI style with warm cream (`#FFF9E8`), cobalt blue (`#2563EB`), sunny yellow (`#FACC15`), mint green (`#86EFAC`), bubblegum pink (`#F9A8D4`), crisp `2px` dark borders (`#111827`), hard offset shadows, and a curved dark-navy (`#0D152B`) footer.
+Designed in a **Dark Obsidian Minimalist Developer** UI style with matte charcoal surfaces (`#111111` / `#171717`), warm copper-orange accents (`#DF7F59`), emerald/amber status pills, subtle hairline borders (`#27272A`), pixel/mono branding (`KIM {លីហេង}`), horizon glow arc, and clean horizontal list cards with checkmark detail modals.
 
 - **Career Objective / Target Role:** Actively seeking a **Junior Software Developer Internship** (Full-Stack Web & Flutter Mobile App)
 - **Repository:** <https://github.com/kimliheng95-smos/Portfolio>
@@ -17,15 +17,14 @@ Designed in a **Neo-Brutalist** UI style with warm cream (`#FFF9E8`), cobalt blu
 ## Features
  
 - **Bilingual UI (`EN | ខ្មែរ`):** Instant toggle between English and Khmer across navigation, hero copy, specialties, projects, certificates, contact form, and footer (`src/data/translations.ts`).
-- **Top Announcement Ticker & Sticky Navbar:** Blue scrolling status strip (`#2563EB`) and sticky Neo-Brutalist navigation bar with quick skill pills and live stat counters (`8` Websites, `2` Mobile Apps, `1` Web System, `11` Distinctions, `21` Technologies).
-- **Interactive Hero Banner:** Cobalt blue hero section paired with a magnetic-hover portrait card (`Magnet.tsx`) showcasing `public/images/profile.png`.
+- **Minimal Dark Sticky Navbar & Interactive Spotlight Hero (`HeroSection.tsx`):** Clean obsidian navigation bar (`KIM {លីហេង}` + mobile quick-jump strip), behind-portrait dual opposite-scrolling typography marquee, centered transparent portrait (`public/images/profile.png`) with cursor/touch spotlight hover swap to the Suit-Up reveal (`public/images/profile-armor.png`), internship goal banner, and 7 core tech tiles.
 - **Dual-Row Auto-Scrolling Website Marquee:** Continuous bidirectional marquee (`MarqueeSection.tsx`) displaying real PNG screenshots of all 8 deployed websites (top row moving left-to-right, bottom row moving right-to-left, pausing on hover).
 - **2 Core Engineering Tracks (`AboutSection.tsx`):**
   - `01` **Full-Stack Web:** React, Next.js, Angular, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Java, Spring Boot, PHP, Laravel, Node.js, REST API, MySQL, PostgreSQL, Neo4j.
   - `02` **Full-Stack Mobile App:** Flutter, Dart, Cross-Platform UI, State Management, REST API, Laravel, Spring Boot, Firebase, MySQL, PostgreSQL.
 - **Featured Projects, Web System & Mobile App Video Demos (`ProjectsSection.tsx`):** Filterable showcase (`All`, `Web Systems`, `Mobile Apps`, `Web Apps`, `E-Commerce`, `Games`) featuring 1 Full-Stack School Management System (`ZENO University`), 2 Flutter mobile apps (`CINEFLOW`, `LH Fashion`) with playable MP4 demo videos & modal viewer, and 8 live websites (`1280x800` PNGs) — every project displays verified GitHub languages/tech stacks, bilingual EN/KH purpose, an interactive detail modal, and direct GitHub repository links.
-- **Certificates & Credentials (`CertificatesSection.tsx`):** 15 verified certificates with summary counters, category filters (`All`, `Backend & APIs`, `Frontend & Web`, `Databases`, `Full-Stack & Mobile`), and an interactive detail modal supporting keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`) and Previous/Next buttons.
-- **SETEC Institute Logo, Year 1 Basic Results & Contact (`AboutSection.tsx` / `ContactSection.tsx`):** Showcases the official SETEC Institute logo (`public/images/setec-logo.png`), current **Year 2 MIS Student** status, and full **Year 1 Basic (Group SX11 Final Semester 2)** academic record (`824 / 880` Total · `93.64%` Average · **`3.94 / 4.00` GPA**) with a modal preview of the official score sheet (`public/images/setec-year1-result.jpg`), education timeline bubbles, Telegram contact form, and curved `#0D152B` footer.
+- **Certificates & Credentials (`CertificatesSection.tsx`):** 16 verified certificates with summary counters, category filters (`All`, `Cloud & DevOps`, `Backend & APIs`, `Frontend & Web`, `Databases`, `Full-Stack & Mobile`), and an interactive detail modal supporting keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`) and Previous/Next buttons.
+- **SETEC Institute Logo, Year 1 Basic Results & Contact (`AboutSection.tsx` / `ContactSection.tsx`):** Showcases the official SETEC Institute logo (`public/images/setec-logo.png`), current **Year 2 MIS Student** status, and full **Year 1 Basic (Group SX11 Final Semester 2)** academic record (`824 / 880` Total · `93.64%` Average · **`3.94 / 4.00` GPA**) with a modal preview of the official score sheet (`public/images/setec-year1-result.jpg`), milestone cards, Telegram contact form, and minimal dark `#0B0B0C` footer.
 - **Optional Express Contact API (`backend/server.js`):** Standalone Node.js + Express backend relaying `POST /api/contact` submissions to a Telegram bot via `.env` configuration.
 
 ---
@@ -70,10 +69,11 @@ Portfolio/
     ├── vite.config.ts                  # Vite config with base: "./"
     ├── public/
     │   ├── images/
-    │   │   ├── profile.png             # Cutout portrait photo
+    │   │   ├── profile.png             # Transparent cutout portrait photo (Navy blazer & white tee)
+    │   │   ├── profile-armor.png       # Aligned Suit-Up hover spotlight reveal PNG
     │   │   ├── setec-logo.png          # Official SETEC Institute logo
     │   │   ├── setec-year1-result.jpg  # Year 1 Basic (Group SX11 Final Semester 2) score sheet
-    │   │   ├── certificates/           # 15 certificate images (.png / .jpg)
+    │   │   ├── certificates/           # 16 certificate images (.png / .jpg)
     │   │   └── projects/               # 8 website UI screenshots (01..08 .png)
     │   └── videos/
     │       ├── cineflow-demo.mp4                 # CINEFLOW Flutter app demo video
@@ -82,31 +82,31 @@ Portfolio/
     └── src/
         ├── App.tsx                     # Main app shell & language state (en / kh)
         ├── main.tsx                    # React root mount
-        ├── index.css                   # Tailwind entry, Neo-Brutalist classes & marquee keyframes
+        ├── index.css                   # Tailwind entry, Dark Obsidian/Copper tokens & marquee keyframes
         ├── vite-env.d.ts               # Vite client types
         ├── components/
         │   ├── FadeIn.tsx              # Framer Motion scroll-reveal wrapper
         │   └── Magnet.tsx              # requestAnimationFrame magnetic pointer effect
         ├── data/
-        │   ├── portfolioData.ts        # Core tracks, 21 skills, 8 websites, 2 mobile apps, 1 web system, 15 certificates
+        │   ├── portfolioData.ts        # Core tracks, 22 skills, 8 websites, 2 mobile apps, 1 web system, 16 certificates
         │   └── translations.ts         # Bilingual EN & KH text dictionary
         └── sections/
-            ├── HeroSection.tsx         # Top ticker, sticky navbar, sub-nav & hero banner
+            ├── HeroSection.tsx         # Minimal dark navbar, mobile quick-jump, behind-portrait marquee & spotlight swap
             ├── MarqueeSection.tsx      # Dual opposite-direction auto website marquee
-            ├── AboutSection.tsx        # Profile tabs, 2 core tracks & 21 technology tags
-            ├── ProjectsSection.tsx     # 1 Web system demo + 2 mobile app demos + 8 websites + project detail modals
-            ├── CertificatesSection.tsx # Filterable 15-certificate grid & detail modal
-            └── ContactSection.tsx      # Education speech bubbles, contact form & navy footer
+            ├── AboutSection.tsx        # Profile tabs, SETEC logo, 2 core tracks & 22 technology tags
+            ├── ProjectsSection.tsx     # Filter pills, horizontal row cards & emerald checkmark detail modals
+            ├── CertificatesSection.tsx # Filterable 16-certificate grid & dark detail modal
+            └── ContactSection.tsx      # SETEC Year 1 GPA/Year 2 progress, milestones, contact form & dark footer
 ```
 
 ---
 
-## Tech Skills (`21` Total)
+## Tech Skills (`22` Total)
 
 | Track | Technologies |
 | :--- | :--- |
 | **Full-Stack Web** | `HTML5`, `CSS3`, `JavaScript`, `TypeScript`, `Bootstrap`, `Tailwind CSS`, `Angular`, `React`, `Next.js`, `Java`, `Spring Boot`, `PHP`, `Laravel`, `Node.js`, `REST API`, `Neo4j`, `MySQL`, `PostgreSQL` |
-| **Full-Stack Mobile App** | `Flutter`, `Dart`, `REST API`, `Laravel`, `Spring Boot`, `Firebase`, `MySQL`, `PostgreSQL` |
+| **Full-Stack Mobile App** | `Flutter`, `Dart`, `REST API`, `Laravel`, `Spring Boot`, `AWS Cloud`, `Firebase`, `MySQL`, `PostgreSQL` |
 
 ---
 
@@ -150,27 +150,28 @@ Portfolio/
 
 ---
 
-## Certificates (`15` Credentials)
+## Certificates (`16` Credentials)
 
-Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certificates · **`4`** Issuing Organizations · **`11`** With Distinction · **`10`** 100% Skill Scores.
+Summary metrics displayed in `CertificatesSection.tsx`: **`16`** Total Certificates · **`5`** Issuing Organizations · **`11`** With Distinction · **`10`** 100% Skill Scores.
 
 | # | Certificate Title | Issuer | Category | Date Issued | Score / Status | Credential ID / Verification | Asset File |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Neo4j Certified Professional** | Neo4j GraphAcademy | Databases | Dec 8, 2026 | Certified Professional | `fadaeed3-7a3f-4d83-9b52-ec3638932367` | `neo4j-certified-professional.png` |
-| 2 | **Basic/Advance Flutter, Dart, API, Laravel & Project Courses** | ETEC Center | Full-Stack & Mobile | Jul 15, 2026 | I.T Training Completed | `2608219 ETEC` | `etec-flutter-dart-api-laravel.jpg` |
-| 3 | **API Design and Integration** | Science of Apps | Backend & APIs | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-api-design-and-integration.jpg` |
-| 4 | **Back-End Development** | Science of Apps | Backend & APIs | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-backend-development.jpg` |
-| 5 | **Next.js Development** | Science of Apps | Frontend & Web | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-nextjs-development.jpg` |
-| 6 | **Advanced SQL** | Science of Apps | Databases | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-advanced-sql.jpg` |
-| 7 | **Database Design & Normalization** | Science of Apps | Databases | Dec 9, 2026 | 95% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-database-design-normalization.jpg` |
-| 8 | **Spring Boot** | Science of Apps | Backend & APIs | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-spring-boot.jpg` |
-| 9 | **PHP and Laravel Development** | Science of Apps | Backend & APIs | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-php-laravel-development.jpg` |
-| 10 | **Java Programming** | Science of Apps | Backend & APIs | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-java-programming.jpg` |
-| 11 | **Angular Developer** | Science of Apps | Frontend & Web | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-angular-developer.jpg` |
-| 12 | **TypeScript Fundamentals** | Science of Apps | Frontend & Web | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-typescript-fundamentals.jpg` |
-| 13 | **JavaScript Fundamentals** | Science of Apps | Frontend & Web | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-javascript-fundamentals.jpg` |
-| 14 | **Node.js Development** | Science of Apps | Backend & APIs | Dec 8, 2026 | 87% · Certified | QR / `scienceofapps.com/certification/verify` | `soa-nodejs-development.jpg` |
-| 15 | **Angular Fundamentals** | Coddy | Frontend & Web | Dec 8, 2026 | Section Completed | `A1B2C3-D4E5F6` | `coddy-angular-fundamentals.jpg` |
+| 1 | **AWS Academy Graduate - Cloud Foundations - Training Badge** | AWS Academy | Cloud & DevOps | Nov 14, 2026 | 20 Hours Completed | `credly.com/go/ZN14hPY8` | `aws-academy-cloud-foundations.jpg` |
+| 2 | **Neo4j Certified Professional** | Neo4j GraphAcademy | Databases | Dec 8, 2026 | Certified Professional | `fadaeed3-7a3f-4d83-9b52-ec3638932367` | `neo4j-certified-professional.png` |
+| 3 | **Basic/Advance Flutter, Dart, API, Laravel & Project Courses** | ETEC Center | Full-Stack & Mobile | Jul 15, 2026 | I.T Training Completed | `2608219 ETEC` | `etec-flutter-dart-api-laravel.jpg` |
+| 4 | **API Design and Integration** | Science of Apps | Backend & APIs | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-api-design-and-integration.jpg` |
+| 5 | **Back-End Development** | Science of Apps | Backend & APIs | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-backend-development.jpg` |
+| 6 | **Next.js Development** | Science of Apps | Frontend & Web | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-nextjs-development.jpg` |
+| 7 | **Advanced SQL** | Science of Apps | Databases | Dec 9, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-advanced-sql.jpg` |
+| 8 | **Database Design & Normalization** | Science of Apps | Databases | Dec 9, 2026 | 95% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-database-design-normalization.jpg` |
+| 9 | **Spring Boot** | Science of Apps | Backend & APIs | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-spring-boot.jpg` |
+| 10 | **PHP and Laravel Development** | Science of Apps | Backend & APIs | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-php-laravel-development.jpg` |
+| 11 | **Java Programming** | Science of Apps | Backend & APIs | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-java-programming.jpg` |
+| 12 | **Angular Developer** | Science of Apps | Frontend & Web | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-angular-developer.jpg` |
+| 13 | **TypeScript Fundamentals** | Science of Apps | Frontend & Web | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-typescript-fundamentals.jpg` |
+| 14 | **JavaScript Fundamentals** | Science of Apps | Frontend & Web | Dec 8, 2026 | 100% · With Distinction | QR / `scienceofapps.com/certification/verify` | `soa-javascript-fundamentals.jpg` |
+| 15 | **Node.js Development** | Science of Apps | Backend & APIs | Dec 8, 2026 | 87% · Certified | QR / `scienceofapps.com/certification/verify` | `soa-nodejs-development.jpg` |
+| 16 | **Angular Fundamentals** | Coddy | Frontend & Web | Dec 8, 2026 | Section Completed | `A1B2C3-D4E5F6` | `coddy-angular-fundamentals.jpg` |
 
 ---
 
@@ -225,7 +226,7 @@ Summary metrics displayed in `CertificatesSection.tsx`: **`15`** Total Certifica
 
 1. **Year 1 -> Year 2 Sem 1 (Currently Studying) · SETEC Institute:** Completed Foundation Year (`Year 1 Basic`) with `824/880` (`93.64%`, `3.94 GPA`); currently studying Year 2 Semester 1 (`Networking I`, `C# II`, `Web Development II`, `Data Modeling`, `Database Server Applications I`, `UX/UI`, etc.).
 2. **July 2026 · ETEC Center:** Basic/Advance Flutter, Dart, API, Laravel & Project Courses (ID: `2608219 ETEC`, signed by Director Mr. Heng Pheakna).
-3. **December 2026 · Neo4j GraphAcademy, Science of Apps & Coddy:** 14 industry & skill certifications (`11` With Distinction, `10` with 100% scores).
+3. **November – December 2026 · AWS Academy, Neo4j GraphAcademy, Science of Apps & Coddy:** Completed AWS Academy Cloud Foundations (`20 hours`, Credly badge) plus `13` industry & skill certifications (`11` With Distinction, `10` with 100% scores).
 
 ---
 
