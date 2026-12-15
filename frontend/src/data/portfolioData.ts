@@ -339,6 +339,88 @@ export interface DemoProjectItem {
 
 export type MobileAppItem = DemoProjectItem;
 
+export interface ClientProjectItem {
+  number: string;
+  name: string;
+  nameKh: string;
+  client: string;
+  clientKh: string;
+  category: string;
+  description: string;
+  descriptionKh: string;
+  purpose: string;
+  purposeKh: string;
+  languages: string[];
+  highlights: string[];
+  repoUrl: string;
+  screenshot: string;
+}
+
+export const CLIENT_PROJECTS: ClientProjectItem[] = [
+  {
+    number: "C1",
+    name: "WESDA Football School",
+    nameKh: "សាលាបាល់ទាត់ WESDA",
+    client: "WESDA Youth & Kids Football Academy",
+    clientKh: "សាលាបាល់ទាត់កុមារ & យុវជន WESDA",
+    category: "Client Web Portal",
+    description:
+      "Production client registration & ABA payment portal featuring Cloudflare Workers/Pages Functions Telegram API proxy, SHA-256 QR tamper-detection (MutationObserver), strict CSP security headers, and bilingual KH/EN pricing.",
+    descriptionKh:
+      "គេហទំព័រចុះឈ្មោះសិស្ស និងផ្ទៀងផ្ទាត់ការបង់ប្រាក់ ABA Bank ជូនសាលាបាល់ទាត់ WESDA — មាន Cloudflare Workers/Pages API ផ្ញើទិន្នន័យចូល Telegram ដោយសុវត្ថិភាព, ប្រព័ន្ធការពារការក្លែងបន្លំ QR (SHA-256 + MutationObserver), Strict CSP Headers និងប្តូរភាសា ខ្មែរ/EN។",
+    purpose:
+      "Built for WESDA Football School to automate student enrollment & payment verification while protecting ABA Bank QR integrity — combining conversion-focused $15/mo vs $2/day pricing, zero-secret Cloudflare serverless Telegram forwarding, and runtime anti-tamper security.",
+    purposeKh:
+      "បង្កើតជូនសាលាបាល់ទាត់ WESDA ដើម្បីទទួលការចុះឈ្មោះសិស្ស និងផ្ទៀងផ្ទាត់ការបង់ប្រាក់ ABA Bank ដោយស្វ័យប្រវត្តិចូល Telegram ក្រុមហ៊ុន — ភ្ជាប់ប្រព័ន្ធការពារការប្តូរ QR (SHA-256 + MutationObserver), Strict CSP, គ្មានការបង្ហាញ Secret Token ក្នុងកូដ និងជម្រើសតម្លៃ $15/ខែ ធៀបនឹង $2/ថ្ងៃ។",
+    languages: [
+      "HTML5 & CSS3",
+      "Vanilla JavaScript",
+      "Cloudflare Workers & Pages Functions",
+      "Telegram Bot API",
+      "SHA-256 + MutationObserver + Strict CSP",
+    ],
+    highlights: [
+      "Cloudflare Serverless Telegram Proxy",
+      "SHA-256 QR Anti-Tamper Guard",
+      "Strict CSP & Security Headers (_headers)",
+      "Bilingual KH / EN & ABA Checkout",
+    ],
+    repoUrl: "https://github.com/kimliheng95-smos/Wesda-Registration",
+    screenshot: assetUrl("images/projects/wesda-football-school.jpg"),
+  },
+  {
+    number: "C2",
+    name: "Kampong Chhnang Culture & Fine Arts",
+    nameKh: "មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង",
+    client: "Dept. of Culture & Fine Arts, Kampong Chhnang",
+    clientKh: "មន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង",
+    category: "Client Gov System",
+    description:
+      "Full-stack civil servant intake & official card system backed by Node.js, Cloudflare Pages Functions, Neon PostgreSQL (staff_records), and Telegram Bot notifications — featuring 4×6 photo upload, Khmer numerals (០-៩), live card preview, and PDF/PNG export.",
+    descriptionKh:
+      "ប្រព័ន្ធ Full-Stack ចុះឈ្មោះ និងគ្រប់គ្រងប្រវត្តិរូបមន្ត្រីរាជការជូនមន្ទីរវប្បធម៌ ខេត្តកំពង់ឆ្នាំង — ភ្ជាប់ Node.js, Cloudflare Pages Functions API, Neon PostgreSQL Database (staff_records) និង Telegram Bot, បញ្ចូលរូប ៤×៦, ប្តូរលេខខ្មែរ (០-៩), មើលកាតផ្លូវការជាក់ស្តែង និងទាញយក PDF/PNG។",
+    purpose:
+      "Engineered for the Kampong Chhnang Provincial Department of Culture and Fine Arts to digitize staff intake records into Neon PostgreSQL and send instant formatted notifications to Telegram via Cloudflare Pages Functions, while generating print-ready Ministry profile cards.",
+    purposeKh:
+      "បង្កើតជូនមន្ទីរវប្បធម៌ និងវិចិត្រសិល្បៈ ខេត្តកំពង់ឆ្នាំង ដើម្បីធ្វើឌីជីថលនីយកម្មទិន្នន័យមន្ត្រីរាជការរក្សាទុកក្នុង Neon PostgreSQL និងផ្ញើរបាយការណ៍ស្វ័យប្រវត្តិទៅ Telegram តាមរយៈ Cloudflare Pages Functions ព្រមទាំងបង្កើតកាតផ្លូវការសម្រាប់បោះពុម្ព PDF និង PNG។",
+    languages: [
+      "JavaScript (ES Modules) & Node.js",
+      "Cloudflare Pages Functions & Wrangler",
+      "Neon PostgreSQL (schema.sql)",
+      "Telegram Bot API",
+      "HTML5, CSS3 & Print/PNG Export",
+    ],
+    highlights: [
+      "Neon PostgreSQL + Cloudflare Functions",
+      "Automated Telegram Staff Reporting",
+      "Live Official Card & Khmer Numerals (០-៩)",
+      "One-Click Print / PDF & PNG Export",
+    ],
+    repoUrl: "https://github.com/kimliheng95-smos/Kampung-Chnang-Provincial-Culture-Register",
+    screenshot: assetUrl("images/projects/kampong-chhnang-culture-system.jpg"),
+  },
+];
+
 export const MOBILE_APPS: MobileAppItem[] = [
   {
     number: "M1",

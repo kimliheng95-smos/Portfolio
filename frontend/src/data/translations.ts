@@ -3,7 +3,7 @@ export type Lang = "en" | "kh";
 export const TRANSLATIONS = {
   en: {
     topTicker:
-      "★ KIM LIHENG · SEEKING JUNIOR SOFTWARE DEVELOPER INTERNSHIP ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 FLUTTER APPS + 1 WEB SYSTEM ★ 16 CERTIFICATES ★",
+      "★ KIM LIHENG · SEEKING JUNIOR SOFTWARE DEVELOPER INTERNSHIP ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 2 CLIENT PROJECTS + 8 WEBSITES + 2 FLUTTER APPS + 1 WEB SYSTEM ★ 16 CERTIFICATES ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -26,7 +26,7 @@ export const TRANSLATIONS = {
       title: "Full-Stack Web & Mobile Software Developer",
       subtitle:
         "I'm Kim Liheng, a Year 2 MIS student at SETEC Institute seeking a Junior Software Developer Internship. I specialize in two core tracks — Full-Stack Web Development and Full-Stack Mobile App Development — uniting both to build complete digital solutions.",
-      ctaProjects: "Explore Projects (11)",
+      ctaProjects: "Explore Projects (13)",
       ctaCerts: "16 Certificates",
       ctaContact: "Contact Me",
       cardSticker: "Software Developer",
@@ -51,8 +51,12 @@ export const TRANSLATIONS = {
     projects: {
       title: "Featured Projects",
       subtitle:
-        "Explore 8 live deployed websites, 1 Full-Stack School Management System, and 2 Flutter mobile apps — complete with GitHub languages, tech stacks, and project goals.",
-      sticker: "★ 8 Web + 2 Mobile + 1 System",
+        "Explore 2 real client projects, 8 live deployed websites, 1 Full-Stack School Management System, and 2 Flutter mobile apps — complete with tech stacks and project goals.",
+      sticker: "★ 2 Client + 8 Web + 2 Mobile + 1 System",
+      clientTitle: "Client Experience Projects",
+      clientSticker: "★ Real Client Work",
+      clientBadge: "Client Delivered",
+      clientLabel: "Client",
       openBtn: "Live Project",
       detailsBtn: "Details",
       repoBtn: "GitHub Code",
@@ -145,7 +149,7 @@ export const TRANSLATIONS = {
   },
   kh: {
     topTicker:
-      "★ គីម លីហេង · ស្វែងរក INTERNSHIP ផ្នែក JUNIOR SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 8 WEBSITES + 2 MOBILE APPS + 1 WEB SYSTEM ★ វិញ្ញាបនបត្រ ១៦ ★",
+      "★ គីម លីហេង · ស្វែងរក INTERNSHIP ផ្នែក JUNIOR SOFTWARE DEVELOPER ★ FULL-STACK WEB + FULL-STACK MOBILE APP = SOFTWARE DEVELOPER ★ 2 CLIENT PROJECTS + 8 WEBSITES + 2 MOBILE APPS + 1 WEB SYSTEM ★ វិញ្ញាបនបត្រ ១៦ ★",
     brandSub: "Full-Stack Web + Mobile = Software Developer",
     brandPill: "Software Developer",
     nav: {
@@ -168,7 +172,7 @@ export const TRANSLATIONS = {
       title: "Software Developer ជំនាញ Full-Stack Web & Mobile App",
       subtitle:
         "ខ្ញុំបាទ គីម លីហេង ជានិស្សិតឆ្នាំទី២ ជំនាញ MIS នៅវិទ្យាស្ថាន SETEC ដែលមានគោលដៅស្វែងរកឱកាសកម្មសិក្សា (Internship) ផ្នែក Junior Software Developer។ ជំនាញស្នូលរបស់ខ្ញុំមានពីរគឺ Full-Stack Web និង Full-Stack Mobile App។",
-      ctaProjects: "មើលគម្រោងទាំង ១១",
+      ctaProjects: "មើលគម្រោងទាំង ១៣",
       ctaCerts: "វិញ្ញាបនបត្រ ១៦",
       ctaContact: "ទាក់ទងមកខ្ញុំ",
       cardSticker: "Software Developer",
@@ -193,8 +197,12 @@ export const TRANSLATIONS = {
     projects: {
       title: "គម្រោងសំខាន់ៗ",
       subtitle:
-        "បង្ហាញគេហទំព័រផ្ទាល់ទាំង ៨, ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ១ និងកម្មវិធីទូរស័ព្ទ Flutter ទាំង ២ — មានព័ត៌មានលម្អិតពីភាសាសរសេរកម្មវិធី គោលបំណង និងកូដលើ GitHub។",
-      sticker: "★ 8 Web + 2 Mobile + 1 System",
+        "បង្ហាញគម្រោងធ្វើជូនអតិថិជនផ្ទាល់ ២, គេហទំព័រផ្ទាល់ ៨, ប្រព័ន្ធគ្រប់គ្រងសាលារៀន ១ និងកម្មវិធីទូរស័ព្ទ Flutter ២ — មានព័ត៌មានលម្អិតពីបច្ចេកវិទ្យា និងគោលបំណង។",
+      sticker: "★ 2 Client + 8 Web + 2 Mobile + 1 System",
+      clientTitle: "បទពិសោធន៍គម្រោងជាមួយអតិថិជន (Client Projects)",
+      clientSticker: "★ គម្រោងអតិថិជនផ្ទាល់",
+      clientBadge: "Client Delivered",
+      clientLabel: "អតិថិជន",
       openBtn: "បើកមើលផ្ទាល់",
       detailsBtn: "ព័ត៌មានលម្អិត",
       repoBtn: "កូដ GitHub",

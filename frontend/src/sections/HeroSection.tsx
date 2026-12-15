@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Award,
   Code2,
@@ -44,18 +44,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const t = TRANSLATIONS[lang];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [fullArmor, setFullArmor] = useState(false);
-  const [spot, setSpot] = useState<{
-    x: number;
-    y: number;
-    r: number;
-    active: boolean;
-  }>({
-    x: 0,
-    y: 0,
-    r: 100,
-    active: false,
-  });
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const baseImgRef = useRef<HTMLImageElement | null>(null);
+  const armorImgRef = useRef<HTMLImageElement | null>(null);
+  const ringRef = useRef<HTMLDivElement | null>(null);
+
+  const pointerRef = useRef({
+    active: false,
+    tx: 180,
+    ty: 220,
+    tr: 0,
+    cx: 180,
+    cy: 220,
+    cr: 0,
+    alpha: 0,
+    targetAlpha: 0,
+  });
 
   const navItems = [
     { label: t.nav.about, href: "#about" },
@@ -69,14 +73,107 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     const el = stageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const radius = Math.max(76, Math.min(118, Math.round(rect.width * 0.25)));
-    setSpot({
-      x: clientX - rect.left,
-      y: clientY - rect.top,
-      r: radius,
-      active: true,
-    });
+    const radius = Math.max(82, Math.min(130, Math.round(rect.width * 0.27)));
+    const p = pointerRef.current;
+    const nx = clientX - rect.left;
+    const ny = clientY - rect.top;
+    if (!p.active) {
+      // Snap initial position on first enter so it blooms right under cursor
+      p.cx = nx;
+      p.cy = ny;
+    }
+    p.tx = nx;
+    p.ty = ny;
+    p.tr = radius;
+    p.active = true;
+    p.targetAlpha = 1;
   };
+
+  const leavePointer = () => {
+    const p = pointerRef.current;
+    p.active = false;
+    p.tr = 0;
+    p.targetAlpha = 0;
+  };
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const tick = () => {
+      rafId = requestAnimationFrame(tick);
+      const el = stageRef.current;
+      const baseImg = baseImgRef.current;
+      const armorImg = armorImgRef.current;
+      const ring = ringRef.current;
+      if (!el || !baseImg || !armorImg) return;
+
+      const p = pointerRef.current;
+      const w = el.clientWidth || 370;
+      const h = el.clientHeight || 493;
+
+      const targetR = fullArmor ? Math.hypot(w, h) * 1.15 : p.tr;
+      const targetX = fullArmor ? w * 0.5 : p.tx;
+      const targetY = fullArmor ? h * 0.45 : p.ty;
+      const targetAlpha = fullArmor ? 0 : p.targetAlpha;
+
+      // Smooth 60fps easing (no snapping)
+      p.cx += (targetX - p.cx) * 0.2;
+      p.cy += (targetY - p.cy) * 0.2;
+      p.cr += (targetR - p.cr) * (fullArmor ? 0.14 : 0.16);
+      p.alpha += (targetAlpha - p.alpha) * 0.18;
+
+      if (p.cr < 0.5) {
+        baseImg.style.webkitMaskImage = "none";
+        baseImg.style.maskImage = "none";
+        baseImg.style.opacity = "1";
+        armorImg.style.opacity = "0";
+        armorImg.style.webkitMaskImage = "none";
+        armorImg.style.maskImage = "none";
+        if (ring) ring.style.opacity = "0";
+        return;
+      }
+
+      if (fullArmor && p.cr > Math.hypot(w, h) * 0.98) {
+        baseImg.style.opacity = "0";
+        baseImg.style.webkitMaskImage = "none";
+        baseImg.style.maskImage = "none";
+        armorImg.style.opacity = "1";
+        armorImg.style.webkitMaskImage = "none";
+        armorImg.style.maskImage = "none";
+        if (ring) ring.style.opacity = "0";
+        return;
+      }
+
+      const x = p.cx.toFixed(1);
+      const y = p.cy.toFixed(1);
+      const inner = (p.cr * 0.56).toFixed(1);
+      const mid = (p.cr * 0.82).toFixed(1);
+      const outer = (p.cr * 1.16).toFixed(1);
+
+      const armorMask = `radial-gradient(circle at ${x}px ${y}px, black ${inner}px, rgba(0,0,0,0.68) ${mid}px, transparent ${outer}px)`;
+      const baseMask = `radial-gradient(circle at ${x}px ${y}px, transparent ${inner}px, rgba(0,0,0,0.34) ${mid}px, black ${outer}px)`;
+
+      baseImg.style.opacity = "1";
+      baseImg.style.webkitMaskImage = baseMask;
+      baseImg.style.maskImage = baseMask;
+
+      armorImg.style.opacity = "1";
+      armorImg.style.webkitMaskImage = armorMask;
+      armorImg.style.maskImage = armorMask;
+
+      if (ring) {
+        const ringSize = p.cr * 2;
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        ring.style.width = `${ringSize.toFixed(1)}px`;
+        ring.style.height = `${ringSize.toFixed(1)}px`;
+        ring.style.opacity = p.alpha.toFixed(3);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [fullArmor]);
 
   const bgTopPhrase =
     "FULL-STACK WEB & MOBILE DEV · JUNIOR SOFTWARE DEVELOPER INTERNSHIP · ";
@@ -237,7 +334,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {t.hero.goalBadge}
           </span>
           <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-[#CBD5E1]">
-            {t.statProjects}: 8 · {t.statMobile}: 2 · {t.statSystems}: 1 ·{" "}
+            2 Client · {t.statProjects}: 8 · {t.statMobile}: 2 · {t.statSystems}: 1 ·{" "}
             {CERTIFICATES.length} Certs
           </span>
         </div>
@@ -275,7 +372,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ref={stageRef}
             onMouseMove={(e) => updatePointer(e.clientX, e.clientY)}
             onMouseEnter={(e) => updatePointer(e.clientX, e.clientY)}
-            onMouseLeave={() => setSpot((prev) => ({ ...prev, active: false }))}
+            onMouseLeave={leavePointer}
             onTouchStart={(e) => {
               const touch = e.touches[0];
               if (touch) updatePointer(touch.clientX, touch.clientY);
@@ -284,7 +381,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               const touch = e.touches[0];
               if (touch) updatePointer(touch.clientX, touch.clientY);
             }}
-            onTouchEnd={() => setSpot((prev) => ({ ...prev, active: false }))}
+            onTouchEnd={leavePointer}
             onClick={() => setFullArmor((prev) => !prev)}
             role="button"
             tabIndex={0}
@@ -301,65 +398,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             }}
             className="relative z-10 w-[245px] sm:w-[370px] md:w-[430px] lg:w-[465px] aspect-[3/4] mx-auto select-none cursor-crosshair touch-pan-y"
           >
-            {/* Base Cutout Portrait: Navy Blazer & White Tee (inverse-masked inside hover spotlight so zero hair/ears bleed behind sleek helmet) */}
+            {/* Base Cutout Portrait: Navy Blazer & White Tee */}
             <img
+              ref={baseImgRef}
               src={assetUrl("images/profile.png")}
               alt="Kim Liheng portrait"
-              style={
-                fullArmor
-                  ? {
-                      opacity: 0,
-                      transition: "opacity 0.35s ease-out",
-                    }
-                  : spot.active
-                  ? {
-                      opacity: 1,
-                      WebkitMaskImage: `radial-gradient(circle at ${spot.x}px ${spot.y}px, transparent ${spot.r - 1}px, black ${spot.r + 1}px)`,
-                      maskImage: `radial-gradient(circle at ${spot.x}px ${spot.y}px, transparent ${spot.r - 1}px, black ${spot.r + 1}px)`,
-                    }
-                  : {
-                      opacity: 1,
-                      transition: "opacity 0.28s ease-out",
-                    }
-              }
-              className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_38px_rgba(0,0,0,0.65)] pointer-events-none"
+              className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_38px_rgba(0,0,0,0.65)] pointer-events-none will-change-[opacity,mask-image]"
               draggable={false}
             />
 
             {/* Reveal Layer: Full Crimson & Titanium-Silver Iron Man Suit + Matched Helmet */}
             <img
+              ref={armorImgRef}
               src={assetUrl("images/profile-armor.png")}
               alt="Kim Liheng full Iron Man armored suit up reveal"
               draggable={false}
-              style={{
-                clipPath: fullArmor
-                  ? "circle(150% at 50% 50%)"
-                  : spot.active
-                  ? `circle(${spot.r}px at ${spot.x}px ${spot.y}px)`
-                  : "circle(0px at 50% 50%)",
-                transition: fullArmor
-                  ? "clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
-                  : spot.active
-                  ? "none"
-                  : "clip-path 0.28s ease-out",
-              }}
-              className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none drop-shadow-[0_18px_38px_rgba(0,0,0,0.65)]"
+              style={{ opacity: 0 }}
+              className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none drop-shadow-[0_18px_38px_rgba(0,0,0,0.65)] will-change-[opacity,mask-image]"
             />
 
-            {/* Subtle Glowing Cursor Indicator Inside Spotlight */}
-            {spot.active && !fullArmor && (
-              <div
-                aria-hidden="true"
-                style={{ left: spot.x, top: spot.y }}
-                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
-              >
-                <span
-                  style={{ width: spot.r * 2, height: spot.r * 2 }}
-                  className="block rounded-full border border-[#38BDF8]/60 shadow-[0_0_26px_rgba(56,189,248,0.32)]"
-                />
-                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_3px_rgba(56,189,248,0.9)]" />
-              </div>
-            )}
+            {/* Soft Glowing Cursor Halo Inside Spotlight */}
+            <div
+              ref={ringRef}
+              aria-hidden="true"
+              style={{ opacity: 0 }}
+              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#38BDF8]/40 shadow-[0_0_32px_rgba(56,189,248,0.28)]"
+            >
+              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#38BDF8]/90 shadow-[0_0_12px_3px_rgba(56,189,248,0.85)]" />
+            </div>
           </div>
 
           {/* Smooth Bottom Gradient Blend into Night Sky */}
@@ -431,7 +497,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href="#projects"
                 className="rounded-full status-zinc px-2.5 py-0.5 text-[11px] font-semibold"
               >
-                11 Projects
+                13 Projects
               </a>
               <a
                 href="#certificates"

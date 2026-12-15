@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowUpRight,
+  Briefcase,
   CheckCircle2,
   GitBranch,
   Monitor,
@@ -13,6 +14,8 @@ import {
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
 import {
+  CLIENT_PROJECTS,
+  ClientProjectItem,
   DemoProjectItem,
   MOBILE_APPS,
   PROJECTS,
@@ -27,6 +30,7 @@ interface ProjectsSectionProps {
 
 type ProjectFilter =
   | "All"
+  | "Client Work"
   | "Google Indexed"
   | "Web Systems"
   | "Mobile Apps"
@@ -267,11 +271,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
     useState<DemoProjectItem | null>(null);
   const [activeWebsiteProject, setActiveWebsiteProject] =
     useState<ProjectItem | null>(null);
+  const [activeClientProject, setActiveClientProject] =
+    useState<ClientProjectItem | null>(null);
 
+  const showClientWork = filter === "All" || filter === "Client Work";
   const showWebSystems = filter === "All" || filter === "Web Systems";
   const showMobileApps = filter === "All" || filter === "Mobile Apps";
   const filteredWebsites =
-    filter === "Mobile Apps" || filter === "Web Systems"
+    filter === "Client Work" ||
+    filter === "Mobile Apps" ||
+    filter === "Web Systems"
       ? []
       : filter === "Google Indexed"
       ? PROJECTS.filter((p) => Boolean(p.googleSearchConsole))
@@ -280,19 +289,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
       : PROJECTS.filter((p) => p.filterGroup === filter);
 
   useEffect(() => {
-    if (!activeVideoProject && !activeWebsiteProject) return;
+    if (!activeVideoProject && !activeWebsiteProject && !activeClientProject)
+      return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveVideoProject(null);
         setActiveWebsiteProject(null);
+        setActiveClientProject(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeVideoProject, activeWebsiteProject]);
+  }, [activeVideoProject, activeWebsiteProject, activeClientProject]);
 
   const filterTabs: { key: ProjectFilter; label: string }[] = [
-    { key: "All", label: "All (11)" },
+    { key: "All", label: "All (13)" },
+    { key: "Client Work", label: "Client Work (2)" },
     { key: "Web Systems", label: "Web Systems (1)" },
     { key: "Mobile Apps", label: "Mobile Apps (2)" },
     { key: "Web Apps", label: "Web Apps (3)" },
@@ -356,7 +368,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
               }
               className="rounded-lg status-emerald w-full sm:w-auto px-3 min-h-[38px] sm:min-h-0 sm:py-1 text-xs font-bold hover:brightness-110 transition shrink-0"
             >
-              {filter === "Google Indexed" ? "Show All (11)" : "View 4 Sites"}
+              {filter === "Google Indexed" ? "Show All (13)" : "View 4 Sites"}
             </button>
           </div>
         </div>
@@ -364,6 +376,40 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
 
       {/* Grouped Horizontal Project Rows */}
       <div className="space-y-9">
+        {/* 0. Client Experience Projects */}
+        {showClientWork && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2 px-1">
+              <Briefcase className="w-4 h-4 text-[#DF8764]" />
+              <h3 className="font-display font-bold text-base sm:text-lg text-white">
+                {t.projects.clientTitle}
+              </h3>
+              <span className="rounded-md status-copper px-2 py-0.5 text-[11px] font-bold">
+                2 Client Projects
+              </span>
+            </div>
+            {CLIENT_PROJECTS.map((clientProj) => (
+              <ProjectRowCard
+                key={clientProj.number}
+                number={clientProj.number}
+                name={lang === "kh" ? clientProj.nameKh : clientProj.name}
+                category={clientProj.category}
+                description={
+                  lang === "kh"
+                    ? clientProj.descriptionKh
+                    : clientProj.description
+                }
+                tags={clientProj.languages}
+                badgeText={t.projects.clientBadge}
+                mediaSrc={clientProj.screenshot}
+                ctaLabel={t.projects.detailsBtn}
+                gscLabel={t.projects.gscBadge}
+                onOpen={() => setActiveClientProject(clientProj)}
+              />
+            ))}
+          </div>
+        )}
+
         {/* 1. Web System Project */}
         {showWebSystems && (
           <div className="space-y-3">
@@ -684,6 +730,110 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                   <span>{t.projects.repoBtn}</span>
                 </a>
               </div>
+            </div>
+          </ProjectModalShell>
+        )}
+      </AnimatePresence>
+
+      {/* Client Project Detail Modal */}
+      <AnimatePresence>
+        {activeClientProject && (
+          <ProjectModalShell
+            backLabel={
+              lang === "kh" ? "ត្រឡប់ទៅបញ្ជីគម្រោង" : "Back to Projects"
+            }
+            onClose={() => setActiveClientProject(null)}
+            titleId="client-detail-title"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-16 h-14 rounded-xl bg-[#111111] border border-[#2F2F35] overflow-hidden shrink-0">
+                <img
+                  src={activeClientProject.screenshot}
+                  alt={activeClientProject.name}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div>
+                <h4
+                  id="client-detail-title"
+                  className="font-display text-xl sm:text-2xl font-bold text-white"
+                >
+                  {lang === "kh"
+                    ? activeClientProject.nameKh
+                    : activeClientProject.name}
+                </h4>
+                <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                  <span className="rounded-md status-amber px-2.5 py-0.5 text-[11px] font-semibold">
+                    #{activeClientProject.number} · {activeClientProject.category}
+                  </span>
+                  <span className="rounded-md status-copper px-2.5 py-0.5 text-[11px] font-semibold">
+                    {t.projects.clientSticker}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#0D0D0F] border border-[#27272C] overflow-hidden">
+              <img
+                src={activeClientProject.screenshot}
+                alt={`${activeClientProject.name} full preview`}
+                className="w-full max-h-[50vh] object-contain mx-auto"
+              />
+            </div>
+
+            <p className="text-sm text-[#B4B4BC] leading-relaxed">
+              {lang === "kh"
+                ? activeClientProject.descriptionKh
+                : activeClientProject.description}
+            </p>
+
+            <div className="space-y-2.5">
+              <DetailCheckRow
+                label={t.projects.clientLabel}
+                text={
+                  lang === "kh"
+                    ? activeClientProject.clientKh
+                    : activeClientProject.client
+                }
+              />
+              <DetailCheckRow
+                label={t.projects.purposeLabel}
+                text={
+                  lang === "kh"
+                    ? activeClientProject.purposeKh
+                    : activeClientProject.purpose
+                }
+              />
+              <DetailCheckRow
+                label={t.projects.languagesLabel}
+                text={activeClientProject.languages.join(" · ")}
+              />
+              <DetailCheckRow
+                label={t.projects.highlightsLabel}
+                text={activeClientProject.highlights.join(" · ")}
+              />
+            </div>
+
+            <div className="border-t border-[#26262B] pt-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-md status-emerald px-3 py-1 text-xs font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+                  {t.projects.clientBadge}
+                </span>
+                <span className="rounded-lg status-copper px-3 py-1 text-sm font-bold">
+                  #{activeClientProject.number}
+                </span>
+              </div>
+
+              <a
+                href={activeClientProject.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dev-pill hover:border-[#DF8764]/60 rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2"
+              >
+                <GitBranch className="w-4 h-4 text-[#DF8764]" />
+                <span>{t.projects.repoBtn}</span>
+              </a>
             </div>
           </ProjectModalShell>
         )}
