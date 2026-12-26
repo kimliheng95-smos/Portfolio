@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
+import { TypewriterText } from "../components/TypewriterText";
 import {
   AcademicCourseInfo,
   PROJECTS,
@@ -23,6 +24,67 @@ interface ContactSectionProps {
   lang: Lang;
 }
 
+const AnimatedMetric: React.FC<{
+  target: number;
+  decimals?: number;
+  suffix?: string;
+  triggerKey: number;
+}> = ({ target, decimals = 0, suffix = "", triggerKey }) => {
+  const [value, setValue] = useState(0);
+  const [isCounting, setIsCounting] = useState(false);
+
+  useEffect(() => {
+    if (triggerKey === 0) {
+      setValue(0);
+      setIsCounting(false);
+      return;
+    }
+
+    setIsCounting(true);
+    let rafId = 0;
+    const duration = 2200;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      // Steady easeOutQuad so numbers rise smoothly at a natural pace
+      const eased = 1 - (1 - t) * (1 - t);
+      setValue(eased * target);
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setValue(target);
+        setIsCounting(false);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [target, triggerKey]);
+
+  const formatted = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+
+  return (
+    <span
+      style={
+        isCounting
+          ? {
+              textShadow:
+                "0 0 14px currentColor, 0 0 28px currentColor, 0 0 40px rgba(255,255,255,0.45)",
+              filter: "brightness(1.35)",
+            }
+          : undefined
+      }
+      className={`inline-block transition-all duration-300 ${
+        isCounting ? "scale-105" : "scale-100"
+      }`}
+    >
+      {formatted}
+      {suffix}
+    </span>
+  );
+};
+
 interface CourseCurriculumGridProps {
   courses: AcademicCourseInfo[];
   lang: Lang;
@@ -30,6 +92,7 @@ interface CourseCurriculumGridProps {
   badgeText: string;
   statusClass: string;
   BadgeIcon: React.ElementType;
+  animateIn?: boolean;
 }
 
 const CourseCurriculumGrid: React.FC<CourseCurriculumGridProps> = ({
@@ -39,16 +102,22 @@ const CourseCurriculumGrid: React.FC<CourseCurriculumGridProps> = ({
   badgeText,
   statusClass,
   BadgeIcon,
+  animateIn = true,
 }) => (
   <div className="space-y-3.5">
     <p className="text-xs sm:text-sm font-semibold text-[#DF8764]">
       {bannerText}
     </p>
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      {courses.map((course) => (
+      {courses.map((course, idx) => (
         <div
           key={course.code}
-          className="rounded-xl border border-[#27272A] bg-[#121214] p-3.5 flex items-center justify-between gap-3"
+          style={{
+            opacity: animateIn ? 1 : 0,
+            transform: animateIn ? "translate3d(0, 0, 0)" : "translate3d(0, 18px, 0)",
+            transition: `opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 45}ms, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 45}ms`,
+          }}
+          className="rounded-xl border border-[#27272A] hover:border-[#3A3A40] bg-[#121214] p-3.5 flex items-center justify-between gap-3 transition-colors"
         >
           <div>
             <span className="inline-block rounded-md status-copper px-2 py-0.5 text-[10px] font-bold mb-1">
@@ -83,6 +152,32 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
   const [activeSemester, setActiveSemester] = useState<
     "y2sem1" | "y1sem2" | "y1sem1"
   >("y1sem2");
+  const [eduInView, setEduInView] = useState(false);
+  const [eduTrigger, setEduTrigger] = useState(0);
+  const eduCardRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = eduCardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setEduInView(true);
+          setEduTrigger((k) => k + 1);
+        } else {
+          setEduInView(false);
+          setEduTrigger(0);
+        }
+      },
+      { threshold: 0.12 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!showTranscript) return;
@@ -110,8 +205,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
       >
         <FadeIn delay={0} y={20}>
           <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-5 sm:mb-7">
-            <h2 className="font-display font-bold text-xl sm:text-3xl text-white">
-              {t.education.title}
+            <h2 className="font-display font-bold text-xl sm:text-3xl text-white min-h-[1.3em]">
+              <TypewriterText
+                phrases={[t.education.title]}
+                pauseAfterType={2100}
+                caretClassName="bg-[#DF8764]"
+              />
             </h2>
             <span className="rounded-full status-emerald px-3 py-1 text-[11px] sm:text-xs font-semibold">
               {t.education.sticker}
@@ -120,8 +219,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
         </FadeIn>
 
         {/* SETEC Academic Card */}
-        <FadeIn delay={0.05} y={18}>
-          <div className="dev-card rounded-2xl overflow-hidden mb-7 sm:mb-9">
+        <div
+          ref={eduCardRef}
+          style={{
+            opacity: eduInView ? 1 : 0,
+            transform: eduInView ? "translate3d(0, 0, 0)" : "translate3d(0, 26px, 0)",
+            transition:
+              "opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          className="dev-card rounded-2xl overflow-hidden mb-7 sm:mb-9"
+        >
             {/* School Logo & Standing Header */}
             <div className="bg-[#141416] border-b border-[#27272A] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -141,8 +248,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                       {YEAR1_ACADEMIC_RESULT.studentNo} · Kim Liheng
                     </span>
                   </div>
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-white">
-                    {t.education.year1Title}
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-white min-h-[1.35em]">
+                    <TypewriterText
+                      phrases={[t.education.year1Title]}
+                      pauseAfterType={1950}
+                      caretClassName="bg-[#DF8764]"
+                    />
                   </h3>
                   <p className="text-xs sm:text-sm text-[#A1A1AA]">
                     {lang === "kh"
@@ -165,12 +276,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
             <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
               {/* 4 KPI Summary Cards */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-                <div className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4">
+                <div
+                  style={{
+                    opacity: eduInView ? 1 : 0,
+                    transform: eduInView ? "translate3d(0, 0, 0)" : "translate3d(0, 16px, 0)",
+                    transition: "opacity 0.5s ease 0.05s, transform 0.5s ease 0.05s",
+                  }}
+                  className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4"
+                >
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.totalLabel}
                   </span>
-                  <div className="font-display text-xl sm:text-3xl font-bold text-[#E6B465]">
-                    {YEAR1_ACADEMIC_RESULT.totalScore}
+                  <div className="font-display text-xl sm:text-3xl font-bold text-[#E6B465] tabular-nums">
+                    <AnimatedMetric
+                      target={YEAR1_ACADEMIC_RESULT.totalScore}
+                      triggerKey={eduTrigger}
+                    />
                     <span className="text-xs sm:text-base font-medium text-[#71717A]">
                       {" "}
                       / {YEAR1_ACADEMIC_RESULT.maxScore}
@@ -178,12 +299,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#121214] border border-[#DF7F59]/40 p-3.5 sm:p-4">
+                <div
+                  style={{
+                    opacity: eduInView ? 1 : 0,
+                    transform: eduInView ? "translate3d(0, 0, 0)" : "translate3d(0, 16px, 0)",
+                    transition: "opacity 0.5s ease 0.12s, transform 0.5s ease 0.12s",
+                  }}
+                  className="rounded-xl bg-[#121214] border border-[#DF7F59]/40 p-3.5 sm:p-4"
+                >
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.gpaLabel}
                   </span>
-                  <div className="font-display text-xl sm:text-3xl font-bold text-[#DF8764]">
-                    {YEAR1_ACADEMIC_RESULT.gpa}
+                  <div className="font-display text-xl sm:text-3xl font-bold text-[#DF8764] tabular-nums">
+                    <AnimatedMetric
+                      target={Number(YEAR1_ACADEMIC_RESULT.gpa)}
+                      decimals={2}
+                      triggerKey={eduTrigger}
+                    />
                     <span className="text-xs sm:text-base font-medium text-[#71717A]">
                       {" "}
                       / 4.00
@@ -191,16 +323,35 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4">
+                <div
+                  style={{
+                    opacity: eduInView ? 1 : 0,
+                    transform: eduInView ? "translate3d(0, 0, 0)" : "translate3d(0, 16px, 0)",
+                    transition: "opacity 0.5s ease 0.19s, transform 0.5s ease 0.19s",
+                  }}
+                  className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4"
+                >
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.avgLabel}
                   </span>
-                  <div className="font-display text-xl sm:text-3xl font-bold text-[#34D399]">
-                    {YEAR1_ACADEMIC_RESULT.averagePercent}%
+                  <div className="font-display text-xl sm:text-3xl font-bold text-[#34D399] tabular-nums">
+                    <AnimatedMetric
+                      target={Number(YEAR1_ACADEMIC_RESULT.averagePercent)}
+                      decimals={2}
+                      suffix="%"
+                      triggerKey={eduTrigger}
+                    />
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4">
+                <div
+                  style={{
+                    opacity: eduInView ? 1 : 0,
+                    transform: eduInView ? "translate3d(0, 0, 0)" : "translate3d(0, 16px, 0)",
+                    transition: "opacity 0.5s ease 0.26s, transform 0.5s ease 0.26s",
+                  }}
+                  className="rounded-xl bg-[#121214] border border-[#27272A] p-3.5 sm:p-4"
+                >
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
                     {t.education.gradeLabel}
                   </span>
@@ -246,10 +397,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
 
               {activeSemester === "y1sem2" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {YEAR1_ACADEMIC_RESULT.subjects.map((subj) => (
+                  {YEAR1_ACADEMIC_RESULT.subjects.map((subj, idx) => (
                     <div
                       key={subj.code}
-                      className="rounded-xl border border-[#27272A] bg-[#121214] p-3.5 flex flex-col justify-between gap-2.5"
+                      style={{
+                        opacity: eduInView ? 1 : 0,
+                        transform: eduInView
+                          ? "translate3d(0, 0, 0)"
+                          : "translate3d(0, 18px, 0)",
+                        transition: `opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 55}ms, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 55}ms`,
+                      }}
+                      className="rounded-xl border border-[#27272A] hover:border-[#3A3A40] bg-[#121214] p-3.5 flex flex-col justify-between gap-2.5 transition-colors"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
@@ -261,8 +419,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                           </h4>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="font-display font-bold text-xl text-white leading-none">
-                            {subj.score}
+                          <span className="font-display font-bold text-xl text-white leading-none tabular-nums">
+                            <AnimatedMetric
+                              target={subj.score}
+                              triggerKey={eduTrigger}
+                            />
                           </span>
                           <span className="block text-[10px] font-medium text-[#71717A]">
                             / {subj.maxScore} ({subj.percent.toFixed(1)}%)
@@ -275,12 +436,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                           <div
                             className={`h-full rounded-full ${
                               subj.percent >= 85
-                                ? "bg-[#34D399]"
+                                ? "bg-[#34D399] shadow-[0_0_10px_rgba(52,211,153,0.45)]"
                                 : subj.percent >= 80
-                                ? "bg-[#DF7F59]"
-                                : "bg-[#E6B465]"
+                                ? "bg-[#DF7F59] shadow-[0_0_10px_rgba(223,127,89,0.45)]"
+                                : "bg-[#E6B465] shadow-[0_0_10px_rgba(230,180,101,0.45)]"
                             }`}
-                            style={{ width: `${Math.min(subj.percent, 100)}%` }}
+                            style={{
+                              width: `${Math.min(subj.percent, 100)}%`,
+                              transformOrigin: "left center",
+                              transform: eduInView ? "scaleX(1)" : "scaleX(0)",
+                              transition: `transform 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${200 + idx * 65}ms`,
+                              willChange: "transform",
+                            }}
                           />
                         </div>
                         <div className="flex items-center justify-between text-[11px] font-medium text-[#9CA3AF]">
@@ -307,6 +474,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   badgeText={t.education.inProgressBadge}
                   statusClass="status-amber"
                   BadgeIcon={Clock}
+                  animateIn={eduInView}
                 />
               ) : (
                 <CourseCurriculumGrid
@@ -316,6 +484,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   badgeText={t.education.completedBadge}
                   statusClass="status-emerald"
                   BadgeIcon={CheckCircle2}
+                  animateIn={eduInView}
                 />
               )}
 
@@ -335,7 +504,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               </div>
             </div>
           </div>
-        </FadeIn>
 
         {/* 3 Milestone Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -343,8 +511,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
             <FadeIn key={item.author} delay={idx * 0.06} y={16}>
               <div className="dev-card rounded-2xl p-5 h-full flex flex-col justify-between">
                 <div>
-                  <span className="inline-block rounded-md status-amber px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-3">
-                    {item.period}
+                  <span className="inline-block rounded-md status-amber px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-3 min-h-[20px]">
+                    <TypewriterText
+                      phrases={[item.period]}
+                      typingSpeed={65}
+                      deletingSpeed={35}
+                      pauseAfterType={1600 + idx * 450}
+                      caretClassName="bg-[#E6B465]"
+                    />
                   </span>
                   <p className="text-sm text-[#E4E4E7] leading-relaxed mb-4">
                     {item.quote}
@@ -453,8 +627,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               <span className="inline-block rounded-full status-emerald px-3.5 py-1 text-xs font-bold">
                 {t.contact.badge}
               </span>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
-                {t.contact.title}
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-white min-h-[1.3em]">
+                <TypewriterText
+                  phrases={[t.contact.title]}
+                  pauseAfterType={1850}
+                  caretClassName="bg-[#DF8764]"
+                />
               </h2>
               <p className="text-sm text-[#A1A1AA] leading-relaxed">
                 {t.contact.sub}

@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
+import { TypewriterText } from "../components/TypewriterText";
 import {
   assetUrl,
   CERTIFICATES,
@@ -477,8 +478,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="max-w-5xl mx-auto text-center">
           <FadeIn delay={0.04} y={14}>
             <h1 className="font-display font-bold tracking-tight leading-[1.2] mb-2">
-              <span className="block text-[20px] sm:text-3xl lg:text-[2.25rem] text-[#DF8764]">
-                {t.hero.title}
+              <span className="block min-h-[2.4em] sm:min-h-[1.25em] text-[20px] sm:text-3xl lg:text-[2.25rem] text-[#DF8764]">
+                <TypewriterText
+                  phrases={
+                    lang === "kh"
+                      ? [
+                          t.hero.title,
+                          "ស្វែងរក Internship · Junior Software Developer",
+                          "React · Angular · Spring Boot · Laravel · Flutter",
+                        ]
+                      : [
+                          t.hero.title,
+                          "Junior Software Developer (Internship)",
+                          "React · Angular · Spring Boot · Laravel · Flutter",
+                        ]
+                  }
+                  caretClassName="bg-[#DF8764] shadow-[0_0_10px_rgba(223,135,100,0.85)]"
+                />
               </span>
               <span className="block text-xs sm:text-lg text-[#D4D4D8] mt-1 font-medium">
                 {t.brandSub}
@@ -540,14 +556,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Centered 7 Square Tech Icons Row */}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-7 max-w-sm sm:max-w-none mx-auto">
-            {HERO_TECH_TILES.map(({ name, Icon, tint }) => (
+            {HERO_TECH_TILES.map(({ name, Icon, tint }, idx) => (
               <a
                 key={name}
                 href="#services"
                 className="group flex flex-col items-center gap-1.5 sm:gap-2 w-[68px] sm:w-auto"
               >
-                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-[#18181A] border border-[#2A2A2E] group-hover:border-[#DF8764]/60 group-hover:bg-[#1F1F23] transition-all flex items-center justify-center shadow-inner">
-                  <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${tint}`} />
+                <div
+                  style={{ animationDelay: `${idx * 0.28}s` }}
+                  className="fire-tile-wrap w-11 h-11 sm:w-14 sm:h-14 rounded-xl transition-transform duration-200 group-hover:scale-105"
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{ animationDelay: `${-idx * 0.42}s` }}
+                    className="fire-tile-ring"
+                  />
+                  <div className="relative z-10 w-full h-full rounded-[10.5px] bg-[#141418] group-hover:bg-[#1B1618] transition-colors flex items-center justify-center">
+                    <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${tint}`} />
+                  </div>
                 </div>
                 <span className="text-[10px] sm:text-[11px] font-medium text-[#71717A] group-hover:text-[#E4E4E7] transition-colors truncate max-w-full">
                   {name}

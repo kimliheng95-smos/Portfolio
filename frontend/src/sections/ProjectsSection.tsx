@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
+import { TypewriterText } from "../components/TypewriterText";
 import {
   CLIENT_PROJECTS,
   ClientProjectItem,
@@ -77,8 +78,10 @@ const ProjectRowCard: React.FC<ProjectRowCardProps> = ({
         onOpen();
       }
     }}
-    className="dev-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 cursor-pointer group"
+    className="fire-card-wrap rounded-2xl cursor-pointer group transition-transform duration-200 hover:-translate-y-0.5"
   >
+    <span aria-hidden="true" className="fire-card-ring" />
+    <div className="relative z-10 rounded-[14.5px] bg-[#14161D]/95 backdrop-blur-md p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
     {/* Left Media Thumbnail + Content */}
     <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
       {/* Mobile Header Row (Thumbnail + Title + #Number Side-by-Side) */}
@@ -187,6 +190,7 @@ const ProjectRowCard: React.FC<ProjectRowCardProps> = ({
       >
         {ctaLabel}
       </button>
+    </div>
     </div>
   </article>
 );
@@ -324,8 +328,21 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
           <div className="inline-flex items-center gap-2 rounded-full status-copper px-3 py-1 text-xs font-semibold mb-3">
             {t.projects.sticker}
           </div>
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
-            {t.projects.title}
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2 min-h-[1.3em]">
+            <TypewriterText
+              phrases={
+                lang === "kh"
+                  ? [
+                      t.projects.title,
+                      "២ គម្រោងអតិថិជន · ៨ គេហទំព័រ · ២ Mobile Apps · ១ System",
+                    ]
+                  : [
+                      t.projects.title,
+                      "2 Client Projects · 8 Websites · 2 Mobile · 1 System",
+                    ]
+              }
+              caretClassName="bg-[#DF8764] shadow-[0_0_10px_rgba(223,135,100,0.85)]"
+            />
           </h2>
           <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-2xl mx-auto mb-6">
             {t.projects.subtitle}

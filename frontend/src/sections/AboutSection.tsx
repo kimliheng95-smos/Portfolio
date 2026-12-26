@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
   Code,
@@ -10,12 +10,12 @@ import {
   Smartphone,
   User,
 } from "lucide-react";
-import { FadeIn } from "../components/FadeIn";
 import {
   CORE_TRACKS,
   SKILLS,
   YEAR1_ACADEMIC_RESULT,
 } from "../data/portfolioData";
+import { TypewriterText } from "../components/TypewriterText";
 import { Lang, TRANSLATIONS } from "../data/translations";
 
 interface AboutSectionProps {
@@ -25,21 +25,59 @@ interface AboutSectionProps {
 export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
   const t = TRANSLATIONS[lang];
   const [activeTab, setActiveTab] = useState<"profile" | "focus">("profile");
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setInView(entry.isIntersecting);
+        }
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="about"
-      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-12"
+      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-12 overflow-x-clip"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
-        {/* Left Dark Obsidian Card with SETEC Logo & Internship Standing */}
-        <FadeIn delay={0.05} y={20} className="lg:col-span-5 flex">
+        {/* Left Dark Obsidian Card — Slides in from LEFT on scroll */}
+        <div
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView
+              ? "translate3d(0, 0, 0) scale(1)"
+              : "translate3d(-72px, 0, 0) scale(0.97)",
+            transition:
+              "opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          className="lg:col-span-5 flex will-change-[transform,opacity]"
+        >
           <div className="dev-card rounded-2xl p-4 sm:p-6 w-full flex flex-col justify-between">
             <div>
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <h2 className="font-display font-bold text-xl sm:text-2xl text-white">
-                    {t.about.leftTitle}
+                  <h2 className="font-display font-bold text-xl sm:text-2xl text-white min-h-[1.3em]">
+                    <TypewriterText
+                      phrases={[t.about.leftTitle]}
+                      pauseAfterType={1800}
+                      caretClassName="bg-[#DF8764]"
+                    />
                   </h2>
                   <p className="text-xs sm:text-sm text-[#A1A1AA] font-medium">
                     {t.about.leftSub}
@@ -100,8 +138,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
                     <div className="w-10 h-10 rounded-xl bg-[#1A1A1D] border border-[#2F2F35] flex items-center justify-center mb-4">
                       <User className="w-5 h-5 text-[#DF8764]" />
                     </div>
-                    <h3 className="font-display font-bold text-base sm:text-lg text-white mb-2">
-                      {t.about.dashTitle}
+                    <h3 className="font-display font-bold text-base sm:text-lg text-white mb-2 min-h-[1.4em]">
+                      <TypewriterText
+                        phrases={[t.about.dashTitle]}
+                        pauseAfterType={2000}
+                        caretClassName="bg-[#DF8764]"
+                      />
                     </h3>
                     <p className="text-sm text-[#A1A1AA] leading-relaxed mb-4">
                       {t.about.dashDesc}
@@ -151,10 +193,20 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
               </a>
             </div>
           </div>
-        </FadeIn>
+        </div>
 
-        {/* Right Core Specialties & Stack Matrix Card */}
-        <FadeIn delay={0.1} y={20} className="lg:col-span-7 flex">
+        {/* Right Core Specialties & Stack Matrix Card — Slides in from RIGHT on scroll */}
+        <div
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView
+              ? "translate3d(0, 0, 0) scale(1)"
+              : "translate3d(72px, 0, 0) scale(0.97)",
+            transition:
+              "opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s",
+          }}
+          className="lg:col-span-7 flex will-change-[transform,opacity]"
+        >
           <div
             id="services"
             className="dev-card w-full rounded-2xl p-4 sm:p-6 text-white flex flex-col justify-between gap-3.5 sm:gap-4"
@@ -193,18 +245,24 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
 
             {/* Two Core Track Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {CORE_TRACKS.map((track) => (
+              {CORE_TRACKS.map((track, idx) => (
                 <div
                   key={track.number}
                   className="rounded-xl bg-[#121214] border border-[#27272A] p-4 sm:p-5 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-2.5">
-                      <span className="rounded-md status-copper px-2 py-0.5 text-xs font-bold">
+                      <span className="rounded-md status-copper px-2 py-0.5 text-xs font-bold shrink-0">
                         {track.number}
                       </span>
-                      <h3 className="font-display font-bold text-base sm:text-lg text-white">
-                        {lang === "kh" ? track.nameKh : track.name}
+                      <h3 className="font-display font-bold text-base sm:text-lg text-white min-h-[1.35em]">
+                        <TypewriterText
+                          phrases={[lang === "kh" ? track.nameKh : track.name]}
+                          pauseAfterType={1700 + idx * 450}
+                          caretClassName={
+                            idx === 0 ? "bg-[#DF8764]" : "bg-[#34D399]"
+                          }
+                        />
                       </h3>
                     </div>
 
@@ -256,7 +314,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
               </div>
             </div>
           </div>
-        </FadeIn>
+        </div>
       </div>
     </section>
   );

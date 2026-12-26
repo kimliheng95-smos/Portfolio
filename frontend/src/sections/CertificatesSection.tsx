@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -12,6 +12,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
+import { TypewriterText } from "../components/TypewriterText";
 import {
   CERTIFICATES,
   CERTIFICATE_CATEGORIES,
@@ -23,6 +24,62 @@ interface CertificatesSectionProps {
   lang: Lang;
 }
 
+const CountUpNumber: React.FC<{ target: number; triggerKey: number }> = ({
+  target,
+  triggerKey,
+}) => {
+  const [display, setDisplay] = useState(0);
+  const [isCounting, setIsCounting] = useState(false);
+
+  useEffect(() => {
+    if (triggerKey === 0) {
+      setDisplay(0);
+      setIsCounting(false);
+      return;
+    }
+
+    setIsCounting(true);
+    let rafId = 0;
+    const duration = 1100;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      // easeOutCubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(Math.round(eased * target));
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setIsCounting(false);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [target, triggerKey]);
+
+  return (
+    <span
+      style={
+        isCounting
+          ? {
+              textShadow:
+                "0 0 14px currentColor, 0 0 28px currentColor, 0 0 42px rgba(255,255,255,0.55)",
+              filter: "brightness(1.38)",
+            }
+          : undefined
+      }
+      className={`inline-block transition-all duration-300 ${
+        isCounting ? "scale-110" : "scale-100"
+      }`}
+    >
+      {display}
+    </span>
+  );
+};
+
 export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
   lang,
 }) => {
@@ -30,6 +87,29 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
   const [activeCategory, setActiveCategory] =
     useState<CertificateCategory>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [statsTrigger, setStatsTrigger] = useState(0);
+  const statsRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setStatsTrigger((k) => k + 1);
+        } else {
+          setStatsTrigger(0);
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const filteredCertificates = useMemo(() => {
     if (activeCategory === "All") return CERTIFICATES;
@@ -92,8 +172,12 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
           <span className="inline-flex items-center rounded-full status-amber px-3.5 py-1 text-xs font-semibold mb-3">
             {t.certificates.sticker}
           </span>
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
-            {t.certificates.title}
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2 min-h-[1.3em]">
+            <TypewriterText
+              phrases={[t.certificates.title]}
+              pauseAfterType={1900}
+              caretClassName="bg-[#DF8764]"
+            />
           </h2>
           <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-2xl mx-auto">
             {t.certificates.subtitle}
@@ -102,16 +186,19 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
       </FadeIn>
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 mb-6 sm:mb-7">
+      <div
+        ref={statsRef}
+        className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 mb-6 sm:mb-7"
+      >
         {stats.map((stat) => (
           <div
             key={stat.label}
             className="dev-card rounded-2xl px-3 py-3 sm:px-4 sm:py-4 text-center"
           >
             <strong
-              className={`font-display block text-xl sm:text-3xl font-bold ${stat.tint}`}
+              className={`font-display block text-xl sm:text-3xl font-bold tabular-nums ${stat.tint}`}
             >
-              {stat.value}
+              <CountUpNumber target={stat.value} triggerKey={statsTrigger} />
             </strong>
             <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
               {stat.label}
@@ -220,14 +307,24 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(index)}
-                className="dev-pill hover:border-[#DF8764]/60 rounded-xl w-full px-4 min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-wider"
+              <div
+                style={{ animationDelay: `${(index % 6) * 0.25}s` }}
+                className="fire-btn-wrap rounded-xl w-full"
               >
-                <span>{t.certificates.viewBtn}</span>
-                <ExternalLink className="w-4 h-4 text-[#DF8764]" />
-              </button>
+                <span
+                  aria-hidden="true"
+                  style={{ animationDelay: `${-(index % 6) * 0.35}s` }}
+                  className="fire-btn-ring"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(index)}
+                  className="relative z-10 rounded-[10.5px] bg-[#16161A] hover:bg-[#1E1718] text-[#E4E4E7] hover:text-white transition-colors w-full px-4 min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-wider"
+                >
+                  <span>{t.certificates.viewBtn}</span>
+                  <ExternalLink className="w-4 h-4 text-[#DF8764]" />
+                </button>
+              </div>
             </div>
           </motion.article>
         ))}

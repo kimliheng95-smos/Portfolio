@@ -171,6 +171,128 @@ body,
   animation-play-state: paused;
 }
 
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret-blink {
+  animation: caret-blink 0.85s step-end infinite;
+}
+
+@keyframes fire-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes fire-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.35), 0 0 22px rgba(220, 38, 38, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.68), 0 0 32px rgba(249, 115, 22, 0.36);
+  }
+}
+
+.fire-tile-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5px;
+  background: rgba(127, 29, 29, 0.35);
+  animation: fire-pulse 2s ease-in-out infinite;
+}
+
+.fire-tile-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  height: 220%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(127, 29, 29, 0.15) 0deg,
+    #dc2626 55deg,
+    #ef4444 95deg,
+    #f97316 125deg,
+    #fde047 145deg,
+    #ef4444 175deg,
+    rgba(127, 29, 29, 0.15) 235deg,
+    rgba(127, 29, 29, 0.15) 360deg
+  );
+  animation: fire-spin 2.8s linear infinite;
+  will-change: transform;
+}
+
+.fire-card-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5px;
+  background: rgba(127, 29, 29, 0.28);
+  animation: fire-pulse 2.4s ease-in-out infinite;
+}
+
+.fire-card-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 155%;
+  min-width: 1100px;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(127, 29, 29, 0.12) 0deg,
+    #dc2626 45deg,
+    #ef4444 80deg,
+    #f97316 108deg,
+    #fde047 125deg,
+    #ef4444 150deg,
+    rgba(127, 29, 29, 0.12) 205deg,
+    rgba(127, 29, 29, 0.12) 360deg
+  );
+  animation: fire-spin 4.2s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.fire-btn-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5px;
+  background: rgba(127, 29, 29, 0.3);
+  animation: fire-pulse 2.2s ease-in-out infinite;
+}
+
+.fire-btn-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170%;
+  min-width: 480px;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(127, 29, 29, 0.14) 0deg,
+    #dc2626 50deg,
+    #ef4444 90deg,
+    #f97316 120deg,
+    #fde047 140deg,
+    #ef4444 170deg,
+    rgba(127, 29, 29, 0.14) 230deg,
+    rgba(127, 29, 29, 0.14) 360deg
+  );
+  animation: fire-spin 3.2s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
