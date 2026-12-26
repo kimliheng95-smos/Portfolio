@@ -282,8 +282,14 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
                 </span>
               </div>
 
-              <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug mb-1.5 sm:mb-2">
-                {cert.title}
+              <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug mb-1.5 sm:mb-2 min-h-[2.6em]">
+                <TypewriterText
+                  phrases={[cert.title]}
+                  typingSpeed={48}
+                  deletingSpeed={24}
+                  pauseAfterType={1800 + (index % 5) * 320}
+                  caretClassName="bg-[#DF8764]"
+                />
               </h3>
 
               <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed line-clamp-2 sm:line-clamp-none mb-3.5 sm:mb-4">

@@ -117,8 +117,14 @@ const ProjectRowCard: React.FC<ProjectRowCardProps> = ({
         {/* Mobile-Only Compact Title Row */}
         <div className="min-w-0 flex-1 sm:hidden">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-display font-bold text-base text-white group-hover:text-[#DF8764] transition-colors leading-snug">
-              {name}
+            <h3 className="font-display font-bold text-base text-white group-hover:text-[#DF8764] transition-colors leading-snug min-h-[1.35em]">
+              <TypewriterText
+                phrases={[name]}
+                typingSpeed={52}
+                deletingSpeed={28}
+                pauseAfterType={1850}
+                caretClassName="bg-[#DF8764]"
+              />
             </h3>
             <span className="rounded-md bg-[#232327] border border-[#34343B] px-2 py-0.5 text-[11px] font-bold text-[#E4E4E7] shrink-0">
               #{number}
@@ -133,8 +139,14 @@ const ProjectRowCard: React.FC<ProjectRowCardProps> = ({
       <div className="min-w-0 flex-1">
         {/* Desktop Title Row */}
         <div className="hidden sm:flex flex-wrap items-center gap-x-2 gap-y-0.5 mb-1">
-          <h3 className="font-display font-bold text-lg text-white group-hover:text-[#DF8764] transition-colors">
-            {name}
+          <h3 className="font-display font-bold text-lg text-white group-hover:text-[#DF8764] transition-colors min-h-[1.35em]">
+            <TypewriterText
+              phrases={[name]}
+              typingSpeed={52}
+              deletingSpeed={28}
+              pauseAfterType={1850}
+              caretClassName="bg-[#DF8764]"
+            />
           </h3>
           <span className="text-[#52525B]">|</span>
           <span className="text-sm font-medium text-[#A1A1AA]">
